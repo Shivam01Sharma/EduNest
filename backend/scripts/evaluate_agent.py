@@ -40,6 +40,11 @@ RESULT = ROOT / "results" / "agent.json"
 TEST_RUN = ROOT / "evals" / "agent_test_run.json"
 SIMILAR = ROOT / "evals" / "agent_similar.jsonl"
 RULES = ROOT / "evals" / "agent_rules.md"
+PARTS = ("development", "similar_notices", "test")
+WHAT = (
+    "The assistant on fictional demo schools. Development cases and similar notices were used to "
+    "choose the setup. The test cases are used once, with the final setup."
+)
 CODE = ("app/agent/*.py", "app/rag/*.py", "app/scope.py", "app/services.py", "app/risk.py")
 rag.WORKERS = 2  # little memory, and a free quota per minute
 
@@ -231,29 +236,30 @@ def similar(models: Models | None = None) -> None:
         good = titles == [row["notice"]] if row["visible"] else reply["outcome"] == "not_found"
         if not good:
             wrong.append({**row, "answer": reply["answer"], "sources": titles})
-    content = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
-    content["similar_notices"] = {
-        **rag.source(""),
-        "command": "python -m scripts.evaluate_agent similar",
+    part = {
         "setup_fingerprint": fingerprint(),
         "right": len(rows) - len(wrong),
         "of": len(rows),
         "failures": wrong,
     }
-    rag.write(RESULT, content)
-    print(json.dumps(content["similar_notices"], indent=1, ensure_ascii=False))
+    add_result("similar_notices", "similar", part)
+    print(json.dumps(part, indent=1, ensure_ascii=False))
+
+
+def add_result(name: str, command: str, part: dict) -> None:
+    """Replace one part of the result file. Each part says where it came from."""
+    content = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
+    source = rag.source("") | {"command": f"python -m scripts.evaluate_agent {command}"}
+    parts = {key: content[key] for key in PARTS if key in content}
+    parts[name] = {"source": source, **part}
+    rag.write(RESULT, {"what": WHAT, "source": source, **parts})
 
 
 def report(split: str) -> None:
-    content = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
-    source = rag.source("") | {
-        "command": f"python -m scripts.evaluate_agent report --split {split}"
-    }
     name = {"dev": "development", "test": "test"}[split]
-    content[name] = {**source, "setup": setup(), **scores(split)}
-    rag.write(RESULT, content)
-    shown = {k: v for k, v in content[name].items() if k != "setup"}
-    print(json.dumps(shown, indent=1, ensure_ascii=False))
+    part = scores(split)
+    add_result(name, f"report --split {split}", {"setup": setup(), **part})
+    print(json.dumps(part, indent=1, ensure_ascii=False))
 
 
 def main() -> None:
