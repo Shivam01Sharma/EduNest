@@ -43,9 +43,11 @@ or quote it.
 3. If the notices do not state the answer, set found to false. A notice on a similar topic is not
 enough. All notices belong to {school}. If the question is about another school, set found to false.
 4. If two notices disagree, the one published later is right.
-5. Give in quotes every sentence that supports the answer. Copy each sentence exactly, in full, with
+5. If the question assumes or asks about something that a notice shows to be wrong or changed, set
+found to true, say so, and give the current fact from the notice.
+6. Give in quotes every sentence that supports the answer. Copy each sentence exactly, in full, with
 the number of its notice. If the answer uses two notices, quote both.
-6. Answer in one to three short sentences. Use the language of the question: English, or Hinglish
+7. Answer in one to three short sentences. Use the language of the question: English, or Hinglish
 (Hindi in Latin letters) if the question is in Hinglish. Quotes stay in the notice's own words.
 Today is {today}."""
 

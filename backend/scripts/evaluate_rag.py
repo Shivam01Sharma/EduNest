@@ -482,6 +482,18 @@ def answer_scores(split: str, mode: str) -> dict:
     }
 
 
+def development_runs() -> list[dict]:
+    """Every answer run on the development questions, so the tuning is visible."""
+    count = len(load_questions("dev"))
+    runs = []
+    for path in sorted(PROGRESS.glob("answers-dev-*.jsonl"), key=lambda p: p.stat().st_ctime):
+        rows = read(path)
+        if len(rows) == count:
+            correct = sum(row["correct"] for row in rows.values())
+            runs.append({"setup": path.stem[-12:], "correct": correct, "of": count})
+    return runs
+
+
 def report(mode: str) -> None:
     for split in ("dev", "test"):
         count = len(load_questions(split))
@@ -502,11 +514,12 @@ def report(mode: str) -> None:
         },
         "answer_model": get_settings().answer_model,
         "judge_model": JUDGE,
-        "setup": setup(mode),
+        "setup": setup(mode) | {"fingerprint": fingerprint(mode)},
         "notes": [
             "correct: checked by code against expected facts, not by an AI.",
             "Ragas scores come from the judge model. Answer relevancy uses strictness 1.",
             f"Answers ran {WORKERS} at a time; search was timed alone, one question at a time.",
+            "search_and_model covers only questions that have an answer; model covers all.",
             "Provider errors were retried and are never counted as a result.",
         ],
         "test": {
@@ -516,6 +529,7 @@ def report(mode: str) -> None:
         "development": {
             "retrieval": retrieval_scores("dev", mode),
             "answers": answer_scores("dev", mode),
+            "runs": development_runs(),
         },
     }
     RESULT.write_text(
