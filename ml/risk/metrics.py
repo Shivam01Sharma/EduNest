@@ -127,7 +127,7 @@ def provenance(command: str) -> dict:
     return {
         "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "commit": git("rev-parse", "HEAD"),
-        "uncommitted_code": bool(git("status", "--porcelain", "--", "ml/risk", "data")),
+        "uncommitted_code": bool(git("status", "--porcelain", "--", "ml", "evals", "data")),
         "command": command,
     }
 
