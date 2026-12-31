@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.clock import school_today
 from app.config import get_settings
 from app.models import School
 from app.rag.embedding import Reranker
@@ -178,7 +179,7 @@ def ask(
         draft = (prompt | writer).invoke(
             {
                 "school": school,
-                "today": (today or dt.date.today()).isoformat(),
+                "today": (today or school_today()).isoformat(),
                 "notices": json.dumps(notices, ensure_ascii=False, indent=1),
                 "question": question,
             }

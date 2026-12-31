@@ -1,6 +1,4 @@
-import datetime as dt
 from typing import Annotated
-from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from langchain_core.embeddings import Embeddings
@@ -9,6 +7,7 @@ from sqlalchemy import insert, select
 from sqlalchemy.orm import Session
 
 from app import scope
+from app.clock import school_today
 from app.models import Audience, Notice, NoticeChunk, School, SchoolClass
 from app.rag.documents import MAX_BYTES, BadDocument, read_document
 from app.rag.embedding import get_embedder
@@ -48,7 +47,7 @@ def save(body: NoticeIn, user: Identity, db: Session, embedder: Embeddings) -> N
             raise HTTPException(status.HTTP_409_CONFLICT, "That notice is already replaced")
     notice = Notice(
         school_id=user.school_id,
-        published_on=dt.datetime.now(ZoneInfo("Asia/Kolkata")).date(),
+        published_on=school_today(),
         is_demo=school.is_demo,
         **body.model_dump(),
     )

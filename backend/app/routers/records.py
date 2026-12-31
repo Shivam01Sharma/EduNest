@@ -1,13 +1,13 @@
 """Students, attendance and exam results."""
 
 import datetime as dt
-from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
 from app import scope, services
+from app.clock import school_today
 from app.models import (
     Attendance,
     ExamResult,
@@ -31,7 +31,7 @@ router = APIRouter(tags=["records"])
 
 
 def _no_future(day: dt.date) -> None:
-    if day > dt.datetime.now(ZoneInfo("Asia/Kolkata")).date():
+    if day > school_today():
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Date is in the future")
 
 
