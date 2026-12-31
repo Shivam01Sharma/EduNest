@@ -7,9 +7,11 @@ Read `docs/SPEC.md` for product and technical details.
 
 | Phase | State |
 |---|---|
-| 1 Foundation | Done: 110 tests pass (`python -m scripts.check`, 2026-12-31) |
-| 2 Risk model | In progress |
+| 1 Foundation | Done |
+| 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
 | 3 to 9 | Not started |
+
+All checks: 152 tests pass (`python -m scripts.check`, 2026-12-31).
 
 ## Commands
 
@@ -24,7 +26,18 @@ uv run python -m scripts.bootstrap             # roles and database (--recreate 
 uv run python -m alembic upgrade head
 uv run python -m app.seed                      # demo data (--reset replaces it)
 uv run python -m uvicorn app.main:app --reload # http://localhost:8000/docs
-uv run python -m scripts.check                 # lint, format, migration drift, all tests
+uv run python -m scripts.check                 # backend and ml: lint, format, drift, all tests
+```
+
+Risk model, from `ml/`. The saved model is in Git, so these are needed only to rebuild it.
+
+```
+python ../data/download_oulad.py               # once: 45 MB into data/raw (not in Git)
+uv sync
+uv run python -m risk.train                    # about 1 minute; validation only
+uv run python -m risk.evaluate                 # final test; refuses a second run per version
+uv run python -m risk.shift                    # how courses changed between years
+uv run python -m risk.demo_records             # invented records for the demo schools
 ```
 
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
@@ -34,16 +47,19 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 ## Folders
 
 - `backend/app` API: `scope.py` role limits, `db.py` school setting, `security.py` login, `seed.py`
+- `backend/app/risk.py` scores and reasons
+- `ml/risk` features, training, test; `ml/artifacts` saved models; `data/` download script;
+  `results/` measured results
 - `backend/migrations`, `backend/scripts`, `backend/tests`
-- `docs/` specification
-- Created when their phase starts: `ml/` training, `data/` data scripts, `evals/` test questions,
-  `results/` measured results, `web/` website
+- `docs/` specification, data credits, model card
+- Created when their phase starts: `evals/` test questions, `web/` website
 
 ## Rules
 
 - No TODOs, stubs or invented results. Metrics are written only by scripts into `results/*.json`
   with date, commit and command.
-- Never tune on test data. Report bad results as they are.
+- Never tune on test data. Report bad results as they are. The 2014J test set has been used for
+  risk 1.0.0; ideas that came from its results need new test data.
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
 - Demo schools, people and notices are fictional and labelled as demo data.
