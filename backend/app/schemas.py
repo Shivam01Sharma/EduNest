@@ -1,7 +1,14 @@
 import datetime as dt
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.models import AttendanceStatus, Audience, Role
 
@@ -154,6 +161,7 @@ class NoticeOut(Out):
     audience: Audience
     class_id: int | None
     published_on: dt.date
+    replaces_id: int | None
     is_demo: bool
 
 
@@ -162,6 +170,32 @@ class NoticeIn(In):
     body: text(20000)
     audience: Audience
     class_id: int | None = None
+    replaces_id: int | None = None
+
+    @field_validator("title", "body", mode="before")
+    @classmethod
+    def no_null_characters(cls, value):
+        """PostgreSQL cannot store them."""
+        return value.replace("\x00", "") if isinstance(value, str) else value
+
+
+class AskIn(In):
+    question: text(500)
+
+
+class SourceOut(Out):
+    notice_id: int
+    title: str
+    published_on: dt.date
+    quote: str
+    start: int
+    end: int
+
+
+class AskOut(Out):
+    found: bool
+    answer: str
+    sources: list[SourceOut]
 
 
 class RiskOut(BaseModel):
