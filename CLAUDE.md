@@ -41,6 +41,12 @@ uv run python -m risk.shift                    # how courses changed between yea
 uv run python -m risk.demo_records             # invented records for the demo schools
 ```
 
+Notice answers, from `backend/`. Install the evaluation tools with `uv sync --group evals`.
+
+```
+uv run python -m scripts.evaluate_rag retrieval --split dev   # also: answers, judge, report
+```
+
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
 Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
 `lotus-lake.example` or `banyan-hill.example`. Password: `DEMO_PASSWORD` in `.env`.
@@ -53,7 +59,9 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   `results/` measured results
 - `backend/migrations`, `backend/scripts`, `backend/tests`
 - `docs/` specification, data credits, model card
-- Created when their phase starts: `evals/` test questions, `web/` website
+- `backend/app/rag` notice search and answers; `backend/scripts/evaluate_rag.py` evaluation
+- `evals/` questions, judge sample, test setup; `evals/progress/` saved work (not in Git)
+- Created when its phase starts: `web/` website
 
 ## Rules
 
@@ -61,6 +69,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   with date, commit and command.
 - Never tune on test data. Report bad results as they are. The 2014J test set has been used for
   risk 1.0.0; ideas that came from its results need new test data.
+- The 100 notice test questions have been used once, with the setup in `evals/test_run.json`. Do not
+  change the questions, the marking, or tune on their results. A changed setup is refused.
 - The risk test used 8,729 unseen records. Never write "ROC-AUC on 32,000+ records".
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.

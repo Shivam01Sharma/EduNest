@@ -35,7 +35,8 @@ Every table except `schools` has `id` and `school_id`.
 | `exam_results` | student, subject, exam_name, exam_date, marks, max_marks |
 | `timetable_slots` | class, subject, teacher, weekday (1 = Monday), period, starts_at, ends_at |
 | `risk_records` | student (one each), as_of_day, features (JSON), source, is_demo. Scores are never stored |
-| `notices` | title, body, audience: all, teachers, parents; class (empty = whole school), published_on, is_demo |
+| `notices` | title, body, audience: all, teachers, parents; class (empty = whole school), published_on, replaces (the older notice it makes invalid), is_demo |
+| `notice_chunks` | notice, position, title, content, embedding (384 numbers), words (keyword index) |
 
 ## School separation
 
@@ -48,7 +49,7 @@ Every table except `schools` has `id` and `school_id`.
    policy to the table owner too.
 4. **Foreign keys** use `(school_id, id)`, so a row cannot point at another school's row.
 5. **Database roles:** `edunest_app` (API) owns nothing, cannot bypass RLS and can write only
-   sessions, attendance, results and notices. `edunest_owner` runs migrations and the seed. The
+   sessions, attendance, results, notices and notice parts. `edunest_owner` runs migrations and the seed. The
    superuser only creates roles and databases.
 
 Login happens before the school is known. An extra read-only policy shows one user by exact email
@@ -80,7 +81,8 @@ Interactive docs: `/docs`.
 | PUT `/results` | admin, teacher of that subject and class |
 | GET `/students/{id}/risk`, `/classes/{id}/risk` | admin, teacher (own classes) |
 | GET `/notices`, `/notices/{id}` | all roles, by audience |
-| POST `/notices`, DELETE `/notices/{id}` | admin |
+| POST `/notices`, POST `/notices/upload` (.txt or .pdf, 2 MB), DELETE `/notices/{id}` | admin |
+| POST `/ask` | all roles; answers from notices they may read |
 | GET `/teacher-assignments` | admin, teacher (own) |
 | GET `/users`, `/parent-links` | admin |
 
@@ -88,8 +90,9 @@ Interactive docs: `/docs`.
 
 3 fictional schools, about 120 students each, for the school year 2026-27. `app/seed.py` makes the
 same data every time. Attendance and marks are random draws from simple rules. They are for
-demonstration only and are never used to train or judge the risk model. Phase 3 brings the
-notices to about 60 per school.
+demonstration only and are never used to train or judge the risk model. Each school has 58
+notices from `app/demo_notices.txt`: same topics, different facts, 13 that replace older ones and
+two with hidden instructions.
 
 ## Risk model
 
@@ -105,13 +108,41 @@ Details, results and limits: `docs/MODEL_CARD.md`. Data: `docs/DATA.md`.
   lookup, so the answer is the same for every student.
 - Demo students have invented OULAD-style records made by `ml/risk/demo_records.py`.
 
+## Answers from notices
+
+Code: `backend/app/rag`. Scores: `results/rag.json`.
+
+1. **Store:** LangChain splits a notice into parts of 500 characters (overlap 80).
+   `intfloat/multilingual-e5-small` embeds them with its `passage:` prefix. A notice and its parts
+   are saved together. Uploaded files are not kept, only their text.
+2. **Search:** by meaning, `query:` prefix, five notices. It starts from the notices this user may
+   read and leaves out replaced ones. Keyword, hybrid and reranked search exist for comparison
+   (`SEARCH_MODE`); on the development questions they did not help.
+3. **Exact, not approximate:** an HNSW index collects neighbours from all schools before row-level
+   security removes them, so a user can get too few results. A test shows this. A school has only
+   a few hundred parts, so there is no vector index.
+4. **Answer:** `gemini-3.5-flash-lite` returns an answer and quotes in a fixed format. Code checks
+   that every quote is in its notice. One false quote, or none, means "not found". The quote is
+   returned with its place in the notice.
+5. **Hidden instructions:** notices are sent as JSON data. The model has no tools and sees only
+   notices this user may read, so an instruction in a notice cannot reach other data. It could
+   still affect wording, which is why it is tested.
+6. **Provider errors** give 503, never "not found".
+
+Notices and questions are sent to Google. On the free tier Google may use them to improve its
+products, so only demo data may be used there. The first question after a start is slower, because
+the model loads.
+
+Evaluation: 150 questions in `evals/questions.jsonl`, 50 for tuning and 100 used once. Code marks
+all answers against expected facts. Ragas with `gemini-3.1-flash-lite` judges 40 test questions,
+chosen before the run (seed 2026). `results/judge_check.json` shows whether the judge sees wrong
+facts.
+
 ## Assistant and models (later phases)
 
 - Routes: **Notices** (RAG with sources), **Records** (database), **Risk** (allowed roles only). It
   can also ask one clarifying question, refuse politely, or combine two routes. LangGraph,
   read-only tools.
-- RAG: LangChain, `intfloat/multilingual-e5-small`, pgvector, meaning and keyword search,
-  reranking, Gemini API. No source means no answer. English and Hinglish.
 
 ## Design system: "The Living Register"
 
