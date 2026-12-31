@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     demo_password: SecretStr = SecretStr("")
     cookie_secure: bool = False
     session_hours: int = 12
+    risk_model: str = "risk-1.0.0"
 
     def _url(self, user: str, password: SecretStr, database: str | None) -> URL:
         return URL.create(
