@@ -17,10 +17,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 
 from app.main import app
+from app.rag.embedding import get_embedder
 from scripts.bootstrap import bootstrap
-from scripts.testdb import PASSWORD, build
+from scripts.testdb import PASSWORD, WordEmbeddings, build
 
 A, B = "neem-valley", "lotus-lake"
+app.dependency_overrides[get_embedder] = WordEmbeddings
 
 
 @pytest.fixture(scope="session")

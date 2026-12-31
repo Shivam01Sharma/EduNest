@@ -11,9 +11,11 @@ import argparse
 import datetime as dt
 import json
 import random
+import re
 from pathlib import Path
 
-from sqlalchemy import Engine, cast, create_engine, func, insert, literal, select, text
+from langchain_core.embeddings import Embeddings
+from sqlalchemy import Engine, cast, create_engine, func, insert, literal, select, text, update
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Session
 
@@ -24,6 +26,7 @@ from app.models import (
     Audience,
     ExamResult,
     Notice,
+    NoticeChunk,
     ParentLink,
     RiskRecord,
     Role,
@@ -35,11 +38,14 @@ from app.models import (
     TimetableSlot,
     User,
 )
+from app.rag.embedding import get_embedder
+from app.rag.index import chunk_rows
 from app.security import hasher
 
 SEED = 2026
 ACADEMIC_YEAR = "2026-27"
 RISK_RECORDS = Path(__file__).with_name("demo_risk_records.json")  # made by ml/risk/demo_records.py
+NOTICES = Path(__file__).with_name("demo_notices.txt")
 CLASSES = [(9, "A"), (9, "B"), (10, "A"), (10, "B")]
 SUBJECTS = [
     ("ENG", "English", 4),
@@ -72,33 +78,18 @@ SCHOOLS = [
         "name": "Neem Valley Demo School",
         "city": "Rampura (fictional)",
         "sizes": (31, 29, 30, 30),
-        "fee": "4,200",
-        "fee_day": 10,
-        "ptm": "16 January 2027",
-        "bus": "7:10 am",
-        "trip": "the science museum",
     },
     {
         "slug": "lotus-lake",
         "name": "Lotus Lake Demo Academy",
         "city": "Sundarpur (fictional)",
         "sizes": (30, 28, 32, 28),
-        "fee": "5,600",
-        "fee_day": 15,
-        "ptm": "23 January 2027",
-        "bus": "6:50 am",
-        "trip": "the bird sanctuary",
     },
     {
         "slug": "banyan-hill",
         "name": "Banyan Hill Demo Public School",
         "city": "Devgarh (fictional)",
         "sizes": (32, 30, 31, 29),
-        "fee": "3,850",
-        "fee_day": 7,
-        "ptm": "9 January 2027",
-        "bus": "7:25 am",
-        "trip": "the old fort",
     },
 ]
 FIRST = [
@@ -200,60 +191,31 @@ def attendance_for(rng: random.Random, diligence: float, days: list[dt.date]) ->
     return statuses
 
 
-def notices_for(school: dict, class_id: int) -> list[dict]:
-    fee_day = school["fee_day"]
-    rows = [
-        (
-            "Fourth quarter fee",
-            f"The fourth quarter fee is Rs {school['fee']}. Please pay it by {fee_day} January "
-            "2027 at the school office or by bank transfer.",
-            Audience.parents,
-            None,
-            dt.date(2026, 12, 14),
-        ),
-        (
-            "Parent-teacher meeting",
-            f"The next parent-teacher meeting is on {school['ptm']} from 9:00 am to 12:30 pm. "
-            "Please bring your child's report card.",
-            Audience.all,
-            None,
-            dt.date(2026, 12, 16),
-        ),
-        (
-            "Winter bus timing",
-            f"From 4 January 2027 the first school bus leaves at {school['bus']}. Students should "
-            "reach their stop five minutes early.",
-            Audience.all,
-            None,
-            dt.date(2026, 12, 17),
-        ),
-        (
-            "Unit Test 2 marks entry",
-            "All teachers must enter Unit Test 2 marks before the winter break and check them "
-            "against the answer sheets.",
-            Audience.teachers,
-            None,
-            dt.date(2026, 12, 7),
-        ),
-        (
-            "Class 9-A visit",
-            f"Class 9-A will visit {school['trip']} on 22 January 2027. Signed consent forms are "
-            "due one week before the visit.",
-            Audience.parents,
-            class_id,
-            dt.date(2026, 12, 15),
-        ),
-        (
-            "Winter break",
-            "The school is closed for winter break after 18 December 2026 and reopens on 4 "
-            "January 2027.",
-            Audience.all,
-            None,
-            dt.date(2026, 12, 10),
-        ),
-    ]
-    keys = ("title", "body", "audience", "class_id", "published_on")
-    return [dict(zip(keys, row, strict=True), is_demo=True) for row in rows]
+def notices_for(school: dict, class_ids: dict[str, int]) -> tuple[list[dict], dict[str, str]]:
+    """Notices of one school, and which title replaces which. The file explains its format."""
+    place = SCHOOLS.index(school)
+    rows, replaces = [], {}
+    for block in re.split(r"^## ", NOTICES.read_text(encoding="utf-8"), flags=re.M)[1:]:
+        heading, body = block.split("\n", 1)
+        title, audience, published, *rest = heading.split(" | ")
+        options = dict(option.split("=", 1) for option in rest)
+        if options.get("only", school["slug"]) != school["slug"]:
+            continue
+        if "replaces" in options:
+            replaces[title] = options["replaces"]
+        rows.append(
+            {
+                "title": title,
+                "body": re.sub(
+                    r"\[\[(.+?)\]\]", lambda fact: fact[1].split("|")[place], body
+                ).strip(),
+                "audience": Audience(audience),
+                "class_id": class_ids[options["class"]] if "class" in options else None,
+                "published_on": dt.date.fromisoformat(published),
+                "is_demo": True,
+            }
+        )
+    return rows, replaces
 
 
 def risk_records_for(index: int, student_ids: list[int], traits: list[tuple]) -> list[dict]:
@@ -283,7 +245,9 @@ def bulk_add(db: Session, model, school_id: int, rows: list[dict]) -> None:
     db.execute(insert(model).from_select(names, select(literal(school_id), *data.c)))
 
 
-def seed_school(db: Session, index: int, school: dict, rng: random.Random, password: str) -> None:
+def seed_school(
+    db: Session, index: int, school: dict, rng: random.Random, password: str, embedder: Embeddings
+) -> None:
     school_id = db.scalar(text("SELECT nextval(pg_get_serial_sequence('schools', 'id'))"))
     set_school(db, school_id)
     db.add(
@@ -427,12 +391,23 @@ def seed_school(db: Session, index: int, school: dict, rng: random.Random, passw
                 )
     bulk_add(db, Attendance, school_id, attendance)
     bulk_add(db, ExamResult, school_id, results)
-    add(Notice, notices_for(school, class_ids[0]))
+    names = [f"{grade}-{section}" for grade, section in CLASSES]
+    notices, replaces = notices_for(school, dict(zip(names, class_ids, strict=True)))
+    notice_ids = dict(zip((row["title"] for row in notices), add(Notice, notices), strict=True))
+    for new, old in replaces.items():
+        db.execute(
+            update(Notice).where(Notice.id == notice_ids[new]).values(replaces_id=notice_ids[old])
+        )
+    parts = [(notice_ids[row["title"]], row["title"], row["body"]) for row in notices]
+    add(NoticeChunk, chunk_rows(parts, embedder))
     add(RiskRecord, risk_records_for(index, student_ids, traits))
 
 
-def seed(engine: Engine, password: str, *, reset: bool = False) -> dict[str, dict[str, int]]:
+def seed(
+    engine: Engine, password: str, *, reset: bool = False, embedder: Embeddings | None = None
+) -> dict[str, dict[str, int]]:
     counts = {}
+    embedder = embedder or get_embedder()
     with Session(engine) as db, db.begin():
         # Row-level security hides rows from the owner too, so ask the ID counter instead.
         if db.scalar(text("SELECT is_called FROM schools_id_seq")) and not reset:
@@ -440,7 +415,7 @@ def seed(engine: Engine, password: str, *, reset: bool = False) -> dict[str, dic
         db.execute(text("TRUNCATE schools RESTART IDENTITY CASCADE"))
         for index, school in enumerate(SCHOOLS):
             rng = random.Random(SEED + index)  # noqa: S311 - demo data, not security
-            seed_school(db, index, school, rng, password)
+            seed_school(db, index, school, rng, password, embedder)
             counts[school["slug"]] = {
                 model.__tablename__: db.scalar(select(func.count()).select_from(model))
                 for model in (

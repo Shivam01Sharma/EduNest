@@ -4,7 +4,7 @@ import pytest
 
 from app.models import Base
 from app.seed import seed
-from tests.conftest import PASSWORD
+from tests.conftest import PASSWORD, WordEmbeddings
 
 
 def fingerprint(truth):
@@ -22,8 +22,8 @@ def test_seed_needs_reset_to_replace_data_and_is_repeatable(owner_engine, truth)
     before = fingerprint(truth)
     assert None not in before.values()
     with pytest.raises(SystemExit, match="--reset"):
-        seed(owner_engine, PASSWORD)
-    seed(owner_engine, PASSWORD, reset=True)
+        seed(owner_engine, PASSWORD, embedder=WordEmbeddings())
+    seed(owner_engine, PASSWORD, reset=True, embedder=WordEmbeddings())
     assert fingerprint(truth) == before
 
 
@@ -74,3 +74,25 @@ def test_attendance_and_marks_are_believable(value):
         JOIN (SELECT student_id, avg(marks / max_marks) score FROM exam_results GROUP BY 1) r
         USING (student_id)"""
     assert 0.3 < value(correlation) < 0.9
+
+
+def test_each_school_has_about_60_searchable_notices(truth):
+    rows = truth.execute(
+        """SELECT count(*), count(DISTINCT title), count(replaces_id), sum(least(parts, 1)),
+                  bool_or(body LIKE '%[[%' OR body LIKE '%|%')
+           FROM (SELECT n.*, (SELECT count(*) FROM notice_chunks c WHERE c.notice_id = n.id) parts
+                 FROM notices n) x GROUP BY school_id"""
+    ).fetchall()
+    assert rows == [(58, 58, 13, 58, False)] * 3
+
+
+def test_the_same_notice_has_different_facts_in_each_school(column):
+    bodies = column("SELECT body FROM notices WHERE title = 'Fourth quarter fee'")
+    assert len(set(bodies)) == 3
+
+
+def test_a_newer_notice_replaces_an_older_one_for_the_same_readers(value):
+    wrong = """SELECT count(*) FROM notices new JOIN notices old ON old.id = new.replaces_id
+               WHERE new.published_on <= old.published_on OR new.audience <> old.audience
+                  OR new.class_id IS DISTINCT FROM old.class_id"""
+    assert value(wrong) == 0
