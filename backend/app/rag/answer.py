@@ -92,7 +92,7 @@ class ProviderError(Exception):
 
 
 @lru_cache
-def get_writer() -> Runnable:
+def get_writer(retries: int = 2) -> Runnable:
     from langchain_google_genai import ChatGoogleGenerativeAI
 
     settings = get_settings()
@@ -102,7 +102,7 @@ def get_writer() -> Runnable:
         model=settings.answer_model,
         api_key=settings.gemini_api_key,
         timeout=30,
-        max_retries=2,
+        max_retries=retries,
     )
     return model.with_structured_output(Draft, method="json_schema")
 

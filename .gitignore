@@ -11,6 +11,7 @@ EDUNEST_PROMPTS.md
 # Data, models, tracking
 data/raw/
 data/interim/
+evals/progress/
 *.joblib
 *.pkl
 *.safetensors
