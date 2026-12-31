@@ -282,3 +282,32 @@ class RiskRecord(SchoolOwned):
     features: Mapped[dict[str, float | None]] = mapped_column(JSONB)
     source: Mapped[str] = mapped_column(String(200))
     is_demo: Mapped[bool] = mapped_column(default=False)
+
+
+class Chat(SchoolOwned):
+    """One conversation of one user with the assistant. Only that user can open or delete it."""
+
+    __tablename__ = "chats"
+    __table_args__ = (
+        UniqueConstraint("school_id", "id"),
+        same_school("user_id", "users"),
+    )
+
+    user_id: Mapped[int] = mapped_column(index=True)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
+class ChatMessage(SchoolOwned):
+    __tablename__ = "chat_messages"
+    __table_args__ = (same_school("chat_id", "chats"),)
+
+    chat_id: Mapped[int] = mapped_column(index=True)
+    question: Mapped[str] = mapped_column(String(500))
+    understood: Mapped[dict] = mapped_column(JSONB)  # what was looked up, for "and last month?"
+    outcome: Mapped[str] = mapped_column(String(20))
+    answer: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
