@@ -31,6 +31,7 @@ class Need(BaseModel):
     query: str | None = Field(None, description="search_notices only: a complete question")
     student: str | None = Field(None, description="Student's name as given, without the class")
     class_name: str | None = Field(None, description="Class, for example 9-A")
+    roll_no: int | None = Field(None, description="Roll number, only if the user gives one")
     subject: str | None = Field(None, description="results or timetable: one of the subjects")
     exam: str | None = Field(None, description="results only: one of the exams")
     weekday: Weekday | None = Field(None, description="timetable only")
