@@ -147,7 +147,7 @@ def test_own_row_cannot_point_at_the_other_schools_student(app_db, value, school
     assert isinstance(error.value.orig, ForeignKeyViolation)
 
 
-@pytest.mark.parametrize("table", ["schools", "users", "students", "parent_links"])
+@pytest.mark.parametrize("table", ["schools", "users", "students", "parent_links", "risk_records"])
 def test_api_role_has_no_write_permission_where_it_needs_none(app_db, table):
     with pytest.raises(ProgrammingError, match="permission denied"):
         app_db.execute(text(f"DELETE FROM {table}"))
@@ -200,7 +200,12 @@ def test_api_hides_the_other_schools_records(client_for, value, school_ids, logi
         f"notices/{notice}",
     ]
     if login != "parent1":  # parents get 403 here before any lookup
-        urls += [f"classes/{class_id}/students", f"classes/{class_id}/attendance?day=2026-07-01"]
+        urls += [
+            f"classes/{class_id}/students",
+            f"classes/{class_id}/attendance?day=2026-07-01",
+            f"students/{student}/risk",
+            f"classes/{class_id}/risk",
+        ]
     for url in urls:
         assert client.get(f"/api/{url}").status_code == 404, url
     assert client.get("/api/school").json()["id"] == school_ids[A]
