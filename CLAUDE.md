@@ -9,7 +9,8 @@ Read `docs/SPEC.md` for product and technical details.
 |---|---|
 | 1 Foundation | Done |
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
-| 3 to 9 | Not started |
+| 3 RAG | Built; waiting for the owner to review the questions before the first evaluation run |
+| 4 to 9 | Not started |
 
 All checks: 157 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
 
