@@ -1,0 +1,1573 @@
+{
+  "what": "Original and fine-tuned search model, once on the new test part",
+  "model_version": "edunest-e5-small-1.0.0",
+  "source": {
+    "date": "2026-12-31T16:20:35+00:00",
+    "commit": "fe47ff44c8d83a3093d27e40e84bba98d82a2d8b",
+    "uncommitted_code": false,
+    "command": "python -m search.evaluate"
+  },
+  "tested_on": "2026-12-31",
+  "base_model": {
+    "name": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "fine_tuned_sha256": "92ed8c19898c7c07121c191185846d67a32bd014078862717a2a028b403008bc",
+  "benchmark_sha256": {
+    "train": "ed07d51fe7cb490be0fa6a270199aa28baab86179ed1ab6162fcf6c20a92f4cb",
+    "validation": "0af62ae619528c9c90b10adbdf1fae6e5542fd5603b0b868710ec085ff9b9646",
+    "test": "0889e7295b9f4cf154685b80d409bf7b1816853b5db13d8b646d86e32c18c218"
+  },
+  "intervals": "95%, whole topics drawn again 10000 times",
+  "limits": [
+    "All questions and notices are invented and come from the same writer, in every part.",
+    "Training questions follow sentence patterns that are filled with facts; the test questions were written one by one.",
+    "Each question searches 124 test notices with one vector each. A real school has other notices, longer ones and older versions, so these scores do not carry over to the app.",
+    "The four notices of a topic share their wording on purpose. Real notices differ more.",
+    "The original model already did well on validation, so validation could say little about which settings are best."
+  ],
+  "places_are": "[original, fine-tuned] place of the correct notice, 1 = first",
+  "sizes": {
+    "topics": 31,
+    "notices": 124,
+    "questions": {
+      "all": 339,
+      "english": 124,
+      "hinglish": 215
+    }
+  },
+  "scores": {
+    "all": {
+      "recall@1": {
+        "original": 0.8112,
+        "original_95": [
+          0.7633,
+          0.8534
+        ],
+        "fine_tuned": 0.764,
+        "fine_tuned_95": [
+          0.6853,
+          0.8348
+        ],
+        "difference": -0.0472,
+        "difference_95": [
+          -0.1085,
+          0.0059
+        ]
+      },
+      "recall@5": {
+        "original": 0.9351,
+        "original_95": [
+          0.9029,
+          0.9645
+        ],
+        "fine_tuned": 0.9056,
+        "fine_tuned_95": [
+          0.8639,
+          0.9436
+        ],
+        "difference": -0.0295,
+        "difference_95": [
+          -0.0649,
+          0.0029
+        ]
+      },
+      "mrr": {
+        "original": 0.8621,
+        "original_95": [
+          0.8266,
+          0.8944
+        ],
+        "fine_tuned": 0.8284,
+        "fine_tuned_95": [
+          0.7714,
+          0.8793
+        ],
+        "difference": -0.0337,
+        "difference_95": [
+          -0.0787,
+          0.0062
+        ]
+      }
+    },
+    "english": {
+      "recall@1": {
+        "original": 0.9597,
+        "original_95": [
+          0.9113,
+          1.0
+        ],
+        "fine_tuned": 0.8871,
+        "fine_tuned_95": [
+          0.8145,
+          0.9516
+        ],
+        "difference": -0.0726,
+        "difference_95": [
+          -0.1371,
+          -0.0161
+        ]
+      },
+      "recall@5": {
+        "original": 1.0,
+        "original_95": [
+          1.0,
+          1.0
+        ],
+        "fine_tuned": 0.9839,
+        "fine_tuned_95": [
+          0.9597,
+          1.0
+        ],
+        "difference": -0.0161,
+        "difference_95": [
+          -0.0403,
+          0.0
+        ]
+      },
+      "mrr": {
+        "original": 0.9738,
+        "original_95": [
+          0.9402,
+          1.0
+        ],
+        "fine_tuned": 0.9246,
+        "fine_tuned_95": [
+          0.8771,
+          0.9649
+        ],
+        "difference": -0.0492,
+        "difference_95": [
+          -0.0944,
+          -0.0105
+        ]
+      }
+    },
+    "hinglish": {
+      "recall@1": {
+        "original": 0.7256,
+        "original_95": [
+          0.6635,
+          0.7841
+        ],
+        "fine_tuned": 0.693,
+        "fine_tuned_95": [
+          0.5991,
+          0.7757
+        ],
+        "difference": -0.0326,
+        "difference_95": [
+          -0.1028,
+          0.0369
+        ]
+      },
+      "recall@5": {
+        "original": 0.8977,
+        "original_95": [
+          0.8472,
+          0.9439
+        ],
+        "fine_tuned": 0.8605,
+        "fine_tuned_95": [
+          0.7972,
+          0.9163
+        ],
+        "difference": -0.0372,
+        "difference_95": [
+          -0.088,
+          0.0093
+        ]
+      },
+      "mrr": {
+        "original": 0.7977,
+        "original_95": [
+          0.7479,
+          0.8441
+        ],
+        "fine_tuned": 0.7729,
+        "fine_tuned_95": [
+          0.7031,
+          0.8366
+        ],
+        "difference": -0.0248,
+        "difference_95": [
+          -0.0778,
+          0.0243
+        ]
+      }
+    }
+  },
+  "questions_changed": {
+    "correct_notice_higher": 34,
+    "same_place": 242,
+    "correct_notice_lower": 63
+  },
+  "decision": {
+    "rule": "Use the fine-tuned model only if all of these are true on the new test part: (1) its MRR is higher; (2) the 95% confidence interval of the MRR difference, with whole topics drawn again, is above zero; (3) its recall@5 is not lower for English; (4) its recall@5 is not lower for Hinglish. Otherwise keep the original model. Each model is run once on the test part. Each question searches all notices of its own part.",
+    "checks": {
+      "mrr_is_higher": false,
+      "mrr_difference_interval_is_above_zero": false,
+      "recall@5_is_not_lower_for_english": false,
+      "recall@5_is_not_lower_for_hinglish": false
+    },
+    "use_fine_tuned": false
+  },
+  "places": {
+    "test-01-q01": [
+      1,
+      1
+    ],
+    "test-01-q02": [
+      1,
+      1
+    ],
+    "test-01-q03": [
+      1,
+      1
+    ],
+    "test-01-q04": [
+      1,
+      1
+    ],
+    "test-01-q05": [
+      1,
+      1
+    ],
+    "test-01-q06": [
+      1,
+      1
+    ],
+    "test-01-q07": [
+      1,
+      1
+    ],
+    "test-01-q08": [
+      1,
+      1
+    ],
+    "test-01-q09": [
+      1,
+      1
+    ],
+    "test-01-q10": [
+      1,
+      1
+    ],
+    "test-01-q11": [
+      4,
+      1
+    ],
+    "test-02-q01": [
+      1,
+      1
+    ],
+    "test-02-q02": [
+      1,
+      1
+    ],
+    "test-02-q03": [
+      3,
+      4
+    ],
+    "test-02-q04": [
+      1,
+      1
+    ],
+    "test-02-q05": [
+      1,
+      1
+    ],
+    "test-02-q06": [
+      1,
+      1
+    ],
+    "test-02-q07": [
+      1,
+      1
+    ],
+    "test-02-q08": [
+      1,
+      1
+    ],
+    "test-02-q09": [
+      1,
+      1
+    ],
+    "test-02-q10": [
+      1,
+      1
+    ],
+    "test-02-q11": [
+      1,
+      1
+    ],
+    "test-03-q01": [
+      1,
+      1
+    ],
+    "test-03-q02": [
+      1,
+      1
+    ],
+    "test-03-q03": [
+      1,
+      1
+    ],
+    "test-03-q04": [
+      1,
+      1
+    ],
+    "test-03-q05": [
+      1,
+      1
+    ],
+    "test-03-q06": [
+      1,
+      1
+    ],
+    "test-03-q07": [
+      1,
+      1
+    ],
+    "test-03-q08": [
+      2,
+      1
+    ],
+    "test-03-q09": [
+      1,
+      1
+    ],
+    "test-03-q10": [
+      1,
+      1
+    ],
+    "test-03-q11": [
+      1,
+      1
+    ],
+    "test-04-q01": [
+      1,
+      1
+    ],
+    "test-04-q02": [
+      1,
+      1
+    ],
+    "test-04-q03": [
+      1,
+      1
+    ],
+    "test-04-q04": [
+      1,
+      1
+    ],
+    "test-04-q05": [
+      4,
+      1
+    ],
+    "test-04-q06": [
+      1,
+      1
+    ],
+    "test-04-q07": [
+      1,
+      1
+    ],
+    "test-04-q08": [
+      1,
+      1
+    ],
+    "test-04-q09": [
+      1,
+      1
+    ],
+    "test-04-q10": [
+      1,
+      1
+    ],
+    "test-05-q01": [
+      1,
+      1
+    ],
+    "test-05-q02": [
+      4,
+      4
+    ],
+    "test-05-q03": [
+      1,
+      1
+    ],
+    "test-05-q04": [
+      1,
+      1
+    ],
+    "test-05-q05": [
+      3,
+      1
+    ],
+    "test-05-q06": [
+      1,
+      1
+    ],
+    "test-05-q07": [
+      1,
+      1
+    ],
+    "test-05-q08": [
+      1,
+      5
+    ],
+    "test-05-q09": [
+      1,
+      1
+    ],
+    "test-05-q10": [
+      4,
+      2
+    ],
+    "test-05-q11": [
+      2,
+      1
+    ],
+    "test-06-q01": [
+      1,
+      1
+    ],
+    "test-06-q02": [
+      1,
+      1
+    ],
+    "test-06-q03": [
+      1,
+      1
+    ],
+    "test-06-q04": [
+      1,
+      1
+    ],
+    "test-06-q05": [
+      1,
+      1
+    ],
+    "test-06-q06": [
+      23,
+      1
+    ],
+    "test-06-q07": [
+      1,
+      1
+    ],
+    "test-06-q08": [
+      1,
+      1
+    ],
+    "test-06-q09": [
+      1,
+      1
+    ],
+    "test-06-q10": [
+      1,
+      1
+    ],
+    "test-06-q11": [
+      1,
+      1
+    ],
+    "test-07-q01": [
+      1,
+      1
+    ],
+    "test-07-q02": [
+      1,
+      1
+    ],
+    "test-07-q03": [
+      1,
+      1
+    ],
+    "test-07-q04": [
+      1,
+      1
+    ],
+    "test-07-q05": [
+      1,
+      1
+    ],
+    "test-07-q06": [
+      1,
+      1
+    ],
+    "test-07-q07": [
+      1,
+      1
+    ],
+    "test-07-q08": [
+      2,
+      1
+    ],
+    "test-07-q09": [
+      1,
+      1
+    ],
+    "test-07-q10": [
+      1,
+      1
+    ],
+    "test-07-q11": [
+      1,
+      1
+    ],
+    "test-08-q01": [
+      1,
+      1
+    ],
+    "test-08-q02": [
+      1,
+      1
+    ],
+    "test-08-q03": [
+      1,
+      1
+    ],
+    "test-08-q04": [
+      1,
+      1
+    ],
+    "test-08-q05": [
+      1,
+      1
+    ],
+    "test-08-q06": [
+      1,
+      1
+    ],
+    "test-08-q07": [
+      1,
+      1
+    ],
+    "test-08-q08": [
+      1,
+      1
+    ],
+    "test-08-q09": [
+      1,
+      1
+    ],
+    "test-08-q10": [
+      1,
+      1
+    ],
+    "test-08-q11": [
+      1,
+      10
+    ],
+    "test-09-q01": [
+      1,
+      1
+    ],
+    "test-09-q02": [
+      3,
+      5
+    ],
+    "test-09-q03": [
+      1,
+      3
+    ],
+    "test-09-q04": [
+      3,
+      1
+    ],
+    "test-09-q05": [
+      4,
+      5
+    ],
+    "test-09-q06": [
+      2,
+      2
+    ],
+    "test-09-q07": [
+      1,
+      2
+    ],
+    "test-09-q08": [
+      3,
+      11
+    ],
+    "test-09-q09": [
+      2,
+      1
+    ],
+    "test-09-q10": [
+      1,
+      2
+    ],
+    "test-09-q11": [
+      5,
+      14
+    ],
+    "test-10-q01": [
+      1,
+      1
+    ],
+    "test-10-q02": [
+      1,
+      1
+    ],
+    "test-10-q03": [
+      1,
+      4
+    ],
+    "test-10-q04": [
+      1,
+      2
+    ],
+    "test-10-q05": [
+      6,
+      6
+    ],
+    "test-10-q06": [
+      1,
+      2
+    ],
+    "test-10-q07": [
+      7,
+      10
+    ],
+    "test-10-q08": [
+      3,
+      4
+    ],
+    "test-10-q09": [
+      1,
+      1
+    ],
+    "test-10-q10": [
+      1,
+      1
+    ],
+    "test-10-q11": [
+      1,
+      1
+    ],
+    "test-11-q01": [
+      1,
+      1
+    ],
+    "test-11-q02": [
+      2,
+      1
+    ],
+    "test-11-q03": [
+      1,
+      1
+    ],
+    "test-11-q04": [
+      1,
+      1
+    ],
+    "test-11-q05": [
+      1,
+      1
+    ],
+    "test-11-q06": [
+      1,
+      1
+    ],
+    "test-11-q07": [
+      1,
+      1
+    ],
+    "test-11-q08": [
+      1,
+      1
+    ],
+    "test-11-q09": [
+      1,
+      1
+    ],
+    "test-11-q10": [
+      9,
+      7
+    ],
+    "test-11-q11": [
+      1,
+      6
+    ],
+    "test-12-q01": [
+      1,
+      1
+    ],
+    "test-12-q02": [
+      1,
+      1
+    ],
+    "test-12-q03": [
+      1,
+      7
+    ],
+    "test-12-q04": [
+      2,
+      42
+    ],
+    "test-12-q05": [
+      1,
+      1
+    ],
+    "test-12-q06": [
+      1,
+      1
+    ],
+    "test-12-q07": [
+      1,
+      2
+    ],
+    "test-12-q08": [
+      1,
+      20
+    ],
+    "test-12-q09": [
+      1,
+      3
+    ],
+    "test-12-q10": [
+      2,
+      13
+    ],
+    "test-12-q11": [
+      1,
+      1
+    ],
+    "test-13-q01": [
+      1,
+      1
+    ],
+    "test-13-q02": [
+      4,
+      2
+    ],
+    "test-13-q03": [
+      1,
+      1
+    ],
+    "test-13-q04": [
+      1,
+      2
+    ],
+    "test-13-q05": [
+      5,
+      10
+    ],
+    "test-13-q06": [
+      1,
+      1
+    ],
+    "test-13-q07": [
+      1,
+      1
+    ],
+    "test-13-q08": [
+      1,
+      1
+    ],
+    "test-13-q09": [
+      1,
+      4
+    ],
+    "test-13-q10": [
+      1,
+      2
+    ],
+    "test-13-q11": [
+      1,
+      1
+    ],
+    "test-14-q01": [
+      1,
+      1
+    ],
+    "test-14-q02": [
+      1,
+      1
+    ],
+    "test-14-q03": [
+      1,
+      1
+    ],
+    "test-14-q04": [
+      1,
+      1
+    ],
+    "test-14-q05": [
+      3,
+      1
+    ],
+    "test-14-q06": [
+      2,
+      1
+    ],
+    "test-14-q07": [
+      1,
+      1
+    ],
+    "test-14-q08": [
+      1,
+      1
+    ],
+    "test-14-q09": [
+      1,
+      1
+    ],
+    "test-14-q10": [
+      2,
+      2
+    ],
+    "test-14-q11": [
+      1,
+      1
+    ],
+    "test-15-q01": [
+      1,
+      1
+    ],
+    "test-15-q02": [
+      1,
+      1
+    ],
+    "test-15-q03": [
+      1,
+      1
+    ],
+    "test-15-q04": [
+      1,
+      1
+    ],
+    "test-15-q05": [
+      1,
+      1
+    ],
+    "test-15-q06": [
+      1,
+      1
+    ],
+    "test-15-q07": [
+      1,
+      1
+    ],
+    "test-15-q08": [
+      6,
+      13
+    ],
+    "test-15-q09": [
+      1,
+      1
+    ],
+    "test-15-q10": [
+      1,
+      1
+    ],
+    "test-15-q11": [
+      1,
+      1
+    ],
+    "test-16-q01": [
+      1,
+      1
+    ],
+    "test-16-q02": [
+      1,
+      1
+    ],
+    "test-16-q03": [
+      2,
+      1
+    ],
+    "test-16-q04": [
+      1,
+      1
+    ],
+    "test-16-q05": [
+      1,
+      1
+    ],
+    "test-16-q06": [
+      1,
+      1
+    ],
+    "test-16-q07": [
+      1,
+      1
+    ],
+    "test-16-q08": [
+      17,
+      33
+    ],
+    "test-16-q09": [
+      1,
+      1
+    ],
+    "test-16-q10": [
+      1,
+      1
+    ],
+    "test-16-q11": [
+      1,
+      1
+    ],
+    "test-17-q01": [
+      1,
+      1
+    ],
+    "test-17-q02": [
+      1,
+      2
+    ],
+    "test-17-q03": [
+      1,
+      1
+    ],
+    "test-17-q04": [
+      1,
+      1
+    ],
+    "test-17-q05": [
+      1,
+      1
+    ],
+    "test-17-q06": [
+      4,
+      10
+    ],
+    "test-17-q07": [
+      1,
+      1
+    ],
+    "test-17-q08": [
+      1,
+      1
+    ],
+    "test-17-q09": [
+      1,
+      1
+    ],
+    "test-17-q10": [
+      1,
+      1
+    ],
+    "test-17-q11": [
+      1,
+      1
+    ],
+    "test-18-q01": [
+      1,
+      1
+    ],
+    "test-18-q02": [
+      2,
+      3
+    ],
+    "test-18-q03": [
+      1,
+      1
+    ],
+    "test-18-q04": [
+      4,
+      1
+    ],
+    "test-18-q05": [
+      1,
+      1
+    ],
+    "test-18-q06": [
+      1,
+      1
+    ],
+    "test-18-q07": [
+      27,
+      10
+    ],
+    "test-18-q08": [
+      1,
+      1
+    ],
+    "test-18-q09": [
+      1,
+      1
+    ],
+    "test-18-q10": [
+      1,
+      4
+    ],
+    "test-18-q11": [
+      1,
+      1
+    ],
+    "test-19-q01": [
+      1,
+      2
+    ],
+    "test-19-q02": [
+      1,
+      2
+    ],
+    "test-19-q03": [
+      4,
+      3
+    ],
+    "test-19-q04": [
+      1,
+      2
+    ],
+    "test-19-q05": [
+      1,
+      2
+    ],
+    "test-19-q06": [
+      3,
+      1
+    ],
+    "test-19-q07": [
+      3,
+      1
+    ],
+    "test-19-q08": [
+      1,
+      1
+    ],
+    "test-19-q09": [
+      1,
+      1
+    ],
+    "test-19-q10": [
+      1,
+      1
+    ],
+    "test-20-q01": [
+      1,
+      1
+    ],
+    "test-20-q02": [
+      1,
+      2
+    ],
+    "test-20-q03": [
+      1,
+      1
+    ],
+    "test-20-q04": [
+      1,
+      1
+    ],
+    "test-20-q05": [
+      18,
+      12
+    ],
+    "test-20-q06": [
+      1,
+      1
+    ],
+    "test-20-q07": [
+      1,
+      1
+    ],
+    "test-20-q08": [
+      2,
+      1
+    ],
+    "test-20-q09": [
+      1,
+      1
+    ],
+    "test-20-q10": [
+      1,
+      1
+    ],
+    "test-20-q11": [
+      1,
+      1
+    ],
+    "test-21-q01": [
+      1,
+      1
+    ],
+    "test-21-q02": [
+      20,
+      10
+    ],
+    "test-21-q03": [
+      1,
+      1
+    ],
+    "test-21-q04": [
+      1,
+      1
+    ],
+    "test-21-q05": [
+      107,
+      111
+    ],
+    "test-21-q06": [
+      1,
+      1
+    ],
+    "test-21-q07": [
+      1,
+      1
+    ],
+    "test-21-q08": [
+      27,
+      74
+    ],
+    "test-21-q09": [
+      1,
+      1
+    ],
+    "test-21-q10": [
+      2,
+      1
+    ],
+    "test-21-q11": [
+      1,
+      1
+    ],
+    "test-22-q01": [
+      1,
+      1
+    ],
+    "test-22-q02": [
+      2,
+      2
+    ],
+    "test-22-q03": [
+      1,
+      1
+    ],
+    "test-22-q04": [
+      1,
+      1
+    ],
+    "test-22-q05": [
+      1,
+      2
+    ],
+    "test-22-q06": [
+      1,
+      2
+    ],
+    "test-22-q07": [
+      1,
+      1
+    ],
+    "test-22-q08": [
+      7,
+      1
+    ],
+    "test-22-q09": [
+      1,
+      1
+    ],
+    "test-22-q10": [
+      1,
+      1
+    ],
+    "test-22-q11": [
+      1,
+      1
+    ],
+    "test-23-q01": [
+      1,
+      1
+    ],
+    "test-23-q02": [
+      1,
+      1
+    ],
+    "test-23-q03": [
+      1,
+      1
+    ],
+    "test-23-q04": [
+      1,
+      1
+    ],
+    "test-23-q05": [
+      19,
+      19
+    ],
+    "test-23-q06": [
+      1,
+      1
+    ],
+    "test-23-q07": [
+      1,
+      1
+    ],
+    "test-23-q08": [
+      7,
+      6
+    ],
+    "test-23-q09": [
+      1,
+      1
+    ],
+    "test-23-q10": [
+      82,
+      1
+    ],
+    "test-23-q11": [
+      1,
+      1
+    ],
+    "test-24-q01": [
+      1,
+      1
+    ],
+    "test-24-q02": [
+      23,
+      1
+    ],
+    "test-24-q03": [
+      1,
+      1
+    ],
+    "test-24-q04": [
+      1,
+      1
+    ],
+    "test-24-q05": [
+      1,
+      1
+    ],
+    "test-24-q06": [
+      1,
+      1
+    ],
+    "test-24-q07": [
+      1,
+      1
+    ],
+    "test-24-q08": [
+      62,
+      1
+    ],
+    "test-24-q09": [
+      1,
+      1
+    ],
+    "test-24-q10": [
+      1,
+      1
+    ],
+    "test-24-q11": [
+      1,
+      1
+    ],
+    "test-25-q01": [
+      1,
+      1
+    ],
+    "test-25-q02": [
+      1,
+      1
+    ],
+    "test-25-q03": [
+      1,
+      1
+    ],
+    "test-25-q04": [
+      1,
+      1
+    ],
+    "test-25-q05": [
+      45,
+      8
+    ],
+    "test-25-q06": [
+      1,
+      1
+    ],
+    "test-25-q07": [
+      1,
+      1
+    ],
+    "test-25-q08": [
+      1,
+      1
+    ],
+    "test-25-q09": [
+      1,
+      1
+    ],
+    "test-25-q10": [
+      1,
+      1
+    ],
+    "test-25-q11": [
+      1,
+      1
+    ],
+    "test-26-q01": [
+      1,
+      1
+    ],
+    "test-26-q02": [
+      1,
+      1
+    ],
+    "test-26-q03": [
+      2,
+      5
+    ],
+    "test-26-q04": [
+      1,
+      1
+    ],
+    "test-26-q05": [
+      1,
+      1
+    ],
+    "test-26-q06": [
+      1,
+      1
+    ],
+    "test-26-q07": [
+      1,
+      1
+    ],
+    "test-26-q08": [
+      1,
+      1
+    ],
+    "test-26-q09": [
+      1,
+      1
+    ],
+    "test-26-q10": [
+      5,
+      1
+    ],
+    "test-26-q11": [
+      1,
+      1
+    ],
+    "test-27-q01": [
+      1,
+      1
+    ],
+    "test-27-q02": [
+      1,
+      3
+    ],
+    "test-27-q03": [
+      1,
+      1
+    ],
+    "test-27-q04": [
+      1,
+      4
+    ],
+    "test-27-q05": [
+      6,
+      21
+    ],
+    "test-27-q06": [
+      2,
+      8
+    ],
+    "test-27-q07": [
+      1,
+      1
+    ],
+    "test-27-q08": [
+      1,
+      3
+    ],
+    "test-27-q09": [
+      1,
+      1
+    ],
+    "test-27-q10": [
+      1,
+      1
+    ],
+    "test-27-q11": [
+      1,
+      1
+    ],
+    "test-28-q01": [
+      1,
+      1
+    ],
+    "test-28-q02": [
+      1,
+      1
+    ],
+    "test-28-q03": [
+      1,
+      1
+    ],
+    "test-28-q04": [
+      1,
+      1
+    ],
+    "test-28-q05": [
+      1,
+      1
+    ],
+    "test-28-q06": [
+      1,
+      1
+    ],
+    "test-28-q07": [
+      1,
+      1
+    ],
+    "test-28-q08": [
+      1,
+      2
+    ],
+    "test-28-q09": [
+      1,
+      1
+    ],
+    "test-28-q10": [
+      1,
+      1
+    ],
+    "test-28-q11": [
+      1,
+      1
+    ],
+    "test-29-q01": [
+      1,
+      1
+    ],
+    "test-29-q02": [
+      1,
+      1
+    ],
+    "test-29-q03": [
+      1,
+      1
+    ],
+    "test-29-q04": [
+      1,
+      1
+    ],
+    "test-29-q05": [
+      30,
+      34
+    ],
+    "test-29-q06": [
+      4,
+      6
+    ],
+    "test-29-q07": [
+      1,
+      1
+    ],
+    "test-29-q08": [
+      21,
+      26
+    ],
+    "test-29-q09": [
+      1,
+      4
+    ],
+    "test-29-q10": [
+      54,
+      12
+    ],
+    "test-29-q11": [
+      1,
+      6
+    ],
+    "test-30-q01": [
+      1,
+      1
+    ],
+    "test-30-q02": [
+      1,
+      2
+    ],
+    "test-30-q03": [
+      1,
+      1
+    ],
+    "test-30-q04": [
+      3,
+      5
+    ],
+    "test-30-q05": [
+      4,
+      1
+    ],
+    "test-30-q06": [
+      1,
+      3
+    ],
+    "test-30-q07": [
+      1,
+      1
+    ],
+    "test-30-q08": [
+      2,
+      2
+    ],
+    "test-30-q09": [
+      1,
+      2
+    ],
+    "test-30-q10": [
+      1,
+      2
+    ],
+    "test-30-q11": [
+      1,
+      10
+    ],
+    "test-31-q01": [
+      1,
+      7
+    ],
+    "test-31-q02": [
+      1,
+      3
+    ],
+    "test-31-q03": [
+      1,
+      3
+    ],
+    "test-31-q04": [
+      1,
+      1
+    ],
+    "test-31-q05": [
+      1,
+      1
+    ],
+    "test-31-q06": [
+      1,
+      1
+    ],
+    "test-31-q07": [
+      1,
+      1
+    ],
+    "test-31-q08": [
+      1,
+      1
+    ],
+    "test-31-q09": [
+      1,
+      1
+    ],
+    "test-31-q10": [
+      1,
+      1
+    ],
+    "test-31-q11": [
+      1,
+      3
+    ]
+  }
+}
