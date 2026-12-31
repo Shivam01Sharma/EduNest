@@ -1,0 +1,18 @@
+{
+  "fingerprint": "154b46a2679f",
+  "started": "2026-12-31T12:19:51+00:00",
+  "commit": "ced5e3872c918055771586d62615c7e101d191ec",
+  "setup": {
+    "search_mode": "meaning",
+    "answer_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.1-flash-lite",
+    "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "chunk_size": 500,
+    "chunk_overlap": 80,
+    "candidates": 20,
+    "notices_given": 5,
+    "prompt_sha256": "203f301639438a8e4fc9a88be398d46087157a3b2d75a370577609fa128a83f1",
+    "questions_sha256": "16fde25e2315d640303ecf41ae9feaa5f8223ed684c5089196dc263f7998762e"
+  }
+}
