@@ -76,6 +76,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   pandas 2.3.3, shap 0.54.1, mlflow 3.19.0, pyarrow 21.0.0, regex 2025.11.3.
 - Blocked: some newer library files, uv's own Python builds, launcher `.exe` files. If a library
   is blocked, stop and tell the owner.
+- `scikit-network` (a Ragas dependency) is blocked, so a uv override leaves it out (owner approved,
+  2026-12-31). Ragas needs it only to generate test questions; ours are written by hand.
 - Project database: programs in `.pg16/pgsql` (`PG_BIN` in `.env`), data in `.pgdata16`. pgvector has
   no official Windows build for the installed PostgreSQL 18, which is left alone. The old `.pgdata`
   stays until the owner approves deleting it. Sources: EnterpriseDB 16.15-1 binaries zip and

@@ -7,9 +7,18 @@ dependencies = [
     "alembic>=1.20",
     "argon2-cffi>=25.1",
     "fastapi>=0.115",
+    "langchain-core>=1.0",
+    "langchain-google-genai>=4.0",
+    "langchain-text-splitters>=1.0",
     "numpy==2.2.6",
+    "pgvector>=0.4",
     "psycopg[binary]>=3.2",
     "pydantic-settings>=2.6",
+    "pypdf>=6.0",
+    "python-multipart>=0.0.20",
+    "regex==2025.11.3",
+    "scikit-learn==1.5.2",
+    "sentence-transformers>=5.0",
     "sqlalchemy>=2.0.36",
     "tzdata>=2025.1",
     "uvicorn>=0.32",
@@ -17,6 +26,11 @@ dependencies = [
 ]
 
 [dependency-groups]
+evals = [
+    "pandas==2.3.3",
+    "pyarrow==21.0.0",
+    "ragas==0.4.4",
+]
 dev = [
     "httpx>=0.28",
     "pytest>=8.3",
@@ -27,6 +41,9 @@ dev = [
 package = false
 # Smart App Control blocks uv's own unsigned Python; use the signed python.org install.
 python-preference = "only-system"
+# Smart App Control blocks scikit-network. Ragas uses it only to generate test questions, which
+# this project writes by hand, so it is never installed.
+override-dependencies = ["scikit-network; sys_platform == 'never'"]
 
 [tool.ruff]
 line-length = 100
