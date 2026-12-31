@@ -32,7 +32,7 @@ def invent(cutoff: int) -> tuple[Tables, pd.Series]:
         ids = [100 * school + n for n in range(len(WORK))]
         work += [(*course, i, kind, due) for i, (kind, due) in zip(ids, WORK, strict=True)]
         for n in range(STUDENTS):
-            student, level = 1000 * school + n, rng.normal()
+            student, level = 1000 * school + n, rng.normal(0.9, 1)
             engagement[(course[0], student)] = level
             registrations.append((*course, student, -30.0, math.nan))
             fades = rng.random() < 0.12 - 0.08 * math.tanh(level)
