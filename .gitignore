@@ -1,0 +1,34 @@
+# Private: never commit
+.env
+.env.*
+!.env.example
+EDUNEST_CONTEXT.md
+EDUNEST_PROMPTS.md
+*.pdf
+*.PDF
+/Resume/
+
+# Data, models, tracking
+data/raw/
+data/interim/
+*.joblib
+*.pkl
+*.safetensors
+*.onnx
+*.pt
+models/
+mlruns/
+mlartifacts/
+
+# Local database
+.pgdata/
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+.claude/
