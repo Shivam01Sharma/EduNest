@@ -11,9 +11,10 @@ Read `docs/SPEC.md` for product and technical details.
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
-| 5 to 9 | Not started |
+| 5 Agent | In progress: built; 20 of 20 development cases pass. The 60 test cases wait for the owner's approval. See `results/agent.json` |
+| 6 to 9 | Not started |
 
-All checks: 440 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
+All checks: 975 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
 
 ## Commands
 
@@ -48,6 +49,14 @@ Notice answers, from `backend/`. Install the evaluation tools with `uv sync --gr
 uv run python -m scripts.evaluate_rag retrieval --split dev   # also: answers, judge, report
 ```
 
+Assistant, from `backend/`. The free Gemini limit is 15 calls a minute.
+
+```
+uv run python -m scripts.agent_cases check                    # cases still match the database
+uv run python -m scripts.evaluate_agent run --split dev       # then: report --split dev
+uv run python -m scripts.evaluate_agent similar               # 12 questions with a look-alike notice
+```
+
 Search model, from `ml/`, after `uv sync --group search`. Not needed to run the app.
 
 ```
@@ -72,6 +81,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 - `ml/search` search benchmark, fine-tuning, export; `evals/search` its questions; `models/` (not in Git)
 - `docs/` specification, data credits, model card, search model result
 - `backend/app/rag` notice search and answers; `backend/scripts/evaluate_rag.py` evaluation
+- `backend/app/agent` LangGraph assistant; `backend/app/services.py` reads shared with the API;
+  `backend/scripts/agent_*.py` its cases and marking
 - `evals/` questions, judge sample, test setup; `evals/progress/` saved work (not in Git)
 - Created when its phase starts: `web/` website
 
@@ -85,6 +96,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   change the questions, the marking, or tune on their results. A changed setup is refused.
 - The 339 search test questions in `evals/search/test.txt` have been used once. Do not change them,
   train again or change settings because of their results. A new attempt needs a new test.
+- The 60 assistant test cases (`t` in `evals/agent_cases.jsonl`) run once, only after the owner
+  approves. Tune on the `d` cases and `evals/agent_similar.jsonl` only. Rules: `evals/agent_rules.md`.
 - The risk test used 8,729 unseen records. Never write "ROC-AUC on 32,000+ records".
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
