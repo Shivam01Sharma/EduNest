@@ -162,7 +162,7 @@ def test_judge_check_and_sample(small_run, monkeypatch, tmp_path):
     ev.sample()
     chosen = json.loads(ev.SAMPLE.read_text(encoding="utf-8"))["ids"]
     assert len(set(chosen)) == 10
-    assert [q["id"] for q in ev.to_judge("test", small_run, {})] == chosen
+    assert sorted(q["id"] for q in ev.to_judge("test", small_run, {})) == chosen
     with pytest.raises(SystemExit, match="already"):
         ev.sample()
 
