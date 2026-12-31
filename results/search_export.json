@@ -1,0 +1,53 @@
+{
+  "what": "ONNX copies of the chosen search model against PyTorch. No test questions.",
+  "source": {
+    "date": "2026-12-31T16:23:24+00:00",
+    "commit": "2375c75ee7d10f594713c91608ad4e7cbac7184c",
+    "uncommitted_code": true,
+    "command": "python -m search.export"
+  },
+  "model": "multilingual-e5-small",
+  "base_model": {
+    "name": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "texts_compared": 1021,
+  "limits_set_before": {
+    "cosine": 0.999,
+    "mrr": 0.002
+  },
+  "pytorch": {
+    "validation_mrr": 0.9405840216025402,
+    "milliseconds_per_text": 13.67
+  },
+  "files": {
+    "int8": {
+      "megabytes": 119.0,
+      "sha256": "a6640053dbe2748709306dca2ee6d82075df0fa04cd100bfbbe64a57a5f5d173",
+      "lowest_cosine": 0.9756133556365967,
+      "mean_cosine": 0.9885496497154236,
+      "validation_mrr": 0.9469393004115226,
+      "milliseconds_per_text": 12.99,
+      "close_enough": false
+    },
+    "int8-words": {
+      "megabytes": 182.8,
+      "sha256": "1a5b8726faf24041bb7829839c07f2eb7c3542511bcc8733ee099fafb7646d6a",
+      "lowest_cosine": 0.9997978806495667,
+      "mean_cosine": 0.9999589920043945,
+      "validation_mrr": 0.9359543919729105,
+      "milliseconds_per_text": 18.27,
+      "close_enough": false
+    },
+    "float32": {
+      "megabytes": 471.4,
+      "sha256": "82f48d9f27acf1d237d46c180dee6585ef83e6ab43710e710f520bcd68477dd6",
+      "lowest_cosine": 0.999999463558197,
+      "mean_cosine": 1.0,
+      "validation_mrr": 0.9405840216025402,
+      "milliseconds_per_text": 19.46,
+      "close_enough": true
+    }
+  },
+  "chosen": "float32"
+}
