@@ -187,6 +187,14 @@ def notice_schools() -> dict[int, int]:
 # Provider limits
 
 
+def reason(message: str) -> str:
+    """Only the error code, limit name and size: short, and never any secret."""
+    found = re.findall(
+        r"\b[45]\d\d [A-Z_]+|GenerateRequests\w+|GenerateContent\w+|quotaValue\W+\d+", message
+    )
+    return ", ".join(dict.fromkeys(found)) or "other error"
+
+
 def patient[T](call: Callable[[], T], sleep: Callable[[float], None] = time.sleep) -> T | None:
     """Wait and try again when the provider is busy. None means it stayed busy: try later."""
     for wait in (*WAITS, None):
@@ -194,6 +202,7 @@ def patient[T](call: Callable[[], T], sleep: Callable[[float], None] = time.slee
             return call()
         except Exception as error:
             message = f"{error} {error.__cause__}"
+            print("provider:", reason(message), file=sys.stderr, flush=True)
             if "PerDay" in message:
                 raise DailyLimit from error
             busy = re.search(
