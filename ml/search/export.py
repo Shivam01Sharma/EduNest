@@ -96,7 +96,7 @@ def main() -> None:
         tensors,
         str(full),
         input_names=["input_ids", "attention_mask"],
-        output_names=["embedding"],
+        output_names=["sentence_vector"],
         dynamic_shapes={"input_ids": size, "attention_mask": size},
         dynamo=True,
         external_data=False,
