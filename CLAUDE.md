@@ -10,9 +10,10 @@ Read `docs/SPEC.md` for product and technical details.
 | 1 Foundation | Done |
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
-| 4 to 9 | Not started |
+| 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
+| 5 to 9 | Not started |
 
-All checks: 387 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
+All checks: 440 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
 
 ## Commands
 
@@ -47,6 +48,16 @@ Notice answers, from `backend/`. Install the evaluation tools with `uv sync --gr
 uv run python -m scripts.evaluate_rag retrieval --split dev   # also: answers, judge, report
 ```
 
+Search model, from `ml/`, after `uv sync --group search`. Not needed to run the app.
+
+```
+uv run python -m search.benchmark              # sizes and closest pairs between the parts
+uv run python -m search.train                  # needs a GPU: use ml/notebooks/train_search_model.ipynb
+uv run python -m search.receive <zip>          # checks the model that came back from Colab
+uv run python -m search.evaluate               # final test; refuses a second run
+uv run python -m search.export                 # ONNX copy of the chosen model in models/
+```
+
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
 Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
 `lotus-lake.example` or `banyan-hill.example`. Password: `DEMO_PASSWORD` in `.env`.
@@ -58,7 +69,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 - `ml/risk` features, training, test; `ml/artifacts` saved models; `data/` download script;
   `results/` measured results
 - `backend/migrations`, `backend/scripts`, `backend/tests`
-- `docs/` specification, data credits, model card
+- `ml/search` search benchmark, fine-tuning, export; `evals/search` its questions; `models/` (not in Git)
+- `docs/` specification, data credits, model card, search model result
 - `backend/app/rag` notice search and answers; `backend/scripts/evaluate_rag.py` evaluation
 - `evals/` questions, judge sample, test setup; `evals/progress/` saved work (not in Git)
 - Created when its phase starts: `web/` website
@@ -71,6 +83,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   risk 1.0.0; ideas that came from its results need new test data.
 - The 100 notice test questions have been used once, with the setup in `evals/test_run.json`. Do not
   change the questions, the marking, or tune on their results. A changed setup is refused.
+- The 339 search test questions in `evals/search/test.txt` have been used once. Do not change them,
+  train again or change settings because of their results. A new attempt needs a new test.
 - The risk test used 8,729 unseen records. Never write "ROC-AUC on 32,000+ records".
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
@@ -94,5 +108,6 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   stays until the owner approves deleting it. Sources: EnterpriseDB 16.15-1 binaries zip and
   conda-forge `pgvector-0.8.6-h2466b09_0.conda`, SHA-256
   `5730998991a2b7349c4253ed7881f339bd43d005949b655edc616cca8caf21dd`.
+- Also works: onnxruntime 1.32.0, onnx 1.24.0. Training the search model needs too much memory here.
 - Missing: Docker and WSL.
 - `docker-compose.yml` has not been run yet, because Docker is not installed.
