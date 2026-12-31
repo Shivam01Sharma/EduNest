@@ -1,0 +1,164 @@
+import datetime as dt
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+
+from app.models import AttendanceStatus, Audience, Role
+
+
+class Out(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class In(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+def text(limit: int):
+    return Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=limit)]
+
+
+class LoginIn(In):
+    email: str = Field(max_length=254)
+    password: str = Field(max_length=200)
+
+
+class MeOut(Out):
+    user_id: int
+    school_id: int
+    role: Role
+    full_name: str
+    email: str
+
+
+class SchoolOut(Out):
+    id: int
+    name: str
+    city: str
+    is_demo: bool
+
+
+class UserOut(Out):
+    id: int
+    full_name: str
+    email: str
+    role: Role
+    is_active: bool
+
+
+class ClassOut(Out):
+    id: int
+    grade: int
+    section: str
+    academic_year: str
+
+
+class SubjectOut(Out):
+    id: int
+    code: str
+    name: str
+
+
+class StudentOut(Out):
+    id: int
+    class_id: int
+    admission_no: str
+    roll_no: int
+    full_name: str
+
+
+class ParentLinkOut(Out):
+    parent_id: int
+    student_id: int
+
+
+class AssignmentOut(Out):
+    teacher_id: int
+    class_id: int
+    subject_id: int
+
+
+class AttendanceOut(Out):
+    student_id: int
+    day: dt.date
+    status: AttendanceStatus
+
+
+class AttendanceSummary(BaseModel):
+    present: int
+    late: int
+    absent: int
+    attended_percent: float | None
+
+
+class StudentAttendanceOut(BaseModel):
+    summary: AttendanceSummary
+    records: list[AttendanceOut]
+
+
+class AttendanceEntry(In):
+    student_id: int
+    status: AttendanceStatus
+
+
+class AttendanceIn(In):
+    day: dt.date
+    entries: list[AttendanceEntry] = Field(min_length=1, max_length=200)
+
+    @model_validator(mode="after")
+    def one_entry_per_student(self):
+        if len({e.student_id for e in self.entries}) != len(self.entries):
+            raise ValueError("Each student can appear only once")
+        return self
+
+
+class ResultOut(Out):
+    student_id: int
+    subject_id: int
+    exam_name: str
+    exam_date: dt.date
+    marks: float
+    max_marks: int
+
+
+class ResultIn(In):
+    student_id: int
+    subject_id: int
+    exam_name: text(80)
+    exam_date: dt.date
+    marks: float = Field(ge=0, multiple_of=0.5)
+    max_marks: int = Field(gt=0, le=1000)
+
+    @model_validator(mode="after")
+    def marks_within_maximum(self):
+        if self.marks > self.max_marks:
+            raise ValueError("marks cannot be more than max_marks")
+        return self
+
+
+class SlotOut(Out):
+    class_id: int
+    subject_id: int
+    subject_name: str
+    teacher_name: str
+    weekday: int
+    period: int
+    starts_at: dt.time
+    ends_at: dt.time
+
+
+class NoticeOut(Out):
+    id: int
+    title: str
+    body: str
+    audience: Audience
+    class_id: int | None
+    published_on: dt.date
+    is_demo: bool
+
+
+class NoticeIn(In):
+    title: text(200)
+    body: text(20000)
+    audience: Audience
+    class_id: int | None = None
