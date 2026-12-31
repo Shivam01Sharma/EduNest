@@ -19,6 +19,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -232,4 +233,20 @@ class Notice(SchoolOwned):
     audience: Mapped[Audience] = mapped_column(text_enum(Audience))
     class_id: Mapped[int | None]  # empty = whole school
     published_on: Mapped[dt.date]
+    is_demo: Mapped[bool] = mapped_column(default=False)
+
+
+class RiskRecord(SchoolOwned):
+    """Model features for one student. The score itself is never stored."""
+
+    __tablename__ = "risk_records"
+    __table_args__ = (
+        UniqueConstraint("student_id"),
+        same_school("student_id", "students"),
+    )
+
+    student_id: Mapped[int]
+    as_of_day: Mapped[int]  # days since the start of the course
+    features: Mapped[dict[str, float | None]] = mapped_column(JSONB)
+    source: Mapped[str] = mapped_column(String(200))
     is_demo: Mapped[bool] = mapped_column(default=False)
