@@ -15,9 +15,16 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
+from app.agent.graph import answer
+from app.agent.tools import Context
+from app.db import get_engine, set_school
 from app.main import app
+from app.models import Role
 from app.rag.embedding import get_embedder
+from app.security import Identity
+from scripts.agent_cases import TODAY
 from scripts.bootstrap import bootstrap
 from scripts.testdb import PASSWORD, WordEmbeddings, build
 
@@ -85,3 +92,26 @@ def client_for(owner_engine):
         return clients[email]
 
     return get
+
+
+@pytest.fixture
+def ask(owner_engine, truth):
+    """Ask the agent as one account, with a fake model."""
+    from tests.agent_fakes import Fake
+
+    def run(login, planned, written=None, *, school=A, question="?", history=None):
+        email = f"{login}@{school}.example"
+        query = "SELECT id, school_id, role FROM users WHERE email = %s"
+        user_id, school_id, role = truth.execute(query, (email,)).fetchone()
+        user = Identity(user_id, school_id, Role(role), login, email)
+        fake = Fake(planned, written)
+        with Session(get_engine()) as db:
+            set_school(db, school_id)
+            ctx = Context(db, user, WordEmbeddings(), TODAY)
+            events = list(answer(ctx, fake.models, question, history))
+        done = events[-1]
+        assert done.kind == "finish"
+        assert "".join(e.data["text"] for e in events if e.kind == "answer") == done.data["answer"]
+        return done.data | {"events": [e.kind for e in events], "seen": fake.seen}
+
+    return run
