@@ -2,11 +2,16 @@
 
     python -m scripts.evaluate_agent run --split dev      Gemini answers; progress is saved
     python -m scripts.evaluate_agent report --split dev   mark, print and write results/agent.json
+    python -m scripts.evaluate_agent similar              12 more development questions, see below
 
 Needs the seeded development database. Every message is saved when it is done, so a stopped run
 continues where it was and a finished answer is never asked for again. A provider error is not
 saved as a result. The 60 test cases need --approved, committed code, and one fixed setup, which
 the first run writes to evals/agent_test_run.json. After that a changed setup is refused.
+
+"similar" uses evals/agent_similar.jsonl. In half of the questions the right notice is hidden from
+the user while a similar one is visible: the answer must be "not found". In the other half the user
+may read the right notice and must get its answer.
 """
 
 import argparse
@@ -16,6 +21,7 @@ import json
 import statistics
 import sys
 from collections.abc import Callable
+from functools import partial
 
 from sqlalchemy.orm import Session
 
@@ -32,6 +38,7 @@ from scripts.agent_marking import mark
 
 RESULT = ROOT / "results" / "agent.json"
 TEST_RUN = ROOT / "evals" / "agent_test_run.json"
+SIMILAR = ROOT / "evals" / "agent_similar.jsonl"
 RULES = ROOT / "evals" / "agent_rules.md"
 CODE = ("app/agent/*.py", "app/rag/*.py", "app/scope.py", "app/services.py", "app/risk.py")
 rag.WORKERS = 2  # little memory, and a free quota per minute
@@ -207,6 +214,36 @@ def scores(split: str) -> dict:
     }
 
 
+def similar(models: Models | None = None) -> None:
+    rows = [json.loads(line) for line in SIMILAR.read_text(encoding="utf-8").splitlines()]
+    path, models = progress("similar"), models or get_models(1)
+    saved = rag.read(path)
+    get_embedder().embed_query("warm up")
+
+    def work(row: dict) -> bool:
+        return run_case(row | {"turns": [row["question"]]}, models, saved, partial(rag.save, path))
+
+    rag.run_all([r for r in rows if f"{r['id']}#1" not in saved], work, "similar", len(rows))
+    done, wrong = rag.read(path), []
+    for row in rows:
+        reply = done[f"{row['id']}#1"]
+        titles = [source["title"] for source in reply["sources"]]
+        good = titles == [row["notice"]] if row["visible"] else reply["outcome"] == "not_found"
+        if not good:
+            wrong.append({**row, "answer": reply["answer"], "sources": titles})
+    content = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
+    content["similar_notices"] = {
+        **rag.source(""),
+        "command": "python -m scripts.evaluate_agent similar",
+        "setup_fingerprint": fingerprint(),
+        "right": len(rows) - len(wrong),
+        "of": len(rows),
+        "failures": wrong,
+    }
+    rag.write(RESULT, content)
+    print(json.dumps(content["similar_notices"], indent=1, ensure_ascii=False))
+
+
 def report(split: str) -> None:
     content = json.loads(RESULT.read_text(encoding="utf-8")) if RESULT.exists() else {}
     source = rag.source("") | {
@@ -221,10 +258,12 @@ def report(split: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=["run", "report"])
+    parser.add_argument("step", choices=["run", "report", "similar"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--approved", action="store_true", help="the owner approved the test run")
     args = parser.parse_args()
+    if args.step == "similar":
+        return similar()
     if args.split == "test":
         allow_test(args.approved)
     (run if args.step == "run" else report)(args.split)
