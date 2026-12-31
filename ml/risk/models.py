@@ -52,7 +52,7 @@ def make(kind: str, params: dict):
         tree_method="hist",
         monotone_constraints=tuple(FEATURES.values()),
         random_state=SEED,
-        n_jobs=2,
+        n_jobs=1,  # many settings run side by side instead
         **params,
     )
 
