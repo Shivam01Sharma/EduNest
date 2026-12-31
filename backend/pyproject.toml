@@ -7,11 +7,13 @@ dependencies = [
     "alembic>=1.20",
     "argon2-cffi>=25.1",
     "fastapi>=0.115",
+    "numpy==2.2.6",
     "psycopg[binary]>=3.2",
     "pydantic-settings>=2.6",
     "sqlalchemy>=2.0.36",
     "tzdata>=2025.1",
     "uvicorn>=0.32",
+    "xgboost==2.0.3",
 ]
 
 [dependency-groups]
