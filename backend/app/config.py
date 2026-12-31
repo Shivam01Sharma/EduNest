@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     risk_model: str = "risk-1.0.0"
     gemini_api_key: SecretStr = SecretStr("")
     answer_model: str = "gemini-3.5-flash-lite"
-    search_mode: Literal["meaning", "keyword", "hybrid", "hybrid_rerank"] = "meaning"  # results/rag.json
+    search_mode: Literal["meaning", "keyword", "hybrid", "hybrid_rerank"] = "meaning"
 
     def _url(self, user: str, password: SecretStr, database: str | None) -> URL:
         return URL.create(
