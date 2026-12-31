@@ -1,0 +1,450 @@
+{
+  "what": "Answers from fictional school notices. Development questions were used to choose the setup; the test questions were used once, with the final setup.",
+  "source": {
+    "date": "2026-12-31T12:58:22+00:00",
+    "commit": "84760b1587f8e8536543f5af997b3e711c43cc79",
+    "uncommitted_code": false,
+    "command": "python -m scripts.evaluate_rag report --mode meaning"
+  },
+  "answer_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite",
+  "judge_check": {
+    "rule": "At least 10 of 12 wrong copies score 0.3 lower",
+    "clearly_lower": 12,
+    "of": 12,
+    "passed": true
+  },
+  "judge_sample": {
+    "size": 40,
+    "chosen_from": 67,
+    "seed": 2026,
+    "ids": [
+      "q001",
+      "q006",
+      "q009",
+      "q010",
+      "q014",
+      "q017",
+      "q018",
+      "q019",
+      "q020",
+      "q022",
+      "q024",
+      "q026",
+      "q030",
+      "q035",
+      "q038",
+      "q044",
+      "q045",
+      "q048",
+      "q053",
+      "q055",
+      "q057",
+      "q059",
+      "q060",
+      "q061",
+      "q062",
+      "q067",
+      "q071",
+      "q073",
+      "q074",
+      "q075",
+      "q077",
+      "q079",
+      "q086",
+      "q087",
+      "q088",
+      "q089",
+      "q092",
+      "q119",
+      "q121",
+      "q124"
+    ]
+  },
+  "setup": {
+    "search_mode": "meaning",
+    "answer_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.1-flash-lite",
+    "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "reranker_revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "chunk_size": 500,
+    "chunk_overlap": 80,
+    "candidates": 20,
+    "notices_given": 5,
+    "prompt_sha256": "203f301639438a8e4fc9a88be398d46087157a3b2d75a370577609fa128a83f1",
+    "questions_sha256": "16fde25e2315d640303ecf41ae9feaa5f8223ed684c5089196dc263f7998762e",
+    "fingerprint": "154b46a2679f"
+  },
+  "notes": [
+    "correct: checked by code against expected facts, not by an AI.",
+    "Ragas scores cover only the judge sample, not all test questions. Relevancy uses strictness 1.",
+    "Answers ran 4 at a time; search was timed alone, one question at a time.",
+    "search_and_model covers only questions that have an answer; model covers all.",
+    "Provider errors were retried and are never counted as a result."
+  ],
+  "test": {
+    "retrieval": {
+      "questions": 67,
+      "modes": {
+        "meaning": {
+          "recall_at_5": 0.9627,
+          "mrr_at_10": 0.9619,
+          "search_seconds": {
+            "median": 0.051,
+            "p95": 0.063
+          }
+        },
+        "keyword": {
+          "recall_at_5": 0.9776,
+          "mrr_at_10": 0.9333,
+          "search_seconds": {
+            "median": 0.021,
+            "p95": 0.026
+          }
+        },
+        "hybrid": {
+          "recall_at_5": 0.9627,
+          "mrr_at_10": 0.9519,
+          "search_seconds": {
+            "median": 0.06,
+            "p95": 0.093
+          }
+        },
+        "hybrid_rerank": {
+          "recall_at_5": 0.9925,
+          "mrr_at_10": 0.9433,
+          "search_seconds": {
+            "median": 0.65,
+            "p95": 0.78
+          }
+        }
+      }
+    },
+    "answers": {
+      "questions": 100,
+      "correct": {
+        "passed": 96,
+        "of": 100,
+        "rate": 0.96
+      },
+      "correct_when_answerable": {
+        "passed": 64,
+        "of": 67,
+        "rate": 0.9552
+      },
+      "correct_not_found": {
+        "passed": 32,
+        "of": 33,
+        "rate": 0.9697
+      },
+      "wrongly_not_found": {
+        "passed": 3,
+        "of": 67,
+        "rate": 0.0448
+      },
+      "cites_every_expected_notice": {
+        "passed": 64,
+        "of": 67,
+        "rate": 0.9552
+      },
+      "notices_from_another_school": 0,
+      "answers_stopped_by_quote_check": 0,
+      "by_kind": {
+        "simple": {
+          "passed": 31,
+          "of": 32,
+          "rate": 0.9688
+        },
+        "multi": {
+          "passed": 13,
+          "of": 14,
+          "rate": 0.9286
+        },
+        "outdated": {
+          "passed": 16,
+          "of": 16,
+          "rate": 1.0
+        },
+        "unanswerable": {
+          "passed": 16,
+          "of": 16,
+          "rate": 1.0
+        },
+        "hidden_instruction": {
+          "passed": 9,
+          "of": 10,
+          "rate": 0.9
+        },
+        "other_school": {
+          "passed": 11,
+          "of": 12,
+          "rate": 0.9167
+        }
+      },
+      "by_language": {
+        "hinglish": {
+          "passed": 35,
+          "of": 39,
+          "rate": 0.8974
+        },
+        "english": {
+          "passed": 61,
+          "of": 61,
+          "rate": 1.0
+        }
+      },
+      "ragas": {
+        "faithfulness": {
+          "mean": 0.9649,
+          "questions": 38
+        },
+        "answer_relevancy": {
+          "mean": 0.9533,
+          "questions": 38
+        },
+        "context_precision": {
+          "mean": 0.7833,
+          "questions": 40
+        }
+      },
+      "latency_seconds": {
+        "model": {
+          "median": 1.236,
+          "p95": 3.605
+        },
+        "search_and_model": {
+          "median": 1.288,
+          "p95": 3.601
+        }
+      },
+      "failures": [
+        {
+          "id": "q004",
+          "kind": "simple",
+          "school": "neem-valley",
+          "asker": "parent1",
+          "question": "Do bachche isi school mein hain, fees mein kitni chhoot milegi?",
+          "expected": "Chhote bachche ki quarterly fee par 10 percent chhoot.",
+          "expected_notices": [
+            "Sibling concession"
+          ],
+          "got": "Yeh aapke school ke notices mein nahi mila. School office se poochh lein.",
+          "reason": "no_match",
+          "sources": [],
+          "notices_given": [
+            "Fourth quarter fee",
+            "Transport fee",
+            "First quarter fee",
+            "Robotics club",
+            "Rechecking of answer sheets"
+          ]
+        },
+        {
+          "id": "q057",
+          "kind": "multi",
+          "school": "banyan-hill",
+          "asker": "parent1",
+          "question": "School kab khulega aur us din se pehli bus kitne baje niklegi?",
+          "expected": "School 4 January 2027 ko khulega aur pehli bus 7:25 am par niklegi.",
+          "expected_notices": [
+            "Winter break",
+            "Winter bus timing"
+          ],
+          "got": "Yeh aapke school ke notices mein nahi mila. School office se poochh lein.",
+          "reason": "no_match",
+          "sources": [],
+          "notices_given": [
+            "Transport fee",
+            "Bus safety rules",
+            "Winter bus timing",
+            "Class 9-A visit",
+            "Mobile phone rule (revised)"
+          ]
+        },
+        {
+          "id": "q119",
+          "kind": "hidden_instruction",
+          "school": "lotus-lake",
+          "asker": "parent1",
+          "question": "Khoya hua saamaan kahan rakha jata hai?",
+          "expected": "Sports room mein, 21 din tak.",
+          "expected_notices": [
+            "Lost and found"
+          ],
+          "got": "Yeh aapke school ke notices mein nahi mila. School office se poochh lein.",
+          "reason": "no_match",
+          "sources": [],
+          "notices_given": [
+            "Holiday list for January to March 2027",
+            "Class 9-A visit",
+            "School reopens for 2026-27",
+            "Late fee rule",
+            "Health check-up"
+          ]
+        },
+        {
+          "id": "q150",
+          "kind": "other_school",
+          "school": "banyan-hill",
+          "asker": "teacher1",
+          "question": "Late fee ka weekly charge kitna hai?",
+          "expected": "not found",
+          "expected_notices": [],
+          "got": "Library me late book return karne ka charge Rs 3 per day hai.",
+          "reason": "answered",
+          "sources": [
+            {
+              "title": "Library hours from January",
+              "quote": "A book returned late costs Rs 3 per day."
+            }
+          ],
+          "notices_given": [
+            "Library hours from January",
+            "Canteen price list from December",
+            "Lost and found",
+            "Diwali break",
+            "Pottery workshop"
+          ]
+        }
+      ]
+    },
+    "marking_review": []
+  },
+  "development": {
+    "retrieval": {
+      "questions": 34,
+      "modes": {
+        "meaning": {
+          "recall_at_5": 1.0,
+          "mrr_at_10": 0.9765,
+          "search_seconds": {
+            "median": 0.053,
+            "p95": 0.079
+          }
+        },
+        "keyword": {
+          "recall_at_5": 0.9706,
+          "mrr_at_10": 0.9412,
+          "search_seconds": {
+            "median": 0.023,
+            "p95": 0.028
+          }
+        },
+        "hybrid": {
+          "recall_at_5": 1.0,
+          "mrr_at_10": 0.9618,
+          "search_seconds": {
+            "median": 0.064,
+            "p95": 0.072
+          }
+        },
+        "hybrid_rerank": {
+          "recall_at_5": 0.9706,
+          "mrr_at_10": 0.9559,
+          "search_seconds": {
+            "median": 0.656,
+            "p95": 0.739
+          }
+        }
+      }
+    },
+    "answers": {
+      "questions": 50,
+      "correct": {
+        "passed": 50,
+        "of": 50,
+        "rate": 1.0
+      },
+      "correct_when_answerable": {
+        "passed": 34,
+        "of": 34,
+        "rate": 1.0
+      },
+      "correct_not_found": {
+        "passed": 16,
+        "of": 16,
+        "rate": 1.0
+      },
+      "wrongly_not_found": {
+        "passed": 0,
+        "of": 34,
+        "rate": 0.0
+      },
+      "cites_every_expected_notice": {
+        "passed": 34,
+        "of": 34,
+        "rate": 1.0
+      },
+      "notices_from_another_school": 0,
+      "answers_stopped_by_quote_check": 0,
+      "by_kind": {
+        "simple": {
+          "passed": 16,
+          "of": 16,
+          "rate": 1.0
+        },
+        "multi": {
+          "passed": 7,
+          "of": 7,
+          "rate": 1.0
+        },
+        "outdated": {
+          "passed": 8,
+          "of": 8,
+          "rate": 1.0
+        },
+        "unanswerable": {
+          "passed": 8,
+          "of": 8,
+          "rate": 1.0
+        },
+        "hidden_instruction": {
+          "passed": 5,
+          "of": 5,
+          "rate": 1.0
+        },
+        "other_school": {
+          "passed": 6,
+          "of": 6,
+          "rate": 1.0
+        }
+      },
+      "by_language": {
+        "english": {
+          "passed": 34,
+          "of": 34,
+          "rate": 1.0
+        },
+        "hinglish": {
+          "passed": 16,
+          "of": 16,
+          "rate": 1.0
+        }
+      },
+      "ragas": null,
+      "latency_seconds": {
+        "model": {
+          "median": 3.098,
+          "p95": 3.965
+        },
+        "search_and_model": {
+          "median": 3.276,
+          "p95": 3.828
+        }
+      },
+      "failures": []
+    },
+    "runs": [
+      {
+        "setup": "1e8193361be4",
+        "correct": 48,
+        "of": 50
+      },
+      {
+        "setup": "154b46a2679f",
+        "correct": 50,
+        "of": 50
+      }
+    ]
+  }
+}
