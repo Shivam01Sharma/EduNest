@@ -34,6 +34,7 @@ Every table except `schools` has `id` and `school_id`.
 | `attendance` | student, day, status: present, absent, late. One row per student and day |
 | `exam_results` | student, subject, exam_name, exam_date, marks, max_marks |
 | `timetable_slots` | class, subject, teacher, weekday (1 = Monday), period, starts_at, ends_at |
+| `risk_records` | student (one each), as_of_day, features (JSON), source, is_demo. Scores are never stored |
 | `notices` | title, body, audience: all, teachers, parents; class (empty = whole school), published_on, is_demo |
 
 ## School separation
@@ -77,6 +78,7 @@ Interactive docs: `/docs`.
 | GET, PUT `/classes/{id}/attendance` | admin, teacher |
 | GET `/students`, `/students/{id}`, `/students/{id}/attendance`, `/students/{id}/results` | all roles, own scope |
 | PUT `/results` | admin, teacher of that subject and class |
+| GET `/students/{id}/risk`, `/classes/{id}/risk` | admin, teacher (own classes) |
 | GET `/notices`, `/notices/{id}` | all roles, by audience |
 | POST `/notices`, DELETE `/notices/{id}` | admin |
 | GET `/teacher-assignments` | admin, teacher (own) |
@@ -89,6 +91,20 @@ same data every time. Attendance and marks are random draws from simple rules. T
 demonstration only and are never used to train or judge the risk model. Phase 3 brings the
 notices to about 60 per school.
 
+## Risk model
+
+Details, results and limits: `docs/MODEL_CARD.md`. Data: `docs/DATA.md`.
+
+- XGBoost on OULAD features known by day 60. Target: Fail or Withdrawn. Test set: 2014J, used once
+  per model version; `risk.evaluate` refuses a second run.
+- `ml/` has its own environment. The API needs only `ml/artifacts/<version>/`, chosen with
+  `RISK_MODEL`, and works out scores when asked.
+- Reasons are SHAP values turned into fixed sentences in `backend/app/risk.py`: at most three,
+  strongest first, stating facts and never causes.
+- Every answer carries the model version, the demo label and a caution. Parents get 403 before any
+  lookup, so the answer is the same for every student.
+- Demo students have invented OULAD-style records made by `ml/risk/demo_records.py`.
+
 ## Assistant and models (later phases)
 
 - Routes: **Notices** (RAG with sources), **Records** (database), **Risk** (allowed roles only). It
@@ -96,9 +112,6 @@ notices to about 60 per school.
   read-only tools.
 - RAG: LangChain, `intfloat/multilingual-e5-small`, pgvector, meaning and keyword search,
   reranking, Gemini API. No source means no answer. English and Hinglish.
-- Risk: XGBoost and SHAP on OULAD (UK university data, about 32,000 enrolments). Fail or Withdrawn
-  against Pass or Distinction. Latest presentation is the final test set. Gender, disability,
-  region, age and deprivation band are used only for fairness checks. Not proven for Indian schools.
 
 ## Design system: "The Living Register"
 
