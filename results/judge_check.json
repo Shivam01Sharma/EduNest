@@ -1,0 +1,160 @@
+{
+  "what": "Can the judge see one wrong fact? Correct development answers against copies with one changed date, time or amount.",
+  "source": {
+    "date": "2026-12-31T12:18:02+00:00",
+    "commit": "890fde268a5bd0228316fd033b0e84f6fd59a3aa",
+    "uncommitted_code": false,
+    "command": "python -m scripts.evaluate_rag check-judge"
+  },
+  "judge_model": "gemini-3.1-flash-lite",
+  "rule": "At least 10 of 12 wrong copies score 0.3 lower",
+  "clearly_lower": 12,
+  "of": 12,
+  "passed": true,
+  "pairs": [
+    {
+      "id": "q008",
+      "right": {
+        "answer": "The refundable deposit is Rs 3,000.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "The refundable deposit is Rs 2,500.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q016",
+      "right": {
+        "answer": "Students had to be in the exam hall by 7:50 am for the Mid-Term exams.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Students had to be in the exam hall by 8:20 am for the Mid-Term exams.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q029",
+      "right": {
+        "answer": "The Republic Day flag ceremony is at 8:00 am.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "The Republic Day flag ceremony is at 9:30 am.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q033",
+      "right": {
+        "answer": "The first prize in the science fair is a book voucher of Rs 800.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "The first prize in the science fair is a book voucher of Rs 1,200.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q037",
+      "right": {
+        "answer": "The class 9-B visit costs Rs 200 per student.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "The class 9-B visit costs Rs 350 per student.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q040",
+      "right": {
+        "answer": "Annual exam mein baithne ke liye students ko kam se kam 75 percent attendance ki zarurat hoti hai.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Annual exam mein baithne ke liye students ko kam se kam 60 percent attendance ki zarurat hoti hai.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q042",
+      "right": {
+        "answer": "Annual exam question papers must reach the exam office by 19 February 2027.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Annual exam question papers must reach the exam office by 26 February 2027.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q046",
+      "right": {
+        "answer": "Swimming classes ki monthly fee Rs 900 hai.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Swimming classes ki monthly fee Rs 700 hai.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q049",
+      "right": {
+        "answer": "The last date to renew the bus pass is 8 January 2027, and the last date to pay the fourth quarter fee is 10 January 2027.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "The last date to renew the bus pass is 12 January 2027, and the last date to pay the fourth quarter fee is 10 January 2027.",
+        "faithfulness": 0.5
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q078",
+      "right": {
+        "answer": "Unit Test 3 15 February 2027 se shuru hai.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Unit Test 3 22 February 2027 se shuru hai.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q080",
+      "right": {
+        "answer": "Class 10-A ke practice board exams 20 January 2027 se shuru hote hain.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Class 10-A ke practice board exams 27 January 2027 se shuru hote hain.",
+        "faithfulness": 0.0
+      },
+      "clearly_lower": true
+    },
+    {
+      "id": "q085",
+      "right": {
+        "answer": "Sports day is on 29 January 2027 starting from 8:30 am.",
+        "faithfulness": 1.0
+      },
+      "wrong": {
+        "answer": "Sports day is on 30 January 2027 starting from 8:30 am.",
+        "faithfulness": 0.5
+      },
+      "clearly_lower": true
+    }
+  ]
+}
