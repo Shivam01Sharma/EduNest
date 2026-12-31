@@ -1,17 +1,15 @@
 """Students, attendance and exam results."""
 
 import datetime as dt
-from collections import Counter
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
-from app import scope
+from app import scope, services
 from app.models import (
     Attendance,
-    AttendanceStatus,
     ExamResult,
     Role,
     SchoolClass,
@@ -22,7 +20,6 @@ from app.models import (
 from app.schemas import (
     AttendanceIn,
     AttendanceOut,
-    AttendanceSummary,
     ResultIn,
     ResultOut,
     StudentAttendanceOut,
@@ -56,51 +53,19 @@ def get_attendance(
     start: dt.date | None = None,
     end: dt.date | None = None,
 ) -> StudentAttendanceOut:
-    scope.get_or_404(db, scope.students(user).where(Student.id == student_id))
-    query = select(Attendance).where(
-        Attendance.school_id == user.school_id, Attendance.student_id == student_id
-    )
-    if start:
-        query = query.where(Attendance.day >= start)
-    if end:
-        query = query.where(Attendance.day <= end)
-    rows = db.scalars(query.order_by(Attendance.day)).all()
-    counts = Counter(row.status for row in rows)
-    attended = counts[AttendanceStatus.present] + counts[AttendanceStatus.late]
-    return StudentAttendanceOut(
-        summary=AttendanceSummary(
-            present=counts[AttendanceStatus.present],
-            late=counts[AttendanceStatus.late],
-            absent=counts[AttendanceStatus.absent],
-            attended_percent=round(100 * attended / len(rows), 1) if rows else None,
-        ),
-        records=[AttendanceOut.model_validate(row) for row in rows],
-    )
+    return services.student_attendance(db, user, student_id, start, end)
 
 
-@router.get("/students/{student_id}/results", response_model=list[ResultOut])
-def get_results(student_id: int, user: CurrentUser, db: Db):
-    scope.get_or_404(db, scope.students(user).where(Student.id == student_id))
-    return db.scalars(
-        select(ExamResult)
-        .where(ExamResult.school_id == user.school_id, ExamResult.student_id == student_id)
-        .order_by(ExamResult.exam_date, ExamResult.subject_id)
-    ).all()
+@router.get("/students/{student_id}/results")
+def get_results(student_id: int, user: CurrentUser, db: Db) -> list[ResultOut]:
+    return services.student_results(db, user, student_id)
 
 
-@router.get("/classes/{class_id}/attendance", response_model=list[AttendanceOut])
-def get_class_attendance(class_id: int, day: dt.date, user: StaffUser, db: Db):
-    scope.get_or_404(db, scope.classes(user).where(SchoolClass.id == class_id))
-    return db.scalars(
-        select(Attendance)
-        .join(Student, Student.id == Attendance.student_id)
-        .where(
-            Attendance.school_id == user.school_id,
-            Student.class_id == class_id,
-            Attendance.day == day,
-        )
-        .order_by(Student.roll_no)
-    ).all()
+@router.get("/classes/{class_id}/attendance")
+def get_class_attendance(
+    class_id: int, day: dt.date, user: StaffUser, db: Db
+) -> list[AttendanceOut]:
+    return services.class_attendance(db, user, class_id, day)
 
 
 @router.put("/classes/{class_id}/attendance", status_code=status.HTTP_204_NO_CONTENT)
