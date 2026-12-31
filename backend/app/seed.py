@@ -9,7 +9,9 @@ simple rules, not real records, and must not be used to train or evaluate the ri
 
 import argparse
 import datetime as dt
+import json
 import random
+from pathlib import Path
 
 from sqlalchemy import Engine, cast, create_engine, func, insert, literal, select, text
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -23,6 +25,7 @@ from app.models import (
     ExamResult,
     Notice,
     ParentLink,
+    RiskRecord,
     Role,
     School,
     SchoolClass,
@@ -36,6 +39,7 @@ from app.security import hasher
 
 SEED = 2026
 ACADEMIC_YEAR = "2026-27"
+RISK_RECORDS = Path(__file__).with_name("demo_risk_records.json")  # made by ml/risk/demo_records.py
 CLASSES = [(9, "A"), (9, "B"), (10, "A"), (10, "B")]
 SUBJECTS = [
     ("ENG", "English", 4),
@@ -252,6 +256,24 @@ def notices_for(school: dict, class_id: int) -> list[dict]:
     return [dict(zip(keys, row, strict=True), is_demo=True) for row in rows]
 
 
+def risk_records_for(index: int, student_ids: list[int], traits: list[tuple]) -> list[dict]:
+    """Give the more diligent and able students the records of more engaged learners."""
+    data = json.loads(RISK_RECORDS.read_text(encoding="utf-8"))
+    pool = data["schools"][index]
+    order = sorted(range(len(student_ids)), key=lambda i: -sum(traits[i]))
+    step = (len(pool) - 1) / (len(order) - 1)
+    return [
+        {
+            "student_id": student_ids[i],
+            "as_of_day": data["cutoff_day"],
+            "features": pool[round(place * step)],
+            "source": data["label"],
+            "is_demo": True,
+        }
+        for place, i in enumerate(order)
+    ]
+
+
 def bulk_add(db: Session, model, school_id: int, rows: list[dict]) -> None:
     """Insert many rows in one statement, one array per column (COPY does not allow RLS)."""
     columns = [model.__table__.c[name] for name in rows[0]]
@@ -261,7 +283,7 @@ def bulk_add(db: Session, model, school_id: int, rows: list[dict]) -> None:
     db.execute(insert(model).from_select(names, select(literal(school_id), *data.c)))
 
 
-def seed_school(db: Session, school: dict, rng: random.Random, password: str) -> None:
+def seed_school(db: Session, index: int, school: dict, rng: random.Random, password: str) -> None:
     school_id = db.scalar(text("SELECT nextval(pg_get_serial_sequence('schools', 'id'))"))
     set_school(db, school_id)
     db.add(
@@ -406,6 +428,7 @@ def seed_school(db: Session, school: dict, rng: random.Random, password: str) ->
     bulk_add(db, Attendance, school_id, attendance)
     bulk_add(db, ExamResult, school_id, results)
     add(Notice, notices_for(school, class_ids[0]))
+    add(RiskRecord, risk_records_for(index, student_ids, traits))
 
 
 def seed(engine: Engine, password: str, *, reset: bool = False) -> dict[str, dict[str, int]]:
@@ -417,10 +440,18 @@ def seed(engine: Engine, password: str, *, reset: bool = False) -> dict[str, dic
         db.execute(text("TRUNCATE schools RESTART IDENTITY CASCADE"))
         for index, school in enumerate(SCHOOLS):
             rng = random.Random(SEED + index)  # noqa: S311 - demo data, not security
-            seed_school(db, school, rng, password)
+            seed_school(db, index, school, rng, password)
             counts[school["slug"]] = {
                 model.__tablename__: db.scalar(select(func.count()).select_from(model))
-                for model in (User, Student, Attendance, ExamResult, TimetableSlot, Notice)
+                for model in (
+                    User,
+                    Student,
+                    Attendance,
+                    ExamResult,
+                    TimetableSlot,
+                    Notice,
+                    RiskRecord,
+                )
             }
     return counts
 
