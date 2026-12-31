@@ -2,6 +2,8 @@
 
     python -m scripts.evaluate_rag retrieval --split dev     four kinds of search, no AI calls
     python -m scripts.evaluate_rag answers --split dev       Gemini answers, checked by code
+    python -m scripts.evaluate_rag check-judge               can the judge see a wrong fact?
+    python -m scripts.evaluate_rag sample                    choose the test questions to judge
     python -m scripts.evaluate_rag judge --split test        Ragas scores from the judge model
     python -m scripts.evaluate_rag report                    write results/rag.json
 
@@ -15,6 +17,7 @@ import asyncio
 import datetime as dt
 import hashlib
 import json
+import random
 import re
 import statistics
 import subprocess
@@ -45,7 +48,13 @@ QUESTIONS = ROOT / "evals" / "questions.jsonl"
 PROGRESS = ROOT / "evals" / "progress"
 TEST_RUN = ROOT / "evals" / "test_run.json"
 RESULT = ROOT / "results" / "rag.json"
-JUDGE = "gemini-3.6-flash"  # not the answer model, so no model grades itself
+JUDGE_PAIRS = ROOT / "evals" / "judge_pairs.json"
+JUDGE_CHECK = ROOT / "results" / "judge_check.json"
+SAMPLE = ROOT / "evals" / "judge_sample.json"
+MARKING = ROOT / "evals" / "marking_review.json"  # answers the marking code got wrong, if any
+JUDGE = "gemini-3.1-flash-lite"  # not the answer model, so no model grades itself
+CLEARLY_LOWER = 0.3  # decided before the judge check was run
+SAMPLE_SIZE, SEED = 40, 2026
 MODES = ("meaning", "keyword", "hybrid", "hybrid_rerank")
 TODAY = dt.date(2026, 12, 31)  # fixed, so that "now" means the same in every run
 WORKERS = 4
@@ -111,7 +120,9 @@ def setup(mode: str) -> dict:
 
 
 def fingerprint(mode: str) -> str:
-    return hashlib.sha256(json.dumps(setup(mode), sort_keys=True).encode()).hexdigest()[:12]
+    parts = setup(mode)
+    del parts["judge_model"]  # the judge does not change the answers
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def git(*args: str) -> str:
@@ -128,7 +139,7 @@ def allow_test(mode: str) -> None:
     """The test questions are for one final setup, with all code committed."""
     if TEST_RUN.exists():
         used = json.loads(TEST_RUN.read_text(encoding="utf-8"))
-        if used["fingerprint"] != fingerprint(mode):
+        if used["setup"] != setup(mode):
             sys.exit("The test questions were already used with another setup. Refusing.")
         return
     if git("status", "--porcelain", "--", "backend", "evals"):
@@ -157,7 +168,8 @@ def save(path: Path, row: dict) -> None:
 
 
 def progress(kind: str, split: str, mode: str) -> Path:
-    return PROGRESS / f"{kind}-{split}-{fingerprint(mode)}.jsonl"
+    judge_name = f"-{JUDGE}" if kind == "judge" else ""
+    return PROGRESS / f"{kind}-{split}-{fingerprint(mode)}{judge_name}.jsonl"
 
 
 def identity(db: Session, question: dict) -> Identity:
@@ -335,7 +347,7 @@ def make_judge():
             return self.embed_text(text)
 
     client = genai.Client(api_key=get_settings().gemini_api_key.get_secret_value())
-    cache = DiskCacheBackend(str(PROGRESS / "judge-cache"))  # a finished call is never repeated
+    cache = DiskCacheBackend(str(PROGRESS / f"cache-{JUDGE}"))  # a finished call is never repeated
     llm = llm_factory(JUDGE, provider="google", client=client, cache=cache)
     faithfulness, precision = Faithfulness(llm=llm), ContextPrecision(llm=llm)
     # The judge is almost deterministic, so asking the same thing three times adds only cost.
@@ -361,12 +373,88 @@ def make_judge():
     return score
 
 
+def to_judge(split: str, questions: list[dict], replies: dict[str, dict]) -> list[dict]:
+    if split == "test":
+        chosen = set(json.loads(SAMPLE.read_text(encoding="utf-8"))["ids"])
+        return [q for q in questions if q["id"] in chosen]
+    return [q for q in questions if q["answerable"] or replies[q["id"]]["found"]]
+
+
+def write(path: Path, content: dict) -> None:
+    text = json.dumps(content, indent=2, ensure_ascii=False, allow_nan=False)
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(f"Wrote {path.name}")
+
+
+def source(command: str) -> dict:
+    return {
+        "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "commit": git("rev-parse", "HEAD"),
+        "uncommitted_code": bool(git("status", "--porcelain", "--", "backend")),
+        "command": f"python -m scripts.evaluate_rag {command}",
+    }
+
+
+def sample() -> None:
+    """Chosen before the test run, only from questions that have an answer."""
+    if SAMPLE.exists() or TEST_RUN.exists():
+        sys.exit("The sample is already chosen.")
+    ids = [q["id"] for q in load_questions("test") if q["answerable"]]
+    chosen = sorted(random.Random(SEED).sample(ids, SAMPLE_SIZE))  # noqa: S311
+    write(SAMPLE, {"seed": SEED, "chosen_from": len(ids), "judge_model": JUDGE, "ids": chosen})
+
+
+def check_judge(mode: str, score: Callable | None = None) -> None:
+    """Give the judge right answers and copies with one wrong fact. It must see the difference."""
+    plan = json.loads(JUDGE_PAIRS.read_text(encoding="utf-8"))
+    questions = {q["id"]: q for q in load_questions("dev")}
+    replies, score = read(progress("answers", "dev", mode)), score or make_judge()
+
+    def pair(change: dict) -> dict | None:
+        reply, values = replies[change["id"]], {}
+        if not reply["correct"] or reply["answer"].count(change["right"]) != 1:
+            raise ValueError(f"{change['id']} does not fit the plan")
+        wrong = reply["answer"].replace(change["right"], change["wrong"])
+        for name, text in (("right", reply["answer"]), ("wrong", wrong)):
+            calls = score(questions[change["id"]], reply | {"answer": text})
+            result = patient(lambda calls=calls: asyncio.run(calls["faithfulness"]()))
+            if result is None:
+                return None
+            values[name] = {"answer": text, "faithfulness": round(float(result.value), 4)}
+        drop = values["right"]["faithfulness"] - values["wrong"]["faithfulness"]
+        return {"id": change["id"], **values, "clearly_lower": drop >= CLEARLY_LOWER}
+
+    try:
+        with ThreadPoolExecutor(WORKERS) as pool:
+            pairs = list(pool.map(pair, plan))
+    except DailyLimit:
+        sys.exit("Daily limit reached. Finished calls are saved; run again tomorrow.")
+    if None in pairs:
+        sys.exit("The provider stayed busy. Run the same command again.")
+    seen, needed = sum(row["clearly_lower"] for row in pairs), 10
+    write(
+        JUDGE_CHECK,
+        {
+            "what": "Can the judge see one wrong fact? Correct development answers against copies "
+            "with one changed date, time or amount.",
+            "source": source("check-judge"),
+            "judge_model": JUDGE,
+            "rule": f"At least {needed} of {len(pairs)} wrong copies score {CLEARLY_LOWER} lower",
+            "clearly_lower": seen,
+            "of": len(pairs),
+            "passed": seen >= needed,
+            "pairs": pairs,
+        },
+    )
+    print(f"{seen} of {len(pairs)} wrong copies scored clearly lower")
+
+
 def judge(split: str, mode: str, score: Callable | None = None) -> None:
     questions = load_questions(split)
     replies, path = read(progress("answers", split, mode)), progress("judge", split, mode)
     if len(replies) < len(questions):
         sys.exit("Finish the answers step first.")
-    questions = [q for q in questions if q["answerable"] or replies[q["id"]]["found"]]
+    questions = to_judge(split, questions, replies)
     done, score = read(path), score or make_judge()
 
     def work(question: dict) -> bool:
@@ -508,25 +596,26 @@ def report(mode: str) -> None:
         count = len(load_questions(split))
         if len(read(progress("answers", split, mode))) < count:
             sys.exit(f"The {split} answers are not finished.")
-    judged = len(read(progress("judge", "test", mode)))
-    replies = read(progress("answers", "test", mode))
-    if judged < sum(q["answerable"] or replies[q["id"]]["found"] for q in load_questions("test")):
+    chosen = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    if len(read(progress("judge", "test", mode))) < len(chosen["ids"]):
         sys.exit("The test judge step is not finished.")
+    check = json.loads(JUDGE_CHECK.read_text(encoding="utf-8"))
     content = {
         "what": "Answers from fictional school notices. Development questions were used to choose "
         "the setup; the test questions were used once, with the final setup.",
-        "source": {
-            "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-            "commit": git("rev-parse", "HEAD"),
-            "uncommitted_code": bool(git("status", "--porcelain", "--", "backend")),
-            "command": f"python -m scripts.evaluate_rag report --mode {mode}",
-        },
+        "source": source(f"report --mode {mode}"),
         "answer_model": get_settings().answer_model,
         "judge_model": JUDGE,
+        "judge_check": {key: check[key] for key in ("rule", "clearly_lower", "of", "passed")},
+        "judge_sample": {
+            "size": len(chosen["ids"]),
+            **{key: chosen[key] for key in ("chosen_from", "seed", "ids")},
+        },
         "setup": setup(mode) | {"fingerprint": fingerprint(mode)},
         "notes": [
             "correct: checked by code against expected facts, not by an AI.",
-            "Ragas scores come from the judge model. Answer relevancy uses strictness 1.",
+            "Ragas scores cover only the judge sample, not all test questions. Relevancy uses "
+            "strictness 1.",
             f"Answers ran {WORKERS} at a time; search was timed alone, one question at a time.",
             "search_and_model covers only questions that have an answer; model covers all.",
             "Provider errors were retried and are never counted as a result.",
@@ -534,6 +623,9 @@ def report(mode: str) -> None:
         "test": {
             "retrieval": retrieval_scores("test", mode),
             "answers": answer_scores("test", mode),
+            "marking_review": json.loads(MARKING.read_text(encoding="utf-8"))
+            if MARKING.exists()
+            else [],
         },
         "development": {
             "retrieval": retrieval_scores("dev", mode),
@@ -541,22 +633,22 @@ def report(mode: str) -> None:
             "runs": development_runs(),
         },
     }
-    RESULT.write_text(
-        json.dumps(content, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    print(f"Wrote {RESULT.name}")
+    write(RESULT, content)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("step", choices=["retrieval", "answers", "judge", "report"])
+    parser.add_argument(
+        "step", choices=["retrieval", "answers", "check-judge", "sample", "judge", "report"]
+    )
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--mode", choices=MODES, default=get_settings().search_mode)
     args = parser.parse_args()
-    if args.step == "report":
-        report(args.mode)
+    if args.step == "sample":
+        sample()
+        return
+    if args.step in ("report", "check-judge"):
+        {"report": report, "check-judge": check_judge}[args.step](args.mode)
         return
     if args.split == "test":
         allow_test(args.mode)

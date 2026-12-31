@@ -135,6 +135,38 @@ def test_a_stopped_run_continues_and_scores_add_up(small_run, capsys):
     json.dumps(scores, allow_nan=False)
 
 
+def test_judge_check_and_sample(small_run, monkeypatch, tmp_path):
+    rows = [{"id": q["id"], "correct": True, "answer": "It is 5."} for q in small_run[:12]]
+    for row in rows:
+        ev.save(ev.progress("answers", "dev", "hybrid"), row)
+    plan = [{"id": row["id"], "right": "5", "wrong": "6"} for row in rows]
+    for name in ("JUDGE_PAIRS", "JUDGE_CHECK", "SAMPLE"):
+        monkeypatch.setattr(ev, name, tmp_path / name)
+    ev.JUDGE_PAIRS.write_text(json.dumps(plan), encoding="utf-8")
+
+    def judge(blind):
+        def score(question, row):
+            async def value():
+                return SimpleNamespace(value=1.0 if "5" in row["answer"] or blind else 0.0)
+
+            return {"faithfulness": value}
+
+        return score
+
+    for blind in (True, False):
+        ev.check_judge("hybrid", judge(blind))
+        result = json.loads(ev.JUDGE_CHECK.read_text(encoding="utf-8"))
+        assert result["passed"] is not blind and result["clearly_lower"] == (0 if blind else 12)
+
+    monkeypatch.setattr(ev, "SAMPLE_SIZE", 10)
+    ev.sample()
+    chosen = json.loads(ev.SAMPLE.read_text(encoding="utf-8"))["ids"]
+    assert len(set(chosen)) == 10
+    assert [q["id"] for q in ev.to_judge("test", small_run, {})] == chosen
+    with pytest.raises(SystemExit, match="already"):
+        ev.sample()
+
+
 def test_test_questions_refuse_a_changed_setup(small_run, monkeypatch):
     monkeypatch.setattr(ev, "git", lambda *args: "")
     ev.allow_test("hybrid")
