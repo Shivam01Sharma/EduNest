@@ -22,6 +22,7 @@ _WORDS = {word: n for n, word in enumerate(_ONES.split(), 1)} | {
     **{"ek": 1, "do": 2, "teen": 3, "char": 4, "chaar": 4, "paanch": 5, "panch": 5, "chhah": 6},
     **{"saat": 7, "aath": 8, "nau": 9, "das": 10, "zero": 0, "fifteen": 15, "twenty": 20},
 }
+ENGLISH = {*_ONES.split(), "fifteen", "twenty"}
 _UNIT = (
     r"days?|din|dino|times?|baar|percent|marks?|students?|bachch\w+|weeks?|haft\w+|minutes?|hours?"
 )
@@ -77,6 +78,9 @@ def _collect(data, dates: set, numbers: set) -> None:
         more_dates, more_numbers = _read(data)
         dates |= more_dates
         numbers |= more_numbers
+        # A source may say "three entry passes" and the answer "3 passes".
+        words = re.findall(r"[a-z]+", data.lower())
+        numbers |= {float(_WORDS[word]) for word in words if word in ENGLISH}
     elif isinstance(data, int | float) and not isinstance(data, bool):
         numbers.add(float(data))
 
