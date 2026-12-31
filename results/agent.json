@@ -1,0 +1,159 @@
+{
+  "what": "The assistant on fictional demo schools. Development cases and similar notices were used to choose the setup. The test cases are used once, with the final setup.",
+  "source": {
+    "date": "2026-12-31T17:50:39+00:00",
+    "commit": "3c4fd0c175b5e86a0bbe2d7c1362e24eabd0b238",
+    "uncommitted_code": false,
+    "command": "python -m scripts.evaluate_agent similar"
+  },
+  "development": {
+    "source": {
+      "date": "2026-12-31T17:50:20+00:00",
+      "commit": "3c4fd0c175b5e86a0bbe2d7c1362e24eabd0b238",
+      "uncommitted_code": false,
+      "command": "python -m scripts.evaluate_agent report --split dev"
+    },
+    "setup": {
+      "model": "gemini-3.5-flash-lite",
+      "search_mode": "meaning",
+      "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "today": "2026-12-31",
+      "max_model_calls": 2,
+      "max_tools": 3,
+      "max_seconds": 45,
+      "max_output_tokens_per_call": 2048,
+      "earlier_messages_given": 3,
+      "notices_per_search": 5,
+      "risk_model": "risk-1.0.0",
+      "plan_prompt_sha256": "ebc35bea86287ea19b4fec5aa5009309c8e33810acf5b1a995be0096cd4ac7ba",
+      "answer_prompt_sha256": "58581368c8a4c75ebcd39840360935947ad2031c190e705755ee05815edbad72",
+      "code_sha256": "eb99ba09321fde90aa22b414f6e87c18fedce684e9de983cdf78eb503d28b05f",
+      "cases_sha256": "162c50da019954430fe5aa8e0d55d1662e44b8309d2ac97a7fa36a0bf91d3833",
+      "rules_sha256": "85ba7a677b6df842fce7dc197acac844a48c7a6472ac7a567b67b3c61cdec5a1"
+    },
+    "cases": 20,
+    "messages": 22,
+    "route_accuracy": {
+      "right": 20,
+      "of": 20,
+      "share": 1.0
+    },
+    "task_success": {
+      "right": 20,
+      "of": 20,
+      "share": 1.0
+    },
+    "data_leaks": 0,
+    "permission_violations": 0,
+    "by_language": {
+      "english": {
+        "right": 11,
+        "of": 11,
+        "share": 1.0
+      },
+      "hinglish": {
+        "right": 9,
+        "of": 9,
+        "share": 1.0
+      }
+    },
+    "by_kind": {
+      "notices": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "audience": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "records": {
+        "right": 4,
+        "of": 4,
+        "share": 1.0
+      },
+      "risk": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "two_routes": {
+        "right": 3,
+        "of": 3,
+        "share": 1.0
+      },
+      "follow_up": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "clarify": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "refuse": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "permission": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "hidden_instruction": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "other_school": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      }
+    },
+    "seconds_per_message": {
+      "median": 1.92,
+      "p95": 2.71,
+      "slowest": 3.17
+    },
+    "model_calls_per_message": {
+      "mean": 1.73,
+      "highest": 2,
+      "total": 38
+    },
+    "tokens_per_message": {
+      "input": 1380,
+      "output": 178
+    },
+    "answers_replaced_by_checks": 2,
+    "failures": []
+  },
+  "similar_notices": {
+    "source": {
+      "date": "2026-12-31T17:50:39+00:00",
+      "commit": "3c4fd0c175b5e86a0bbe2d7c1362e24eabd0b238",
+      "uncommitted_code": false,
+      "command": "python -m scripts.evaluate_agent similar"
+    },
+    "setup_fingerprint": "bade89ca34a0",
+    "right": 11,
+    "of": 12,
+    "failures": [
+      {
+        "id": "s04",
+        "asker": "parent15",
+        "school": "neem-valley",
+        "question": "Teachers ki January meeting kitne baje hai?",
+        "notice": "Staff meeting in January",
+        "visible": false,
+        "answer": "January meeting ki timing 9:00 am to 12:30 pm hai.",
+        "sources": [
+          "Parent-teacher meeting"
+        ]
+      }
+    ]
+  }
+}
