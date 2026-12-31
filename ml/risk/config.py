@@ -24,6 +24,10 @@ MARKING_DAYS = 14
 GOOD_ENOUGH_AUC = 0.80
 # A simpler model wins if it is within this much ROC-AUC of the best one.
 SIMPLER_MARGIN = 0.005
+# In validation this rule picked logistic regression (0.815 against 0.819 on day 60). The project
+# owner then chose XGBoost: slightly better at every cutoff and the planned technology. This was
+# decided before any test outcome was read. Both facts are written into the results.
+OWNER_CHOICE = "xgboost"
 # Highest threshold that still catches this share of at-risk students in validation.
 TARGET_RECALL = 0.70
 # Above this, suspect leakage before believing the result.

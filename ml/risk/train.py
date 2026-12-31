@@ -6,6 +6,7 @@ Writes ml/artifacts/risk-<version>/ and results/risk_validation.json. Every run 
 """
 
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
@@ -14,6 +15,8 @@ import mlflow
 import numpy as np
 import pandas as pd
 import xgboost
+from mlflow import MlflowClient
+from mlflow.entities import Metric, Param
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -95,23 +98,30 @@ def compare(datasets: dict[int, pd.DataFrame]) -> list[dict]:
             "scores": scores,
         }
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         return list(pool.map(run, jobs))
 
 
 def log_runs(runs: list[dict], datasets: dict[int, pd.DataFrame]) -> None:
     mlflow.set_tracking_uri(f"sqlite:///{(config.ROOT / 'mlflow.db').as_posix()}")
-    mlflow.set_experiment(f"risk-{config.VERSION}")
+    experiment = mlflow.set_experiment(f"risk-{config.VERSION}").experiment_id
+    client = MlflowClient()
     for run in runs:
-        with mlflow.start_run(run_name=f"{run['kind']}-day{run['cutoff']}"):
-            mlflow.log_params({"model": run["kind"], "cutoff": run["cutoff"], **run["params"]})
-            mlflow.log_metrics(
-                {
-                    "val_roc_auc": run["auc"],
-                    "val_roc_auc_sd": run["auc_sd"],
-                    "val_pr_auc": ranking(datasets[run["cutoff"]]["y"], run["scores"])["pr_auc"],
-                }
-            )
+        name = f"{run['kind']}-day{run['cutoff']}"
+        settings = {"model": run["kind"], "cutoff": run["cutoff"], **run["params"]}
+        scores = {
+            "val_roc_auc": run["auc"],
+            "val_roc_auc_sd": run["auc_sd"],
+            "val_pr_auc": ranking(datasets[run["cutoff"]]["y"], run["scores"])["pr_auc"],
+        }
+        now = int(time.time() * 1000)
+        run_id = client.create_run(experiment, run_name=name).info.run_id
+        client.log_batch(
+            run_id,
+            metrics=[Metric(key, value, now, 0) for key, value in scores.items()],
+            params=[Param(key, str(value)) for key, value in settings.items()],
+        )
+        client.set_terminated(run_id)
 
 
 def main() -> None:
@@ -134,11 +144,9 @@ def main() -> None:
     if max(max(values.values()) for values in auc.values()) > config.SUSPICIOUS_AUC:
         raise SystemExit("ROC-AUC is above 0.95. Look for leakage before going on.")
     cutoff = choose_cutoff({day: max(values.values()) for day, values in auc.items()})
-    kind = choose_kind(auc[cutoff])
+    rule_pick, kind = choose_kind(auc[cutoff]), config.OWNER_CHOICE
     chosen, data = best[cutoff, kind], datasets[cutoff]
     threshold = threshold_for_recall(data["y"], chosen["scores"], config.TARGET_RECALL)
-    if kind != "xgboost":
-        raise SystemExit(f"{kind} was chosen; saving it needs its own format")
 
     model = make(kind, chosen["params"]).fit(data[list(FEATURES)], data["y"])
     config.ARTIFACT.mkdir(parents=True, exist_ok=True)
@@ -183,8 +191,10 @@ def main() -> None:
             "chosen": {
                 "model": kind,
                 "cutoff_day": cutoff,
-                "why": f"earliest day with ROC-AUC of {config.GOOD_ENOUGH_AUC} or more; "
-                f"simplest model within {config.SIMPLER_MARGIN} of the best",
+                "why_this_day": f"earliest day with ROC-AUC of {config.GOOD_ENOUGH_AUC} or more",
+                "planned_rule": f"simplest model within {config.SIMPLER_MARGIN} of the best",
+                "planned_rule_picked": rule_pick,
+                "why_this_model": "chosen by the project owner before any test outcome was read",
                 "at_threshold": at_threshold(data["y"], chosen["scores"], threshold),
                 "calibration": calibration(data["y"], chosen["scores"]),
             },
