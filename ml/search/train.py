@@ -1,7 +1,7 @@
 """Fine-tune the search model. Settings and checkpoint are chosen on validation only.
 
     python -m search.train --measure   # original model on validation, and the speed of 6 steps
-    python -m search.train             # all settings, about 45 minutes
+    python -m search.train             # all settings; needs a GPU, see notebooks/
 
 Never reads the test part. Writes models/<version>/ and results/search_validation.json.
 """
@@ -38,7 +38,8 @@ from search.encode import (
 
 COMMAND = "python -m search.train"
 BATCH = 16
-EPOCHS = 3  # 4 would take about an hour on this laptop, the limit for training here
+EPOCHS = 3
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 # scale divides differences between similarities: a higher one is stricter. E5 puts all
 # similarities close together, so the library default of 20 may be too soft.
 SETTINGS = [
@@ -90,7 +91,7 @@ class Validate(TrainerCallback):
 
 def trainer(settings: dict, data: Dataset, callbacks: list, max_steps: int = -1):
     set_seed(config.SEED)
-    model = load_model()
+    model = load_model(device=DEVICE)
     freeze_words(model)
     arguments = SentenceTransformerTrainingArguments(
         output_dir=str(config.MODELS / "work"),
@@ -102,7 +103,7 @@ def trainer(settings: dict, data: Dataset, callbacks: list, max_steps: int = -1)
         # Two questions of one topic in a batch would make a correct notice a wrong answer.
         batch_sampler="no_duplicates",
         dataloader_drop_last=True,
-        use_cpu=True,
+        use_cpu=DEVICE == "cpu",
         seed=config.SEED,
         data_seed=config.SEED,
         save_strategy="no",
@@ -143,8 +144,8 @@ def main() -> None:
         return
 
     source = provenance(COMMAND)
-    original = by_language(rank_part(load_model(), validation), validation)
-    mlflow.set_tracking_uri(f"sqlite:///{(config.ROOT / 'mlflow.db').as_posix()}")
+    original = by_language(rank_part(load_model(device=DEVICE), validation), validation)
+    mlflow.set_tracking_uri(f"sqlite:///{(config.ROOT / 'mlflow-search.db').as_posix()}")
     mlflow.set_experiment(config.VERSION)
     best, runs = {"mrr": 0.0}, []
     for settings in SETTINGS:
@@ -173,6 +174,7 @@ def main() -> None:
                 "seed": config.SEED,
                 "word_table": "not trained, to save memory",
                 "torch": torch.__version__,
+                "device": torch.cuda.get_device_name() if DEVICE == "cuda" else "cpu",
             },
             "original": original,
             "runs": runs,

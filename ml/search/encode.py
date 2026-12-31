@@ -15,13 +15,13 @@ def file_sha256(path: Path) -> str:
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def load_model(path: str | None = None):
+def load_model(path: str | None = None, device: str = "cpu"):
     """The original model, or the fine-tuned one saved at path."""
     from sentence_transformers import SentenceTransformer
 
     if path is None:
-        return SentenceTransformer(config.BASE, revision=config.BASE_REVISION, device="cpu")
-    return SentenceTransformer(path, device="cpu")
+        return SentenceTransformer(config.BASE, revision=config.BASE_REVISION, device=device)
+    return SentenceTransformer(path, device=device)
 
 
 def refuse_changed_benchmark() -> None:
