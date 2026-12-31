@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     pg_port: int = 55432
     pg_database: str = "edunest"
     pg_test_database: str = "edunest_test"
+    pg_bin: str = ""
     pg_superuser: str = "postgres"
     pg_superuser_password: SecretStr = SecretStr("")
     pg_owner_password: SecretStr = SecretStr("")

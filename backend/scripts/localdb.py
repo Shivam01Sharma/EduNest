@@ -1,7 +1,7 @@
 """Project-only PostgreSQL server for machines without Docker.
 
-Uses the installed PostgreSQL programs but its own data folder (.pgdata) and port,
-so any other PostgreSQL server on the machine is not touched.
+Uses the PostgreSQL 16 programs in PG_BIN (they include pgvector) with its own data folder
+(.pgdata16) and port, so any other PostgreSQL server on the machine is not touched.
 
     python -m scripts.localdb start | stop | status
 """
@@ -15,19 +15,14 @@ from pathlib import Path
 
 from app.config import ROOT, get_settings
 
-DATA = ROOT / ".pgdata"
+DATA = ROOT / ".pgdata16"
 
 
 def find_program(name: str) -> str:
-    folders = [Path(os.environ["PG_BIN"])] if os.environ.get("PG_BIN") else []
-    folders += sorted(Path("C:/Program Files/PostgreSQL").glob("*/bin"), reverse=True)
-    for folder in folders:
-        found = shutil.which(name, path=str(folder))
-        if found:
-            return found
-    found = shutil.which(name)
+    folder = get_settings().pg_bin
+    found = shutil.which(name, path=str(ROOT / folder)) if folder else shutil.which(name)
     if not found:
-        sys.exit(f"{name} not found. Install PostgreSQL or set PG_BIN to its bin folder.")
+        sys.exit(f"{name} not found. Set PG_BIN to the bin folder of PostgreSQL 16 with pgvector.")
     return found
 
 

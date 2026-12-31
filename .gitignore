@@ -22,6 +22,8 @@ mlartifacts/
 
 # Local database
 .pgdata/
+.pgdata16/
+.pg16/
 
 # Tooling
 .venv/
