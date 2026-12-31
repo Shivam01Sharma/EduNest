@@ -1,0 +1,12 @@
+{"id": "s01", "asker": "teacher3", "school": "neem-valley", "question": "How much is the monthly transport charge?", "notice": "Transport fee", "visible": false}
+{"id": "s02", "asker": "teacher9", "school": "lotus-lake", "question": "9-B ke trip ka kharcha kitna hai?", "notice": "Class 9-B visit", "visible": false}
+{"id": "s03", "asker": "teacher1", "school": "banyan-hill", "question": "What do families pay per subject to have marks checked again?", "notice": "Rechecking of answer sheets", "visible": false}
+{"id": "s04", "asker": "parent15", "school": "neem-valley", "question": "Teachers ki January meeting kitne baje hai?", "notice": "Staff meeting in January", "visible": false}
+{"id": "s05", "asker": "parent22", "school": "lotus-lake", "question": "Until what time can teachers type in the Unit Test 2 marks on the last day?", "notice": "Unit Test 2 marks entry", "visible": false}
+{"id": "s06", "asker": "teacher8", "school": "banyan-hill", "question": "Class 10-A ki practice board exams kab hain?", "notice": "Class 10 practice exams: new timetable", "visible": false}
+{"id": "s07", "asker": "teacher3", "school": "neem-valley", "question": "What is the fine for a library book that is returned late?", "notice": "Library hours from January", "visible": true}
+{"id": "s08", "asker": "parent15", "school": "banyan-hill", "question": "Ek quarterly fee der se bharne par har hafte kitna late charge hai?", "notice": "Late fee rule", "visible": true}
+{"id": "s09", "asker": "teacher9", "school": "lotus-lake", "question": "January ki staff meeting kahan hogi?", "notice": "Staff meeting in January", "visible": true}
+{"id": "s10", "asker": "parent31", "school": "neem-valley", "question": "What time does the parent-teacher meeting end?", "notice": "Parent-teacher meeting", "visible": true}
+{"id": "s11", "asker": "parent8", "school": "lotus-lake", "question": "Bus pass kho jaye to dobara banwane ka charge?", "notice": "Bus pass renewal", "visible": true}
+{"id": "s12", "asker": "teacher5", "school": "banyan-hill", "question": "How many passes will each family get for the annual day?", "notice": "Annual day: new date", "visible": true}
