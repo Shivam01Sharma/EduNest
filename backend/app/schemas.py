@@ -198,6 +198,23 @@ class AskOut(Out):
     sources: list[SourceOut]
 
 
+class AssistantIn(In):
+    question: text(500)
+    chat_id: int | None = None
+
+
+class ChatOut(Out):
+    id: int
+    created_at: dt.datetime
+
+
+class ChatMessageOut(Out):
+    question: str
+    answer: str
+    outcome: str
+    created_at: dt.datetime
+
+
 class RiskOut(BaseModel):
     student_id: int
     score: float = Field(description="0 to 1. Shown to staff only, never to parents.")
