@@ -138,6 +138,12 @@ all answers against expected facts. Ragas with `gemini-3.1-flash-lite` judges 40
 chosen before the run (seed 2026). `results/judge_check.json` shows whether the judge sees wrong
 facts.
 
+## Search model
+
+Fine-tuning was tried and rejected: on 339 new questions the original model had an MRR of 0.8621 and
+the fine-tuned one 0.8284. The app keeps the original. Rule, method and limits:
+`docs/SEARCH_MODEL.md`. Code: `ml/search`. Questions: `evals/search`.
+
 ## Assistant and models (later phases)
 
 - Routes: **Notices** (RAG with sources), **Records** (database), **Risk** (allowed roles only). It
