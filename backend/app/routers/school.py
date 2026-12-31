@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Query
 from sqlalchemy import select
 
-from app import scope
+from app import scope, services
 from app.models import (
     ParentLink,
     Role,
@@ -14,7 +14,6 @@ from app.models import (
     Student,
     Subject,
     TeacherAssignment,
-    TimetableSlot,
     User,
 )
 from app.schemas import (
@@ -82,22 +81,6 @@ def list_class_students(class_id: int, user: StaffUser, db: Db):
     return db.scalars(query).all()
 
 
-@router.get("/classes/{class_id}/timetable", response_model=list[SlotOut])
-def get_timetable(class_id: int, user: CurrentUser, db: Db):
-    scope.get_or_404(db, scope.classes(user).where(SchoolClass.id == class_id))
-    return db.execute(
-        select(
-            TimetableSlot.class_id,
-            TimetableSlot.subject_id,
-            Subject.name.label("subject_name"),
-            User.full_name.label("teacher_name"),
-            TimetableSlot.weekday,
-            TimetableSlot.period,
-            TimetableSlot.starts_at,
-            TimetableSlot.ends_at,
-        )
-        .join(Subject, Subject.id == TimetableSlot.subject_id)
-        .join(User, User.id == TimetableSlot.teacher_id)
-        .where(TimetableSlot.school_id == user.school_id, TimetableSlot.class_id == class_id)
-        .order_by(TimetableSlot.weekday, TimetableSlot.period)
-    ).all()
+@router.get("/classes/{class_id}/timetable")
+def get_timetable(class_id: int, user: CurrentUser, db: Db) -> list[SlotOut]:
+    return services.class_timetable(db, user, class_id)
