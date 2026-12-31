@@ -1,0 +1,539 @@
+{
+  "what": "One test on OULAD presentation 2014J",
+  "model_version": "1.0.0",
+  "source": {
+    "date": "2026-12-31T09:46:58+00:00",
+    "commit": "68e914dd29dfaafcf0f853a4b3ed3b7e928a0267",
+    "uncommitted_code": false,
+    "command": "python -m risk.evaluate"
+  },
+  "tested_on": "2026-12-31",
+  "cutoff_day": 60,
+  "rows": {
+    "enrolments": 11260,
+    "left_or_not_joined_by_cutoff": 2444,
+    "withdrawn_without_a_date": 87,
+    "used": 8729,
+    "at_risk_rate": 0.3748
+  },
+  "roc_auc": 0.7695,
+  "pr_auc": 0.6806,
+  "confidence_95": {
+    "roc_auc": [
+      0.7598,
+      0.78
+    ],
+    "pr_auc": [
+      0.665,
+      0.6965
+    ],
+    "repeats": 1000
+  },
+  "suspicious": false,
+  "at_threshold": {
+    "threshold": 0.4099,
+    "precision": 0.5926,
+    "recall": 0.6846,
+    "false_positive_rate": 0.2822,
+    "flagged_share": 0.433,
+    "counts": {
+      "true_positive": 2240,
+      "false_positive": 1540,
+      "false_negative": 1032,
+      "true_negative": 3917
+    }
+  },
+  "calibration": {
+    "brier": 0.1977,
+    "expected_calibration_error": 0.0677,
+    "mean_predicted": 0.4378,
+    "actual_rate": 0.3748,
+    "slope": 0.607,
+    "bins": [
+      {
+        "predicted": 0.0757,
+        "actual": 0.0756,
+        "n": 873
+      },
+      {
+        "predicted": 0.13,
+        "actual": 0.1294,
+        "n": 873
+      },
+      {
+        "predicted": 0.1789,
+        "actual": 0.1672,
+        "n": 873
+      },
+      {
+        "predicted": 0.2354,
+        "actual": 0.2566,
+        "n": 873
+      },
+      {
+        "predicted": 0.3045,
+        "actual": 0.3001,
+        "n": 873
+      },
+      {
+        "predicted": 0.3932,
+        "actual": 0.3956,
+        "n": 872
+      },
+      {
+        "predicted": 0.5173,
+        "actual": 0.4525,
+        "n": 873
+      },
+      {
+        "predicted": 0.7105,
+        "actual": 0.6048,
+        "n": 873
+      },
+      {
+        "predicted": 0.8707,
+        "actual": 0.543,
+        "n": 873
+      },
+      {
+        "predicted": 0.9621,
+        "actual": 0.8236,
+        "n": 873
+      }
+    ]
+  },
+  "students_also_in_earlier_data": {
+    "rows": 1271,
+    "students": 1247,
+    "without_them": {
+      "rows": 7458,
+      "roc_auc": 0.7634,
+      "pr_auc": 0.6513,
+      "at_threshold": {
+        "threshold": 0.4099,
+        "precision": 0.5716,
+        "recall": 0.6532,
+        "false_positive_rate": 0.2643,
+        "flagged_share": 0.4006,
+        "counts": {
+          "true_positive": 1708,
+          "false_positive": 1280,
+          "false_negative": 907,
+          "true_negative": 3563
+        }
+      }
+    }
+  },
+  "by_course": {
+    "AAA": {
+      "n": 340,
+      "small_group": false,
+      "actual_rate": 0.2559,
+      "mean_predicted": 0.5416,
+      "roc_auc": 0.7626,
+      "recall": 0.908,
+      "false_positive_rate": 0.6126,
+      "precision": 0.3376
+    },
+    "BBB": {
+      "n": 1728,
+      "small_group": false,
+      "actual_rate": 0.3333,
+      "mean_predicted": 0.5382,
+      "roc_auc": 0.6811,
+      "recall": 0.6649,
+      "false_positive_rate": 0.4306,
+      "precision": 0.4357
+    },
+    "CCC": {
+      "n": 1831,
+      "small_group": false,
+      "actual_rate": 0.4457,
+      "mean_predicted": 0.5079,
+      "roc_auc": 0.808,
+      "recall": 0.8002,
+      "false_positive_rate": 0.3783,
+      "precision": 0.6297
+    },
+    "DDD": {
+      "n": 1391,
+      "small_group": false,
+      "actual_rate": 0.4306,
+      "mean_predicted": 0.3798,
+      "roc_auc": 0.8173,
+      "recall": 0.6294,
+      "false_positive_rate": 0.1591,
+      "precision": 0.7495
+    },
+    "EEE": {
+      "n": 991,
+      "small_group": false,
+      "actual_rate": 0.3098,
+      "mean_predicted": 0.3266,
+      "roc_auc": 0.8455,
+      "recall": 0.6059,
+      "false_positive_rate": 0.1389,
+      "precision": 0.6619
+    },
+    "FFF": {
+      "n": 1755,
+      "small_group": false,
+      "actual_rate": 0.3635,
+      "mean_predicted": 0.3777,
+      "roc_auc": 0.8194,
+      "recall": 0.6411,
+      "false_positive_rate": 0.1853,
+      "precision": 0.664
+    },
+    "GGG": {
+      "n": 693,
+      "small_group": false,
+      "actual_rate": 0.3593,
+      "mean_predicted": 0.3794,
+      "roc_auc": 0.7674,
+      "recall": 0.6145,
+      "false_positive_rate": 0.1734,
+      "precision": 0.6652
+    }
+  },
+  "group_differences": {
+    "gender": {
+      "F": {
+        "n": 3694,
+        "small_group": false,
+        "actual_rate": 0.3546,
+        "mean_predicted": 0.4588,
+        "roc_auc": 0.7144,
+        "recall": 0.6595,
+        "false_positive_rate": 0.3263,
+        "precision": 0.5262
+      },
+      "M": {
+        "n": 5035,
+        "small_group": false,
+        "actual_rate": 0.3897,
+        "mean_predicted": 0.4225,
+        "roc_auc": 0.812,
+        "recall": 0.7013,
+        "false_positive_rate": 0.248,
+        "precision": 0.6436
+      }
+    },
+    "disability": {
+      "N": {
+        "n": 7940,
+        "small_group": false,
+        "actual_rate": 0.3636,
+        "mean_predicted": 0.4339,
+        "roc_auc": 0.7703,
+        "recall": 0.6803,
+        "false_positive_rate": 0.2806,
+        "precision": 0.5807
+      },
+      "Y": {
+        "n": 789,
+        "small_group": false,
+        "actual_rate": 0.488,
+        "mean_predicted": 0.4775,
+        "roc_auc": 0.7599,
+        "recall": 0.7169,
+        "false_positive_rate": 0.302,
+        "precision": 0.6935
+      }
+    },
+    "region": {
+      "East Anglian Region": {
+        "n": 809,
+        "small_group": false,
+        "actual_rate": 0.3399,
+        "mean_predicted": 0.4331,
+        "roc_auc": 0.723,
+        "recall": 0.6473,
+        "false_positive_rate": 0.3146,
+        "precision": 0.5145
+      },
+      "East Midlands Region": {
+        "n": 597,
+        "small_group": false,
+        "actual_rate": 0.3501,
+        "mean_predicted": 0.4218,
+        "roc_auc": 0.7939,
+        "recall": 0.6794,
+        "false_positive_rate": 0.268,
+        "precision": 0.5772
+      },
+      "Ireland": {
+        "n": 405,
+        "small_group": false,
+        "actual_rate": 0.363,
+        "mean_predicted": 0.3914,
+        "roc_auc": 0.7801,
+        "recall": 0.6395,
+        "false_positive_rate": 0.1822,
+        "precision": 0.6667
+      },
+      "London Region": {
+        "n": 774,
+        "small_group": false,
+        "actual_rate": 0.3928,
+        "mean_predicted": 0.4415,
+        "roc_auc": 0.7877,
+        "recall": 0.7007,
+        "false_positive_rate": 0.2872,
+        "precision": 0.6121
+      },
+      "North Region": {
+        "n": 503,
+        "small_group": false,
+        "actual_rate": 0.3419,
+        "mean_predicted": 0.4009,
+        "roc_auc": 0.761,
+        "recall": 0.6395,
+        "false_positive_rate": 0.2417,
+        "precision": 0.5789
+      },
+      "North Western Region": {
+        "n": 693,
+        "small_group": false,
+        "actual_rate": 0.4098,
+        "mean_predicted": 0.4495,
+        "roc_auc": 0.7873,
+        "recall": 0.7183,
+        "false_positive_rate": 0.2861,
+        "precision": 0.6355
+      },
+      "Scotland": {
+        "n": 1239,
+        "small_group": false,
+        "actual_rate": 0.4197,
+        "mean_predicted": 0.4449,
+        "roc_auc": 0.7937,
+        "recall": 0.6923,
+        "false_positive_rate": 0.2643,
+        "precision": 0.6545
+      },
+      "South East Region": {
+        "n": 557,
+        "small_group": false,
+        "actual_rate": 0.3339,
+        "mean_predicted": 0.4469,
+        "roc_auc": 0.7364,
+        "recall": 0.6989,
+        "false_positive_rate": 0.3423,
+        "precision": 0.5058
+      },
+      "South Region": {
+        "n": 795,
+        "small_group": false,
+        "actual_rate": 0.3233,
+        "mean_predicted": 0.4365,
+        "roc_auc": 0.7514,
+        "recall": 0.6926,
+        "false_positive_rate": 0.3067,
+        "precision": 0.519
+      },
+      "South West Region": {
+        "n": 643,
+        "small_group": false,
+        "actual_rate": 0.3701,
+        "mean_predicted": 0.4319,
+        "roc_auc": 0.7955,
+        "recall": 0.7017,
+        "false_positive_rate": 0.2667,
+        "precision": 0.6073
+      },
+      "Wales": {
+        "n": 625,
+        "small_group": false,
+        "actual_rate": 0.4304,
+        "mean_predicted": 0.484,
+        "roc_auc": 0.7233,
+        "recall": 0.6543,
+        "false_positive_rate": 0.3174,
+        "precision": 0.609
+      },
+      "West Midlands Region": {
+        "n": 604,
+        "small_group": false,
+        "actual_rate": 0.3957,
+        "mean_predicted": 0.4328,
+        "roc_auc": 0.7732,
+        "recall": 0.6736,
+        "false_positive_rate": 0.2712,
+        "precision": 0.6192
+      },
+      "Yorkshire Region": {
+        "n": 485,
+        "small_group": false,
+        "actual_rate": 0.3546,
+        "mean_predicted": 0.4488,
+        "roc_auc": 0.7806,
+        "recall": 0.7384,
+        "false_positive_rate": 0.278,
+        "precision": 0.5935
+      }
+    },
+    "age_band": {
+      "0-35": {
+        "n": 5964,
+        "small_group": false,
+        "actual_rate": 0.3885,
+        "mean_predicted": 0.451,
+        "roc_auc": 0.7786,
+        "recall": 0.7022,
+        "false_positive_rate": 0.2871,
+        "precision": 0.6085
+      },
+      "35-55": {
+        "n": 2684,
+        "small_group": false,
+        "actual_rate": 0.3465,
+        "mean_predicted": 0.4106,
+        "roc_auc": 0.7479,
+        "recall": 0.6419,
+        "false_positive_rate": 0.2719,
+        "precision": 0.5559
+      },
+      "55<=": {
+        "n": 81,
+        "small_group": true,
+        "actual_rate": 0.3086,
+        "mean_predicted": 0.3722,
+        "roc_auc": 0.7936,
+        "recall": 0.64,
+        "false_positive_rate": 0.2857,
+        "precision": 0.5
+      }
+    },
+    "imd_band": {
+      "0-10%": {
+        "n": 770,
+        "small_group": false,
+        "actual_rate": 0.4597,
+        "mean_predicted": 0.4632,
+        "roc_auc": 0.7595,
+        "recall": 0.6582,
+        "false_positive_rate": 0.2764,
+        "precision": 0.6695
+      },
+      "10-20": {
+        "n": 853,
+        "small_group": false,
+        "actual_rate": 0.4396,
+        "mean_predicted": 0.4672,
+        "roc_auc": 0.7722,
+        "recall": 0.6987,
+        "false_positive_rate": 0.2803,
+        "precision": 0.6616
+      },
+      "20-30%": {
+        "n": 923,
+        "small_group": false,
+        "actual_rate": 0.4301,
+        "mean_predicted": 0.4609,
+        "roc_auc": 0.7932,
+        "recall": 0.7128,
+        "false_positive_rate": 0.2643,
+        "precision": 0.6706
+      },
+      "30-40%": {
+        "n": 927,
+        "small_group": false,
+        "actual_rate": 0.3819,
+        "mean_predicted": 0.4505,
+        "roc_auc": 0.7508,
+        "recall": 0.6949,
+        "false_positive_rate": 0.3106,
+        "precision": 0.5802
+      },
+      "40-50%": {
+        "n": 868,
+        "small_group": false,
+        "actual_rate": 0.371,
+        "mean_predicted": 0.452,
+        "roc_auc": 0.7598,
+        "recall": 0.6894,
+        "false_positive_rate": 0.3187,
+        "precision": 0.5606
+      },
+      "50-60%": {
+        "n": 880,
+        "small_group": false,
+        "actual_rate": 0.3761,
+        "mean_predicted": 0.4428,
+        "roc_auc": 0.7682,
+        "recall": 0.7009,
+        "false_positive_rate": 0.3024,
+        "precision": 0.5829
+      },
+      "60-70%": {
+        "n": 845,
+        "small_group": false,
+        "actual_rate": 0.3456,
+        "mean_predicted": 0.4147,
+        "roc_auc": 0.7657,
+        "recall": 0.6507,
+        "false_positive_rate": 0.2586,
+        "precision": 0.5706
+      },
+      "70-80%": {
+        "n": 825,
+        "small_group": false,
+        "actual_rate": 0.3539,
+        "mean_predicted": 0.4295,
+        "roc_auc": 0.795,
+        "recall": 0.6952,
+        "false_positive_rate": 0.2683,
+        "precision": 0.5867
+      },
+      "80-90%": {
+        "n": 771,
+        "small_group": false,
+        "actual_rate": 0.3217,
+        "mean_predicted": 0.4257,
+        "roc_auc": 0.7306,
+        "recall": 0.6694,
+        "false_positive_rate": 0.3193,
+        "precision": 0.4985
+      },
+      "90-100%": {
+        "n": 709,
+        "small_group": false,
+        "actual_rate": 0.2962,
+        "mean_predicted": 0.403,
+        "roc_auc": 0.7843,
+        "recall": 0.6905,
+        "false_positive_rate": 0.2605,
+        "precision": 0.5273
+      },
+      "not recorded": {
+        "n": 358,
+        "small_group": false,
+        "actual_rate": 0.2709,
+        "mean_predicted": 0.3436,
+        "roc_auc": 0.7649,
+        "recall": 0.5979,
+        "false_positive_rate": 0.1954,
+        "precision": 0.5321
+      }
+    }
+  },
+  "shap_mean_absolute": {
+    "score_mean": 0.4921000003814697,
+    "days_early": 0.30399999022483826,
+    "days_inactive": 0.24449999630451202,
+    "score_last": 0.2443999946117401,
+    "work_missing": 0.23569999635219574,
+    "work_missing_share": 0.21539999544620514,
+    "clicks_rank": 0.17820000648498535,
+    "active_days_last_14": 0.12430000305175781,
+    "clicks_last_14": 0.08169999718666077,
+    "clicks_before_start": 0.07880000025033951,
+    "clicks_change": 0.06419999897480011,
+    "active_days": 0.05510000139474869,
+    "scores_known": 0.052299998700618744,
+    "work_late": 0.03799999877810478,
+    "work_due": 0.035999998450279236,
+    "clicks_total": 0.011500000022351742
+  }
+}
