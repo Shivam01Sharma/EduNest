@@ -32,3 +32,6 @@ __pycache__/
 node_modules/
 .next/
 .claude/
+
+# Experiment tracking database
+mlflow.db*
