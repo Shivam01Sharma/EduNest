@@ -37,4 +37,4 @@ node_modules/
 .claude/
 
 # Experiment tracking database
-mlflow.db*
+mlflow*.db*
