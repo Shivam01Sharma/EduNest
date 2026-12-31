@@ -1,0 +1,68 @@
+"""Run every check: lint, format, migration drift and all tests.
+
+    python -m scripts.check
+
+Test files run at the same time, each on its own copy of a
+freshly built PostgreSQL database.
+"""
+
+import os
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+from app.config import ROOT
+from scripts.testdb import build
+
+BACKEND = ROOT / "backend"
+TEMPLATE = "edunest_test_template"
+
+
+def run(name: str, args: list[str], env: dict[str, str]) -> tuple[str, int, str, float]:
+    start = time.perf_counter()
+    done = subprocess.run(  # noqa: S603
+        [sys.executable, "-m", *args],
+        cwd=BACKEND,
+        env=os.environ | env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    return name, done.returncode, done.stdout + done.stderr, time.perf_counter() - start
+
+
+def main() -> None:
+    static = [
+        ("lint", ["ruff", "check", "."], {}),
+        ("format", ["ruff", "format", "--check", "."], {}),
+        ("migrations match models", ["alembic", "check"], {}),
+    ]
+    tests = [
+        (
+            path.name,
+            ["pytest", str(path)],
+            {"PG_TEST_DATABASE": f"edunest_{path.stem}", "PG_TEST_TEMPLATE": TEMPLATE},
+        )
+        for path in sorted((BACKEND / "tests").glob("test_*.py"))
+    ]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        first = [pool.submit(run, *job) for job in static]
+        build(TEMPLATE)
+        results = [job.result() for job in [*first, *(pool.submit(run, *job) for job in tests)]]
+    passed = 0
+    for name, code, output, seconds in results:
+        found = re.search(r"(\d+) passed", output)
+        passed += int(found[1]) if found else 0
+        status = "ok  " if code == 0 else "FAIL"
+        print(f"{status} {name} {found[0] if found else ''} {seconds:.1f}s")
+        if code != 0:
+            print(output[-6000:])
+    print(f"Total tests passed: {passed}")
+    sys.exit(any(code for _, code, _, _ in results))
+
+
+if __name__ == "__main__":
+    main()
