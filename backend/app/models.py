@@ -4,8 +4,10 @@
 import datetime as dt
 import enum
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     CheckConstraint,
+    Computed,
     DateTime,
     Enum,
     ForeignKey,
@@ -19,7 +21,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -225,6 +227,15 @@ class Notice(SchoolOwned):
     __tablename__ = "notices"
     __table_args__ = (
         same_school("class_id", "classes"),
+        UniqueConstraint("school_id", "id"),
+        UniqueConstraint("replaces_id"),
+        CheckConstraint("replaces_id <> id", name="not_itself"),
+        # Deleting a notice must clear only replaces_id, never school_id.
+        ForeignKeyConstraint(
+            ["school_id", "replaces_id"],
+            ["notices.school_id", "notices.id"],
+            ondelete="SET NULL (replaces_id)",
+        ),
         Index(None, "school_id", "published_on"),
     )
 
@@ -233,7 +244,28 @@ class Notice(SchoolOwned):
     audience: Mapped[Audience] = mapped_column(text_enum(Audience))
     class_id: Mapped[int | None]  # empty = whole school
     published_on: Mapped[dt.date]
+    replaces_id: Mapped[int | None]  # the older notice that this one makes invalid
     is_demo: Mapped[bool] = mapped_column(default=False)
+
+
+class NoticeChunk(SchoolOwned):
+    """A searchable part of a notice. There is no vector index on purpose: see app/rag/search.py."""
+
+    __tablename__ = "notice_chunks"
+    __table_args__ = (
+        UniqueConstraint("notice_id", "position"),
+        same_school("notice_id", "notices"),
+        Index(None, "words", postgresql_using="gin"),
+    )
+
+    notice_id: Mapped[int]
+    position: Mapped[int]
+    title: Mapped[str] = mapped_column(String(200))
+    content: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list[float]] = mapped_column(Vector(384))
+    words: Mapped[str] = mapped_column(
+        TSVECTOR, Computed("to_tsvector('english', title || ' ' || content)", persisted=True)
+    )
 
 
 class RiskRecord(SchoolOwned):

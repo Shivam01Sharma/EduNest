@@ -52,6 +52,8 @@ def bootstrap(
             )
         conn.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(db))
         conn.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO edunest_app").format(db))
+    with psycopg.connect(dbname=database, autocommit=True, **admin) as conn:
+        conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
 
 
 def main() -> None:
