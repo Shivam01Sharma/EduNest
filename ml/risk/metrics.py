@@ -2,6 +2,7 @@
 
 import datetime as dt
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -131,6 +132,16 @@ def provenance(command: str) -> dict:
     }
 
 
+def without_nan(value):
+    """JSON has no NaN. A number that does not exist becomes null."""
+    if isinstance(value, dict):
+        return {key: without_nan(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [without_nan(item) for item in value]
+    return None if isinstance(value, float) and math.isnan(value) else value
+
+
 def write_json(path: Path, content: dict) -> None:
+    text = json.dumps(without_nan(content), indent=2, allow_nan=False)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
