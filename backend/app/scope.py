@@ -5,8 +5,8 @@ filter in code and add the role limits: teachers get their classes, parents thei
 """
 
 from fastapi import HTTPException, status
-from sqlalchemy import Select, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy import Select, exists, or_, select
+from sqlalchemy.orm import Session, aliased
 
 from app.models import (
     Audience,
@@ -63,6 +63,13 @@ def notices(user: Identity) -> Select:
         Notice.audience.in_([Audience.all, own]),
         or_(Notice.class_id.is_(None), Notice.class_id.in_(class_ids(user))),
     )
+
+
+def current_notices(user: Identity) -> Select:
+    """Notices the user may read, without those that a newer notice replaces."""
+    newer = aliased(Notice)
+    replaced = exists().where(newer.school_id == user.school_id, newer.replaces_id == Notice.id)
+    return notices(user).where(~replaced)
 
 
 def get_or_404(db: Session, query: Select):

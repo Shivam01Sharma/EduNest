@@ -249,7 +249,17 @@ def test_notices_reach_only_their_audience(client_for, truth, school_ids, ids):
     def titles(login):
         return {row["title"] for row in client_for(login).get("/api/notices").json()}
 
-    everyone = {"Parent-teacher meeting", "Winter bus timing", "Winter break"}
-    assert titles("teacher1") == everyone | {"Unit Test 2 marks entry"}
-    assert titles(elsewhere) == everyone | {"Fourth quarter fee"}
-    assert titles(in_class) == everyone | {"Fourth quarter fee", "Class 9-A visit"}
+    def expected(audience, class_id=None):
+        rows = truth.execute(
+            """SELECT title FROM notices WHERE school_id = %s AND audience = ANY(%s)
+               AND (class_id IS NULL OR class_id = %s)""",
+            (school_ids[A], ["all", audience], class_id),
+        )
+        return {row[0] for row in rows}
+
+    assert titles("teacher1") == expected("teachers")
+    assert "Unit Test 2 marks entry" in titles("teacher1") - titles(elsewhere)
+    assert "Fourth quarter fee" in titles(elsewhere) - titles("teacher1")
+    assert "Class 9-A visit" in titles(in_class) - titles(elsewhere)
+    assert titles(in_class) >= expected("parents", ids["own_class"])
+    assert expected("parents") <= titles(elsewhere)

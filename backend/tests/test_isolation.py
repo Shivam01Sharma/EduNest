@@ -147,7 +147,9 @@ def test_own_row_cannot_point_at_the_other_schools_student(app_db, value, school
     assert isinstance(error.value.orig, ForeignKeyViolation)
 
 
-@pytest.mark.parametrize("table", ["schools", "users", "students", "parent_links", "risk_records"])
+@pytest.mark.parametrize(
+    "table", ["schools", "users", "students", "parent_links", "risk_records", "notice_chunks"]
+)
 def test_api_role_has_no_write_permission_where_it_needs_none(app_db, table):
     with pytest.raises(ProgrammingError, match="permission denied"):
         app_db.execute(text(f"DELETE FROM {table}"))
