@@ -1,8 +1,8 @@
 {
   "what": "Feature averages on day 60; 2014J is the test set",
   "source": {
-    "date": "2026-12-31T09:48:10+00:00",
-    "commit": "9a8ea7fbad142c7fc8529c358a64dc4da8f119d6",
+    "date": "2026-12-31T11:09:03+00:00",
+    "commit": "9deb039784e3c25f77df48609ca395b45ac1ef6d",
     "uncommitted_code": false,
     "command": "python -m risk.shift"
   },
@@ -238,7 +238,7 @@
     {
       "code_module": "GGG",
       "code_presentation": "2013J",
-      "score_mean": NaN,
+      "score_mean": null,
       "scores_known": 0.0,
       "work_due": 0.0,
       "work_missing": 0.0,
@@ -250,7 +250,7 @@
     {
       "code_module": "GGG",
       "code_presentation": "2014B",
-      "score_mean": NaN,
+      "score_mean": null,
       "scores_known": 0.0,
       "work_due": 0.0,
       "work_missing": 0.0,
