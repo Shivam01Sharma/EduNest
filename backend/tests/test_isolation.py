@@ -20,10 +20,18 @@ WRITABLE = ["attendance", "exam_results", "notices"]
 
 
 @pytest.fixture(scope="module", autouse=True)
-def sessions_exist(client_for):
-    """Log in at both schools so that user_sessions has rows to protect."""
-    client_for("admin", A)
-    client_for("admin", B)
+def rows_exist(client_for, truth, school_ids):
+    """Log in and chat at both schools, so that these tables have rows to protect too."""
+    for school in (A, B):
+        client_for("admin", school)
+        truth.execute(
+            """WITH chat AS (
+                 INSERT INTO chats (school_id, user_id)
+                 SELECT school_id, id FROM users WHERE email = %s RETURNING school_id, id)
+               INSERT INTO chat_messages (school_id, chat_id, question, understood, outcome, answer)
+               SELECT school_id, id, 'Q', '{}', 'answer', 'A' FROM chat""",
+            (f"admin@{school}.example",),
+        )
 
 
 @pytest.fixture
