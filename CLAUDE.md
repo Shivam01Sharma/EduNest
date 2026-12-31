@@ -8,7 +8,7 @@ Read `docs/SPEC.md` for product and technical details.
 | Phase | State |
 |---|---|
 | 1 Foundation | Done: 110 tests pass (`python -m scripts.check`, 2026-12-31) |
-| 2 Risk model | Not started. Blocked on this laptop until xgboost can run, see below |
+| 2 Risk model | In progress |
 | 3 to 9 | Not started |
 
 ## Commands
@@ -54,7 +54,10 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 ## This laptop
 
 - Smart App Control is on. Do not disable or bypass it.
-- Works: signed python.org Python 3.12, PostgreSQL 18, psycopg, torch, scikit-learn, ruff, Node 24.
-- Blocked: `xgboost.dll`, uv's own Python builds, launcher `.exe` files.
+- Works: signed python.org Python 3.12, PostgreSQL 18, psycopg, torch, ruff, Node 24.
+- Works at these tested versions, so keep the pins: scikit-learn 1.5.2, xgboost 2.0.3, numpy 2.2.6,
+  pandas 2.3.3, shap 0.54.1, mlflow 3.19.0, pyarrow 21.0.0, regex 2025.11.3.
+- Blocked: some newer library files, uv's own Python builds, launcher `.exe` files. If a library
+  is blocked, stop and tell the owner.
 - Missing: Docker, WSL, and the pgvector extension (needed in Phase 3).
 - `docker-compose.yml` has not been run yet, because Docker is not installed.
