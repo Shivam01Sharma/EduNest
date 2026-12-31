@@ -162,3 +162,15 @@ class NoticeIn(In):
     body: text(20000)
     audience: Audience
     class_id: int | None = None
+
+
+class RiskOut(BaseModel):
+    student_id: int
+    score: float = Field(description="0 to 1. Shown to staff only, never to parents.")
+    flagged: bool
+    signals: list[str]
+    as_of_day: int
+    model_version: str
+    is_demo: bool
+    data_label: str
+    note: str
