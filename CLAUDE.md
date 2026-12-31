@@ -11,7 +11,7 @@ Read `docs/SPEC.md` for product and technical details.
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
 | 3 to 9 | Not started |
 
-All checks: 152 tests pass (`python -m scripts.check`, 2026-12-31).
+All checks: 157 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
 
 ## Commands
 
@@ -60,6 +60,7 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   with date, commit and command.
 - Never tune on test data. Report bad results as they are. The 2014J test set has been used for
   risk 1.0.0; ideas that came from its results need new test data.
+- The risk test used 8,729 unseen records. Never write "ROC-AUC on 32,000+ records".
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
 - Demo schools, people and notices are fictional and labelled as demo data.
@@ -70,10 +71,15 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 ## This laptop
 
 - Smart App Control is on. Do not disable or bypass it.
-- Works: signed python.org Python 3.12, PostgreSQL 18, psycopg, torch, ruff, Node 24.
+- Works: signed python.org Python 3.12, PostgreSQL 16.15 with pgvector 0.8.6, psycopg, torch, ruff, Node 24.
 - Works at these tested versions, so keep the pins: scikit-learn 1.5.2, xgboost 2.0.3, numpy 2.2.6,
   pandas 2.3.3, shap 0.54.1, mlflow 3.19.0, pyarrow 21.0.0, regex 2025.11.3.
 - Blocked: some newer library files, uv's own Python builds, launcher `.exe` files. If a library
   is blocked, stop and tell the owner.
-- Missing: Docker, WSL, and the pgvector extension (needed in Phase 3).
+- Project database: programs in `.pg16/pgsql` (`PG_BIN` in `.env`), data in `.pgdata16`. pgvector has
+  no official Windows build for the installed PostgreSQL 18, which is left alone. The old `.pgdata`
+  stays until the owner approves deleting it. Sources: EnterpriseDB 16.15-1 binaries zip and
+  conda-forge `pgvector-0.8.6-h2466b09_0.conda`, SHA-256
+  `5730998991a2b7349c4253ed7881f339bd43d005949b655edc616cca8caf21dd`.
+- Missing: Docker and WSL.
 - `docker-compose.yml` has not been run yet, because Docker is not installed.
