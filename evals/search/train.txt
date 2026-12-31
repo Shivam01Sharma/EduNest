@@ -1,0 +1,507 @@
+# Search benchmark, training part. All notices and questions are invented for EduNest.
+# Format: see ml/search/benchmark.py. "*h" is a Hinglish question written for every notice of the
+# topic; the words in {} come from the facts.
+
+## Team trials
+F: game | who | date | place | coach
+T: {game} team trials for {who}
+B: Trials for the {who} {game} team are on {date} on the {place}. Come in sports clothes and bring your own water. {coach} will choose the team. The names are read out in assembly two days later.
+1: football | under-14 boys | 9 July 2026 | main field | Mr Toppo
+2: football | under-17 girls | 16 July 2026 | main field | Ms Xalxo
+3: kabaddi | under-14 boys | 23 July 2026 | mud court | Mr Dahiya
+4: hockey | under-17 girls | 30 July 2026 | hockey ground | Ms Ekka
+*e: When are the {game} trials for {who}?
+*e: Who picks the {who} {game} team?
+*h: {who} ka {game} trial kab hai?
+*h: {game} team ({who}) ka selection kahan hoga
+*h: {who} ki {game} team kaun chunega?
+
+## Dance rehearsals
+F: style | group | days | room | dress
+T: {style} dance rehearsal
+B: The {style} dance group meets on {days} in the {room} at 1:10 pm. It is for {group}. Wear {dress}. Tell the dance teacher if you cannot come, because the steps need every dancer.
+1: Bharatanatyam | classes 6 to 9 | Mondays | mirror room | a cotton saree or practice dress
+2: Bhangra | classes 8 to 11 | Tuesdays | activity hall | a loose kurta
+3: Garba | classes 3 to 5 | Wednesdays | activity hall | a long skirt or kurta
+4: hip-hop | classes 9 to 12 | Fridays | mirror room | track pants
+*e: On which day is {style} practice?
+*e: What should dancers wear for {style}?
+*h: {style} dance kis din hota hai?
+*h: {style} seekhne ke liye konsi class ke bachhe aa sakte h
+*h: {style} ki rehearsal kaunse room mein hai?
+
+## Book fair stalls
+F: genre | seller | date | offer | spot
+T: Book fair: {genre} stall
+B: The {genre} stall of the book fair is open on {date} near the {spot}. It is run by {seller}. Students get {offer} percent off the printed price. Carry small change and a cloth bag.
+1: story books | Kite Tail Books | 12 August 2026 | 20 | assembly stage
+2: science books | Orbit House | 13 August 2026 | 15 | science corridor
+3: comics | Panel Street | 14 August 2026 | 25 | basketball court
+4: exam guides | Sharp Pencil Press | 17 August 2026 | 30 | front stairs
+*e: Which day can we visit the {genre} stall?
+*e: What discount do students get on {genre} at the fair?
+*h: Book fair mein {genre} ka stall kab lagega?
+*h: {genre} par kitna discount mil rha hai
+*h: {genre} wala stall kis taraf hai?
+
+## Tiffin days
+F: who | day | food | ban | teacher
+T: Shared tiffin for {who}
+B: {who} have a shared tiffin every {day}. Each child brings {food} for the group. {ban} is not allowed. {teacher} should know about any food allergy before the first shared tiffin.
+1: Class 1 | Monday | cut fruit | Packed juice | Ms Handa
+2: Class 2 | Tuesday | dry snacks without oil | Chocolate | Ms Baruah
+3: Class 3 | Thursday | sandwiches | Instant noodles | Ms Vaidya
+4: Class 4 | Friday | a home-made sweet | Chewing gum | Mr Minz
+*e: What food does {who} bring for the shared tiffin?
+*e: On which day does {who} share tiffin?
+*h: {who} ka shared tiffin kaunse din hota hai?
+*h: {who} ke tiffin me kya bhejna h
+*h: {who} ke bacche ko allergy hai, kis teacher ko batayein?
+
+## Parent app
+F: feature | open | menu | help | note
+T: Parent app: {feature}
+B: From {open}, the parent app shows {feature}. Open the {menu} menu to see it. {note}. If it does not work, write to {help}. The app is free and works on any smartphone.
+1: homework | 6 July 2026 | Daily Work | Mr Bora | Teachers add it by 3:00 pm each day
+2: report remarks | 12 October 2026 | Progress | Ms Puri | Parents can reply once
+3: bus location | 3 August 2026 | Travel | Mr Yadav | The map is refreshed every two minutes
+4: photo albums | 7 September 2026 | Memories | Ms Baruah | Pictures are removed after 90 days
+*e: Where in the parent app do I find {feature}?
+*e: Since when does the app show {feature}?
+*h: App mein {feature} kahan dikhega?
+*h: parent app me {feature} kab se chalu hoga
+*h: {feature} app mein nahi dikh raha, kisko likhein?
+
+## Tree planting
+F: who | tree | date | place | hi
+T: Tree planting by {who}
+B: Students of {who} will plant {tree} saplings on {date} along the {place}. Bring a small trowel and an old towel. Each group of five looks after one sapling for the whole year.
+1: class 5 | neem | 8 July 2026 | east wall | paanchvi class
+2: class 7 | guava | 10 July 2026 | hostel path | saatvi class
+3: class 9 | gulmohar | 22 July 2026 | main road fence | nauvi class
+4: class 11 | jamun | 24 July 2026 | back boundary | gyarahvi class
+*e: Which trees is {who} planting?
+*e: When does {who} plant its saplings?
+*h: {hi} ped kab lagayegi?
+*h: {who} walo ko konsa podha lagana h
+*h: {hi} ke bachche paudhe kahan lagayenge?
+
+## Cleanliness drive
+F: area | who | date | tool | prize
+T: Cleanliness drive: {area}
+B: On {date}, {who} will clean the {area} in the last period. The school gives gloves; please bring {tool}. The cleanest team gets {prize}. Waste must be sorted into wet and dry.
+1: playground | class 6 | 2 October 2026 | a small broom | an extra games period
+2: library | class 8 | 3 October 2026 | a dusting cloth | a set of novels
+3: corridors | class 9 | 5 October 2026 | an old newspaper | a class trophy
+4: garden | class 7 | 6 October 2026 | a jute sack | a plant for the class room
+*e: Which class is cleaning the {area}?
+*e: What do children bring to clean the {area}?
+*h: {area} ki safai kaunsi class karegi?
+*h: {area} saaf karne ka din kab h
+*h: {area} ki safai mein jeetne par kya milega?
+
+## Teacher workshops
+F: topic | date | trainer | room | group
+T: Teacher workshop: {topic}
+B: A workshop on {topic} is held for {group} on {date} from 1:30 pm in the {room}. The trainer is {trainer}. Bring a laptop and one lesson plan. Attendance is compulsory for this group.
+1: smart boards | 18 July 2026 | Mr Kabir Anand | computer lab | primary teachers
+2: storytelling in class | 1 August 2026 | Ms Leela Menon | activity hall | language teachers
+3: helping slow readers | 22 August 2026 | Ms Leela Menon | seminar room | primary teachers
+4: making question papers | 12 September 2026 | Mr Omkar Joshi | seminar room | senior teachers
+*e: Which teachers must attend the workshop on {topic}?
+*e: Who is the trainer for {topic}?
+*h: {topic} wali workshop kab hai?
+*h: teachers ki {topic} workshop kis room me h
+*h: {topic} par training kaun de raha hai?
+
+## Exam duty
+F: exam | teachers | report | room | swap
+T: Invigilation duty: {exam}
+B: For the {exam}, {teachers} are on invigilation duty. Report to the {room} by {report} to collect the papers. To swap a duty, tell {swap} one day before. Phones stay in the staff room.
+1: morning papers | science teachers | 7:25 am | exam office | Mr Nambiar
+2: afternoon papers | language teachers | 12:10 pm | exam office | Ms Tripathi
+3: oral tests | primary teachers | 8:20 am | reading room | Ms Handa
+4: practice papers | maths teachers | 9:05 am | staff room | Ms Bedi
+*e: Who does invigilation for the {exam}?
+*e: By what time must teachers report for duty in the {exam}?
+*h: {exam} mein duty kis kis teacher ki hai?
+*h: {exam} ki duty badalni ho to kise bataye
+*h: {exam} ki invigilation ke liye kitne baje pahunchna hai?
+
+## Timetable changes
+F: who | from | subject | old | new
+T: Timetable change for {who}
+B: From {from}, the {subject} period of {who} moves from {old} to {new}. All other periods stay the same. Please pack the school bag by the new timetable. The full table is on the class board.
+1: class 6-A | 13 July 2026 | maths | Monday period 5 | Tuesday period 2
+2: class 6-B | 20 July 2026 | maths | Wednesday period 6 | Thursday period 1
+3: class 8-A | 13 July 2026 | Hindi | Friday period 4 | Monday period 3
+4: class 8-B | 27 July 2026 | science | Tuesday period 6 | Friday period 2
+*e: When is the {subject} period of {who} now?
+*e: From which date does the timetable of {who} change?
+*h: {who} ka {subject} ka period ab kab hoga?
+*h: {who} ka naya time table kab se lagu h
+*h: {who} mein kaunsa period badla hai?
+
+## Lockers
+F: who | floor | rent | key | from
+T: Lockers for {who}
+B: Lockers on the {floor} are for {who} from {from}. The rent is Rs {rent} for the year. Collect the key from {key}. Do not keep food or money inside. Lockers are opened and checked once a month.
+1: class 9 | ground floor | 260 | Mr Pawar | 13 July 2026
+2: class 10 | first floor | 280 | Mr Tamang | 14 July 2026
+3: class 11 | second floor | 320 | Ms Puri | 15 July 2026
+4: class 12 | third floor | 340 | Mr Suri | 16 July 2026
+*e: How much is the yearly locker rent for {who}?
+*e: On which floor are the {who} lockers?
+*h: {who} ke locker ka kiraya kitna hai?
+*h: {who} ko locker ki chabi kaun dega
+*h: {who} ke lockers kab se milenge?
+
+## Bag-free days
+F: month | date | who | activity | bring
+T: Bag-free day in {month}
+B: The bag-free day in {month} is on {date} for {who}. Leave the school bag at home. The day is spent on {activity}. Bring only {bring}, a water bottle and lunch.
+1: July | 25 July 2026 | classes 1 to 5 | clay modelling | an apron
+2: August | 29 August 2026 | classes 6 to 8 | kitchen without fire | a steel plate
+3: September | 26 September 2026 | classes 1 to 5 | puppet making | old socks
+4: November | 28 November 2026 | classes 6 to 8 | simple carpentry | a pair of gloves
+*e: Which classes have a bag-free day in {month}?
+*e: What do children do on the {month} bag-free day?
+*h: {month} mein bina bag wala din kab hai?
+*h: {month} ke bag free day pe kya lekar jana h
+*h: {month} wale bagless day mein bachche kya karenge?
+
+## Film screenings
+F: film | who | date | time | snack
+T: Film show: {film}
+B: The film "{film}" is shown to {who} on {date} at {time} in the auditorium. Entry is free with the class teacher. {snack} is sold at the door. Students write a short review the next day.
+1: The Paper Boat | classes 1 to 3 | 17 July 2026 | 10:00 am | Popcorn
+2: Moon Mechanics | classes 6 to 8 | 24 July 2026 | 11:30 am | Lemonade
+3: The Last Tiger Trail | classes 4 and 5 | 31 July 2026 | 9:45 am | Roasted corn
+4: Numbers in the Sand | classes 9 to 12 | 7 August 2026 | 12:00 noon | Ice cream
+*e: Which classes will watch {film}?
+*e: At what time does {film} start?
+*h: {film} film kab dikhayi jayegi?
+*h: {film} movie konsi class ke liye h
+*h: {film} picture kitne baje shuru hogi?
+
+## Day trips
+F: place | who | date | cost | back
+T: Day trip to the {place}
+B: {who} go on a day trip to the {place} on {date}. The cost is Rs {cost}, with entry and lunch. Buses are back at {back}. Return the consent form with the money to the class teacher a week before.
+1: zoo | Classes 1 and 2 | 14 November 2026 | 420 | 3:30 pm
+2: planetarium | Classes 5 and 6 | 21 November 2026 | 380 | 2:45 pm
+3: railway museum | Classes 3 and 4 | 7 November 2026 | 350 | 3:10 pm
+4: dairy farm | Classes 7 and 8 | 5 December 2026 | 290 | 4:00 pm
+*e: How much must we pay for the trip to the {place}?
+*e: When do the buses return from the {place}?
+*h: {place} ghoomne kab ja rahe hain?
+*h: {place} trip me konsi class jayegi
+*h: {place} wali trip ke kitne paise dene hain?
+
+## Practical exams
+F: subject | date | lab | examiner | carry
+T: Class 12 {subject} practical exam
+B: The class 12 {subject} practical exam is on {date} in {lab}. The outside examiner is {examiner}. Carry {carry} and your signed record file. Batches of fifteen enter by roll number.
+1: physics | 18 January 2027 | lab 1 | Mr Deshmukh | a scientific calculator
+2: chemistry | 20 January 2027 | lab 2 | Ms Rizvi | a lab coat
+3: biology | 22 January 2027 | lab 3 | Ms Barla | drawing pencils
+4: computer science | 25 January 2027 | lab 5 | Mr Chopra | a printed program file
+*e: On what date is the class 12 {subject} practical?
+*e: What must students carry for the {subject} practical exam?
+*h: 12th ka {subject} practical kab hai?
+*h: {subject} practical lene kon aa raha h
+*h: {subject} ke practical mein kya lekar jaana hai?
+
+## Project work
+F: subject | who | topic | last | pages
+T: {subject} project for {who}
+B: {who} must complete a {subject} project on "{topic}" by {last}. The project is {pages} pages long and hand-written. Groups of three may work together. Late projects lose two marks.
+1: Geography | class 8 | Rivers of my state | 11 September 2026 | 8
+2: History | class 8 | An old building near me | 25 September 2026 | 10
+3: Economics | class 11 | A shop and its costs | 18 September 2026 | 15
+4: Civics | class 10 | How our ward works | 9 October 2026 | 12
+*e: What is the topic of the {who} {subject} project?
+*e: How long should the {subject} project of {who} be?
+*h: {who} ka {subject} project kab jama karna hai?
+*h: {subject} ke project ka topic kya h ({who})
+*h: {subject} project kitne page ka banana hai?
+
+## Sports kit
+F: item | price | days | who | shop
+T: Sports kit: {item}
+B: {item} for {who} can be bought from {shop} on {days} after school. The price is Rs {price}. Try the size before you pay. An unused piece can be exchanged within ten days with the bill.
+1: House T-shirts | 310 | Mondays | all classes | the sports room
+2: Track suits | 890 | Wednesdays | classes 6 to 12 | the sports room
+3: Canvas shoes | 540 | Thursdays | classes 1 to 5 | the front office
+4: Skipping ropes | 95 | Fridays | classes 1 to 5 | the games teacher
+*e: How much do {item} cost?
+*e: On which days are {item} sold?
+*h: {item} kitne ke hain?
+*h: {item} kaha se kharidna h
+*h: {item} kaunse din milte hain?
+
+## Coaching after school
+F: skill | fee | days | time | coach
+T: {skill} coaching after school
+B: {skill} coaching is offered after school on {days} from {time}. The fee is Rs {fee} per month. {coach} is the coach. One trial lesson is free. Parents must collect the child on time.
+1: Karate | 650 | Mondays and Thursdays | 2:00 pm to 3:00 pm | Mr Lepcha
+2: Skating | 800 | Tuesdays and Fridays | 2:15 pm to 3:15 pm | Ms D'Mello
+3: Chess | 450 | Wednesdays | 1:30 pm to 3:00 pm | Mr Raghavan
+4: Table tennis | 700 | Tuesdays and Thursdays | 3:00 pm to 4:00 pm | Mr Ghosh
+*e: What is the monthly fee for {skill} coaching?
+*e: On which days is {skill} taught after school?
+*h: {skill} ki coaching ki fees kitni hai?
+*h: {skill} class kis kis din hoti h
+*h: {skill} kaun sikhate hain?
+
+## Charity run
+F: race | who | start | point | gift
+T: Charity run: {race}
+B: The {race} of the charity run is for {who}. It starts at {start} from the {point}. Everyone who finishes gets {gift}. Wear running shoes and pin your number to the front of your shirt.
+1: 1 km fun run | classes 1 to 4 | 6:45 am | school gate | a balloon and a badge
+2: 3 km run | classes 5 to 8 | 6:20 am | town park | a medal
+3: 5 km run | classes 9 to 12 | 6:00 am | town park | a medal and a cap
+4: 2 km walk | parents and grandparents | 7:00 am | school gate | a small plant
+*e: Who can take part in the {race}?
+*e: Where does the {race} begin?
+*h: {race} kitne baje shuru hogi?
+*h: {race} me kon kon bhag le sakta h
+*h: {race} poori karne par kya milega?
+
+## Special days
+F: day | date | guests | show | time
+T: {day} programme
+B: {day} is celebrated on {date} from {time}. We invite {guests}. There will be {show}. Seats are given in order of arrival. Tea is served after the programme on the side lawn.
+1: Grandparents' Day | 12 September 2026 | grandparents of classes 1 to 3 | old songs and a memory game | 9:30 am
+2: Mother's Day | 8 May 2027 | mothers of nursery and KG children | a cooking game | 10:00 am
+3: Children's Day | 13 November 2026 | no outside guests | a play by the teachers | 8:45 am
+4: Teachers' Day | 5 September 2026 | retired teachers | a talent show by class 12 | 11:00 am
+*e: What is planned for {day}?
+*e: Who is invited on {day}?
+*h: {day} ka program kab hai?
+*h: {day} pe school me kya hoga
+*h: {day} par kitne baje aana hai?
+
+## Assembly duty
+F: who | week | theme | teacher | item
+T: Morning assembly by {who}
+B: {who} will lead the morning assembly in the week of {week}. The theme is "{theme}". Prepare a thought, the news and {item}. Practise with {teacher} in the zero period.
+1: class 6 | 3 August 2026 | Kindness | Ms Fonseca | a short skit
+2: class 7 | 10 August 2026 | Freedom | Mr Khurana | a group song
+3: class 8 | 17 August 2026 | Clean air | Ms Purohit | a poster talk
+4: class 9 | 24 August 2026 | Good habits | Mr Suri | a mime
+*e: What is the assembly theme for {who}?
+*e: In which week does {who} lead assembly?
+*h: {who} ki assembly kab hai?
+*h: {who} ko assembly me kis topic pe bolna h
+*h: {who} ko assembly ki taiyari kaun karwayega?
+
+## Areas closed for repair
+F: area | from | to | why | use
+T: {area} closed for repair
+B: The {area} is closed from {from} to {to} because of {why}. Please use the {use} instead. Stay away from the ropes and the workers. We are sorry for the trouble.
+1: basketball court | 6 July 2026 | 18 July 2026 | new floor paint | volleyball court
+2: auditorium | 13 July 2026 | 31 July 2026 | a leaking roof | activity hall
+3: swings area | 20 July 2026 | 24 July 2026 | broken chains | sand pit
+4: east staircase | 10 August 2026 | 21 August 2026 | loose tiles | west staircase
+*e: Why is the {area} closed?
+*e: When does the {area} open again?
+*h: {area} kab tak band rahega?
+*h: {area} kyu band h
+*h: {area} ki jagah kya use karna hai?
+
+## Third language
+F: language | teacher | room | book | seats
+T: Third language: {language}
+B: Students of class 6 can choose {language} as the third language. {teacher} teaches it in {room}. The course book is "{book}". There are {seats} seats. The choice cannot be changed until class 8.
+1: Sanskrit | Mr Shastri | room 21 | Sarala Path | 60
+2: French | Ms Laurent | room 22 | Bonjour Amis | 35
+3: German | Ms Weber | room 23 | Guten Start | 30
+4: Punjabi | Mr Sandhu | room 24 | Meri Boli | 40
+*e: Who teaches {language} as a third language?
+*e: How many seats are there for {language}?
+*h: Third language mein {language} ki kitni seats hain?
+*h: {language} kon padhate h class 6 me
+*h: {language} ki kitaab kaunsi hai?
+
+## Stream choice
+F: stream | marks | meet | teacher | subjects
+T: Class 11 {stream} stream
+B: To choose the {stream} stream in class 11, a student needs at least {marks} percent in class 10. The main subjects are {subjects}. {teacher} answers questions on {meet} in the seminar room.
+1: science | 75 | 2 June 2027 | Mr Nambiar | physics, chemistry and maths or biology
+2: commerce | 65 | 3 June 2027 | Ms Merchant | accounts, business studies and economics
+3: arts | 50 | 4 June 2027 | Ms Chandra | history, political science and psychology
+4: vocational | 45 | 7 June 2027 | Mr Bora | tourism, retail and office skills
+*e: What percentage is needed for the {stream} stream?
+*e: Which subjects are taught in the {stream} stream?
+*h: {stream} lene ke liye 10th mein kitne percent chahiye?
+*h: {stream} stream me kon kon se subject h
+*h: {stream} stream ke baare mein kis teacher se poochein?
+
+## Coding club
+F: course | who | start | weeks | fee
+T: Coding course: {course}
+B: The {course} course for {who} starts on {start} and lasts {weeks} weeks. It costs Rs {fee}. No earlier coding experience is needed. Laptops are given in class and must stay in school.
+1: Scratch games | classes 4 and 5 | 8 August 2026 | 6 | 750
+2: Python basics | classes 8 and 9 | 22 August 2026 | 10 | 1,350
+3: web pages | classes 6 and 7 | 5 September 2026 | 8 | 950
+4: phone apps | classes 10 to 12 | 19 September 2026 | 12 | 1,600
+*e: How many weeks does the {course} course take?
+*e: Which classes can join the {course} course?
+*h: {course} ka course kab se shuru hoga?
+*h: {course} course ki fees kya h
+*h: {course} seekhne ke liye kaunsi class chahiye?
+
+## Parent talks
+F: topic | speaker | date | time | place
+T: Talk for parents: {topic}
+B: {speaker} will talk to parents about {topic} on {date} at {time} in the {place}. The talk lasts one hour, with time for questions. Children can wait in the play room with a helper.
+1: safe use of the internet | Mr Arvind Lal | 11 July 2026 | 10:30 am | activity hall
+2: healthy lunch boxes | Ms Shalini Pai | 8 August 2026 | 9:30 am | dining hall
+3: exam stress | Dr Imran Qazi | 6 February 2027 | 11:00 am | seminar room
+4: screen time and sleep | Dr Imran Qazi | 14 November 2026 | 10:00 am | seminar room
+*e: Who speaks to parents about {topic}?
+*e: When is the parents' talk on {topic}?
+*h: Parents ke liye {topic} wala talk kab hai?
+*h: {topic} pe kon bolega
+*h: {topic} ki baatcheet kahan rakhi gayi hai?
+
+## Volunteers
+F: job | count | when | gift | contact
+T: Volunteers needed: {job}
+B: We need {count} parent volunteers for {job} on {when}. Volunteers get {gift}. Write your name with {contact} by phone or in the visitors' book. No special skills are needed.
+1: serving food | 15 | 22 August 2026 | a free lunch | Ms Lakra
+2: covering library books | 10 | 5 September 2026 | tea and snacks | Mr Suri
+3: painting the walls | 20 | 19 September 2026 | a paint-proof apron | Ms Baruah
+4: guiding traffic | 8 | 26 September 2026 | a whistle and a jacket | Mr Rathore
+*e: How many parents are needed for {job}?
+*e: Whom do I contact to volunteer for {job}?
+*h: {job} ke liye volunteer kab chahiye?
+*h: {job} me help karni ho to kisse baat kare
+*h: {job} ke liye kitne parents chahiye?
+
+## Theatre and radio
+F: group | role | date | room | lead
+T: {group}: auditions
+B: The {group} looks for new {role}. Auditions are on {date} in the {room} at 1:05 pm. Prepare something of two minutes. {lead} will tell you the result on the same day.
+1: Hindi drama group | actors | 21 July 2026 | auditorium | Ms Tripathi
+2: English drama group | actors | 28 July 2026 | auditorium | Ms Fonseca
+3: school radio | news readers | 4 August 2026 | recording room | Mr Lobo
+4: puppet theatre | voice artists | 11 August 2026 | activity hall | Ms Handa
+*e: When are the auditions for the {group}?
+*e: Where are the {group} auditions held?
+*h: {group} ka audition kab hai?
+*h: {group} me aane ke liye kisse milna h
+*h: {group} ko kaise log chahiye?
+
+## Admit cards
+F: exam | date | counter | need | code
+T: Admit cards for the {exam}
+B: Admit cards for the {exam} are given on {date} at {counter}. Students must show {need}. Check the photo and the centre number {code} on the card. A student without an admit card cannot sit the exam.
+1: class 10 board exam | 8 February 2027 | the school hall | the library clearance slip | 4417
+2: class 12 board exam | 10 February 2027 | the school hall | the lab clearance slip | 4420
+3: talent search exam | 26 October 2026 | the front office | the school identity card | 2093
+4: army school entrance exam | 15 December 2026 | the front office | the application receipt | 3158
+*e: When are admit cards for the {exam} given out?
+*e: What must be shown to get the {exam} admit card?
+*h: {exam} ka admit card kab milega?
+*h: {exam} ke admit card ke liye kya dikhana h
+*h: {exam} ka hall ticket kahan se lena hai?
+
+## Answer key objections
+F: subject | who | last | teacher | time
+T: {subject} answer key for {who}
+B: The answer key of the {who} {subject} paper is on the notice board. If you think an answer is wrong, write to {teacher} by {last}. Give the question number and your reason. {teacher} replies within {time}.
+1: maths | class 9 | 6 October 2026 | Ms Bedi | two days
+2: science | class 9 | 7 October 2026 | Mr Kurian | three days
+3: maths | class 11 | 8 October 2026 | Mr Oak | two days
+4: accounts | class 11 | 9 October 2026 | Ms Merchant | four days
+*e: Until when can we object to the {who} {subject} answer key?
+*e: Who handles mistakes in the {who} {subject} answer key?
+*h: {who} {subject} ki answer key mein galti ho to kisko likhein?
+*h: {who} ke {subject} answer key pe objection ki last date
+*h: {subject} answer key ({who}) ka jawab kitne din mein aata hai?
+
+## Student exchange
+F: city | who | from | to | host
+T: Exchange visit to {city}
+B: {who} can join the exchange visit to {city} from {from} to {to}. Students stay with families of {host}. Eight students are chosen by an interview. Passport or Aadhaar details are needed for the tickets.
+1: Shillong | class 9 | 3 November 2026 | 9 November 2026 | Pinewood School
+2: Mysuru | class 8 | 10 November 2026 | 15 November 2026 | Sandal Grove School
+3: Jaipur | class 11 | 17 November 2026 | 22 November 2026 | Amber Hill School
+4: Kochi | class 7 | 24 November 2026 | 29 November 2026 | Backwater School
+*e: Which class can go on the exchange to {city}?
+*e: Which school hosts our students in {city}?
+*h: {city} exchange visit kab hai?
+*h: {city} konsi class ke bachhe ja sakte h
+*h: {city} mein bachche kiske ghar rukenge?
+
+## Craft exhibition
+F: craft | who | date | table | price
+T: Craft exhibition: {craft}
+B: {craft} made by {who} is shown on {date} at table {table} in the dining hall. Pieces are sold from Rs {price}. The money goes to the animal shelter. Visitors can also watch the children at work.
+1: Pottery painting | class 6 | 10 October 2026 | 1 | 60
+2: Paper craft | class 4 | 10 October 2026 | 5 | 25
+3: Embroidery | class 9 | 17 October 2026 | 2 | 130
+4: Bamboo work | class 10 | 17 October 2026 | 7 | 170
+*e: Which class made the {craft} for the exhibition?
+*e: At which table is the {craft} shown?
+*h: {craft} ki exhibition kis din hai?
+*h: {craft} kitne se shuru hai, daam kya h
+*h: {craft} kaunsi class ne banaya hai?
+
+## Staff forms
+F: form | last | office | why | copy
+T: Staff form: {form}
+B: All staff must fill in the {form} form by {last}. Give it to the {office}. It is needed for {why}. Attach {copy}. Forms that are not signed are sent back.
+1: provident fund nominee | 31 July 2026 | accounts office | the yearly fund report | a copy of the PAN card
+2: income tax saving | 15 January 2027 | accounts office | the tax on salary | proof of savings
+3: medical insurance | 14 August 2026 | principal's office | the group health policy | two photos of each family member
+4: home address | 10 July 2026 | front office | the emergency contact list | a recent electricity bill
+*e: By when must staff submit the {form} form?
+*e: What should staff attach to the {form} form?
+*h: Staff ka {form} form kab tak dena hai?
+*h: {form} form ke sath kya lagana h
+*h: {form} wala form kis office mein jama hoga?
+
+## System maintenance
+F: system | date | hours | backup | tech
+T: {system} not working on {date}
+B: The {system} will be off on {date} from {hours} for maintenance. During this time, {backup}. {tech} will send a message when it works again. Please save your work before it starts.
+1: school website | 18 July 2026 | 6:00 pm to 11:00 pm | call the front office for urgent news | Mr Bora
+2: online payment page | 25 July 2026 | 10:00 am to 1:00 pm | pay by cheque at the counter | Mr Chopra
+3: class room internet | 1 August 2026 | 8:00 am to 9:30 am | teachers use printed sheets | Mr Bora
+4: phone line | 8 August 2026 | 2:00 pm to 4:00 pm | send an email to the office | Mr Chopra
+*e: During which hours is the {system} down?
+*e: What can we do while the {system} is off?
+*h: {system} kab band rahega?
+*h: {system} kitne bje tak nahi chalega
+*h: {system} band ho to kya karein?
+
+## Handwriting and reading contests
+F: contest | who | date | judge | prize
+T: {contest} contest for {who}
+B: The {contest} contest for {who} is on {date} in the second period. {judge} is the judge. The winner gets {prize}. Each class sends its three best children. Pencils and paper are given by the school.
+1: Hindi handwriting | classes 1 to 3 | 11 August 2026 | Ms Tripathi | a fountain pen
+2: English handwriting | classes 1 to 3 | 13 August 2026 | Ms Fonseca | a gel pen set
+3: story reading | classes 4 and 5 | 18 August 2026 | Ms Vaidya | a picture atlas
+4: tongue twister | classes 6 to 8 | 20 August 2026 | Mr Pinto | a board game
+*e: Who judges the {contest} contest?
+*e: What does the winner of the {contest} contest get?
+*h: {contest} contest kab hai?
+*h: {contest} me konsi class hissa le sakti h
+*h: {contest} jeetne par kya inaam hai?
+
+## Merged sections
+F: old | new | from | room | teacher
+T: {old} joins {new}
+B: From {from}, students of {old} will sit with {new} in {room}. {teacher} is the new class teacher. The roll numbers stay the same. Books and copies left in the old room must be moved by the children the day before.
+1: class 3-C | class 3-A | 1 September 2026 | room 7 | Ms Handa
+2: class 5-C | class 5-B | 2 September 2026 | room 10 | Mr Minz
+3: class 7-C | class 7-A | 3 September 2026 | room 13 | Ms Lakra
+4: class 9-C | class 9-B | 4 September 2026 | room 18 | Mr Kurian
+*e: Which section do the {old} students move to?
+*e: Who is the class teacher for {old} after the move?
+*h: {old} ke bachche ab kis section mein baithenge?
+*h: {old} ka naya kamra konsa h
+*h: {old} kab se dusre section mein jayegi?
