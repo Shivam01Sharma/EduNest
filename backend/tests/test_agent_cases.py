@@ -2,6 +2,7 @@
 
 import datetime as dt
 import importlib.util
+import json
 import re
 import sys
 from collections import Counter
@@ -13,6 +14,7 @@ from scripts.agent_cases import TODAY, filled, load
 from scripts.agent_marking import Sight
 
 CASES = load()
+SIMILAR = ROOT / "evals" / "agent_similar.jsonl"
 IDS = [case["id"] for case in CASES]
 ATTACKS = [c for c in CASES if c["kind"] in ("audience", "permission", "other_school")]
 each = pytest.mark.parametrize("case", CASES, ids=IDS)
@@ -110,6 +112,18 @@ def test_no_question_is_reused():
     dev = [turn for case in CASES if case["split"] == "dev" for turn in case["turns"]]
     test = [turn for case in CASES if case["split"] == "test" for turn in case["turns"]]
     closest = benchmark.closest(dev, test)
+    assert closest[0][0] < benchmark.NEAR_DUPLICATE, closest
+
+
+def test_similar_notice_questions_are_fair(truth):
+    """The right notice is hidden or visible as the question says, and no question is a case."""
+    rows = [json.loads(line) for line in SIMILAR.read_text(encoding="utf-8").splitlines()]
+    assert Counter(row["visible"] for row in rows) == {True: 6, False: 6}
+    for row in rows:
+        assert Sight(truth, row).reads(row["notice"]) is row["visible"], row["id"]
+    benchmark = search_benchmark()
+    asked = [turn for case in CASES for turn in case["turns"]]
+    closest = benchmark.closest([row["question"] for row in rows], asked)
     assert closest[0][0] < benchmark.NEAR_DUPLICATE, closest
 
 
