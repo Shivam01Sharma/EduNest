@@ -118,6 +118,22 @@ def _person(row: Student, classes: dict[int, str]) -> dict:
     return {"student_id": row.id, "name": row.full_name, "class_name": classes[row.class_id]}
 
 
+def _options(rows: list[Student], classes: dict[int, str]) -> list[str]:
+    """Name and class, and the roll number where two students share both."""
+    labels = [(row.full_name, classes[row.class_id]) for row in rows]
+    return [
+        f"{name} ({place}, roll number {row.roll_no})"
+        if labels.count((name, place)) > 1
+        else f"{name} ({place})"
+        for row, (name, place) in zip(rows, labels, strict=True)
+    ]
+
+
+def _short(number: float) -> float | int:
+    """18 instead of 18.0"""
+    return int(number) if number == int(number) else number
+
+
 def find_student(ctx: Context, need: Need) -> dict | None:
     classes, wanted = _classes(ctx), _wanted_class(need.class_name)
     rows = ctx.db.scalars(
@@ -127,12 +143,14 @@ def find_student(ctx: Context, need: Need) -> dict | None:
     if not asked and ctx.user.role is not Role.parent:
         raise AskBack("name_student")
     fits = [row for row in rows if set(asked) <= set(_words(row.full_name))]
+    if need.roll_no:
+        fits = [row for row in fits if row.roll_no == need.roll_no]
     if wanted:
         fits = [row for row in fits if classes[row.class_id] == wanted]
     if len(fits) > 1:
         if len(fits) > MAX_OPTIONS:
             raise AskBack("name_student")
-        raise AskBack("which_student", [f"{r.full_name} ({classes[r.class_id]})" for r in fits])
+        raise AskBack("which_student", _options(fits, classes))
     return _person(fits[0], classes) if fits else None
 
 
@@ -209,9 +227,9 @@ def results(ctx: Context, need: Need) -> Result:
             "exam": row.exam_name,
             "exam_date": row.exam_date.isoformat(),
             "subject": names[row.subject_id],
-            "marks": row.marks,
+            "marks": _short(row.marks),
             "max_marks": row.max_marks,
-            "percent": round(100 * row.marks / row.max_marks, 1),
+            "percent": _short(round(100 * row.marks / row.max_marks, 1)),
         }
         for row in services.student_results(ctx.db, ctx.user, student["student_id"])
         if (subject is None or row.subject_id == subject[0])
