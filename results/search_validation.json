@@ -1,0 +1,298 @@
+{
+  "what": "Validation only. The test part was not read.",
+  "source": {
+    "date": "2026-12-31T15:49:10+00:00",
+    "commit": "93c54827690f75f9dc43bbfc3df468260fee3d68",
+    "uncommitted_code": false,
+    "command": "python -m search.train"
+  },
+  "model_version": "edunest-e5-small-1.0.0",
+  "base_model": {
+    "name": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "benchmark_sha256": {
+    "train": "ed07d51fe7cb490be0fa6a270199aa28baab86179ed1ab6162fcf6c20a92f4cb",
+    "validation": "0af62ae619528c9c90b10adbdf1fae6e5542fd5603b0b868710ec085ff9b9646",
+    "test": "0889e7295b9f4cf154685b80d409bf7b1816853b5db13d8b646d86e32c18c218"
+  },
+  "training": {
+    "questions": 720,
+    "loss": "MultipleNegativesRankingLoss, 3 hard negatives from the same topic",
+    "batch": 16,
+    "seed": 2026,
+    "word_table": "not trained, to save memory",
+    "torch": "2.14.1+cu130",
+    "device": "Tesla T4"
+  },
+  "original": {
+    "all": {
+      "recall@1": 0.9166666666666666,
+      "recall@5": 0.9722222222222222,
+      "mrr": 0.9405840216025402
+    },
+    "english": {
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "hinglish": {
+      "recall@1": 0.85,
+      "recall@5": 0.95,
+      "mrr": 0.8930512388845723
+    }
+  },
+  "runs": [
+    {
+      "learning_rate": 2e-05,
+      "scale": 20.0,
+      "minutes": 0.7,
+      "epochs": [
+        {
+          "epoch": 1,
+          "all": {
+            "recall@1": 0.9444444444444444,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9542845117845118
+          },
+          "english": {
+            "recall@1": 1.0,
+            "recall@5": 1.0,
+            "mrr": 1.0
+          },
+          "hinglish": {
+            "recall@1": 0.9,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.9177121212121212
+          }
+        },
+        {
+          "epoch": 2,
+          "all": {
+            "recall@1": 0.9259259259259259,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9431999203504581
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9861111111111112
+          },
+          "hinglish": {
+            "recall@1": 0.8833333333333333,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.9088709677419354
+          }
+        },
+        {
+          "epoch": 3,
+          "all": {
+            "recall@1": 0.9351851851851852,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9510802990842996
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.9202778716850726
+          }
+        }
+      ]
+    },
+    {
+      "learning_rate": 2e-05,
+      "scale": 50.0,
+      "minutes": 0.7,
+      "epochs": [
+        {
+          "epoch": 1,
+          "all": {
+            "recall@1": 0.9444444444444444,
+            "recall@5": 0.9722222222222222,
+            "mrr": 0.9576095013086884
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9166666666666666,
+            "recall@5": 0.95,
+            "mrr": 0.9320304356889723
+          }
+        },
+        {
+          "epoch": 2,
+          "all": {
+            "recall@1": 0.9537037037037037,
+            "recall@5": 0.9722222222222222,
+            "mrr": 0.9615523177515048
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9333333333333333,
+            "recall@5": 0.95,
+            "mrr": 0.9391275052860418
+          }
+        },
+        {
+          "epoch": 3,
+          "all": {
+            "recall@1": 0.9537037037037037,
+            "recall@5": 0.9722222222222222,
+            "mrr": 0.961513977133454
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9333333333333333,
+            "recall@5": 0.95,
+            "mrr": 0.9390584921735505
+          }
+        }
+      ]
+    },
+    {
+      "learning_rate": 5e-05,
+      "scale": 20.0,
+      "minutes": 0.7,
+      "epochs": [
+        {
+          "epoch": 1,
+          "all": {
+            "recall@1": 0.9166666666666666,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9340686206256381
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9861111111111112
+          },
+          "hinglish": {
+            "recall@1": 0.8666666666666667,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.8924346282372598
+          }
+        },
+        {
+          "epoch": 2,
+          "all": {
+            "recall@1": 0.9166666666666666,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9338520704261446
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.984375
+          },
+          "hinglish": {
+            "recall@1": 0.8666666666666667,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.8934337267670601
+          }
+        },
+        {
+          "epoch": 3,
+          "all": {
+            "recall@1": 0.9166666666666666,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9370313911472449
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9861111111111112
+          },
+          "hinglish": {
+            "recall@1": 0.8666666666666667,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.8977676151761517
+          }
+        }
+      ]
+    },
+    {
+      "learning_rate": 5e-05,
+      "scale": 50.0,
+      "minutes": 0.8,
+      "epochs": [
+        {
+          "epoch": 1,
+          "all": {
+            "recall@1": 0.9351851851851852,
+            "recall@5": 0.9629629629629629,
+            "mrr": 0.9498686750812282
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9,
+            "recall@5": 0.9333333333333333,
+            "mrr": 0.9180969484795442
+          }
+        },
+        {
+          "epoch": 2,
+          "all": {
+            "recall@1": 0.9537037037037037,
+            "recall@5": 0.9722222222222222,
+            "mrr": 0.9615736939731193
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9333333333333333,
+            "recall@5": 0.95,
+            "mrr": 0.939165982484948
+          }
+        },
+        {
+          "epoch": 3,
+          "all": {
+            "recall@1": 0.9537037037037037,
+            "recall@5": 0.9722222222222222,
+            "mrr": 0.9615698689740297
+          },
+          "english": {
+            "recall@1": 0.9791666666666666,
+            "recall@5": 1.0,
+            "mrr": 0.9895833333333334
+          },
+          "hinglish": {
+            "recall@1": 0.9333333333333333,
+            "recall@5": 0.95,
+            "mrr": 0.9391590974865871
+          }
+        }
+      ]
+    }
+  ],
+  "chosen": {
+    "mrr": 0.9615736939731193,
+    "epoch": 2,
+    "learning_rate": 5e-05,
+    "scale": 50.0
+  },
+  "model_sha256": "92ed8c19898c7c07121c191185846d67a32bd014078862717a2a028b403008bc"
+}
