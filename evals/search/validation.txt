@@ -1,0 +1,218 @@
+# Search benchmark, validation part: used to choose the settings and the checkpoint.
+# All notices and questions are invented for EduNest. Format: see ml/search/benchmark.py.
+
+## Skill courses
+F: skill | day | room | teacher | bring
+T: Saturday skill course: {skill}
+B: The {skill} course meets every {day} at 9:15 am in the {room}. {teacher} teaches a group of twelve. Bring {bring}. A certificate is given after eight lessons. Missed lessons are not repeated.
+1: tailoring | first Saturday | home science room | Ms Noronha | one metre of cotton cloth
+2: photography | second Saturday | media room | Mr Hegde | a phone or a camera
+3: baking | third Saturday | home science room | Ms Kaul | an apron and a box
+4: electronics | fourth Saturday | physics store | Mr Nambiar | a small screwdriver
+1e: What must I bring to the sewing and tailoring course?
+1h: Silai wala course kaun sikhata hai?
+2e: In which room is photography taught?
+2h: photography course mahine me kis saturday ko hota h
+2h: photo khichna sikhne ke liye kya lana hai
+3e: Who teaches baking on Saturdays?
+3h: Cake banane wali baking class kahan hoti hai?
+4e: Which Saturday is for electronics?
+4h: electronics course me kya saman lekar jaye
+
+## Buildings used by others
+F: building | use | from | to | shift
+T: {building} used as {use}
+B: The {building} is used as {use} from {from} to {to}. Only officials with a pass may enter. During these days, {shift}. School vehicles may not stop at the side entrance.
+1: senior block | a polling station | 9 November 2026 | 11 November 2026 | classes 9 to 12 study at home
+2: primary block | a bank exam centre | 22 August 2026 | 23 August 2026 | the dance practice is cancelled
+3: gymnasium | a flood shelter | 3 August 2026 | 12 August 2026 | games periods are held in the class rooms
+4: auditorium | a police training hall | 5 October 2026 | 7 October 2026 | the assembly is held on the lawn
+1e: On which dates is the senior block a voting centre?
+1h: Voting ke liye school ka kaunsa block liya gaya hai?
+2e: Until when is the bank exam held in our primary block?
+2h: primary block me bank ka exam kab h
+3e: Where are games periods held while the gym is a shelter?
+3h: gym kab tak baadh walo ke liye band rahega
+3h: Gymnasium mein log kyun ruke hue hain?
+4e: Why can the auditorium not be used in early October?
+4h: Police training ke time assembly kahan hogi?
+
+## Blood donation
+F: group | date | place | hours | thanks
+T: Blood donation camp for {group}
+B: A blood donation camp for {group} is held on {date} in the {place} from {hours}. Donors must be over 18 and weigh at least 50 kg. Eat a light meal before. Each donor receives {thanks}.
+1: parents | 20 September 2026 | activity hall | 9:00 am to 1:00 pm | a donor card
+2: teachers and staff | 21 September 2026 | infirmary | 1:30 pm to 4:00 pm | half a day off
+3: former students | 27 September 2026 | sports pavilion | 10:00 am to 2:00 pm | a school mug
+4: people of the neighbourhood | 4 October 2026 | front lawn tent | 8:00 am to 12:00 noon | a free eye test
+1e: What do parents get for giving blood?
+1h: Parents blood donate karne kab aa sakte hain?
+2e: Where can staff give blood?
+2h: teachers ka blood donation camp kitne bje se h
+3e: When can former students donate blood?
+3h: purane students khoon dene kaha aaye
+3h: Alumni blood camp mein donor ko kya milta hai?
+4e: What time does the blood camp for neighbours start?
+4h: Aas paas ke logon ke liye blood camp kis din hai?
+
+## Counsellor visits
+F: expert | day | who | room | book
+T: {expert} at school
+B: The {expert} is at school every {day} from 10:00 am to 1:00 pm in the {room}. This help is for {who}. Meetings are private and free. Book a time with {book}.
+1: speech therapist | Tuesday | nursery to class 3 | quiet room | Ms Vaidya
+2: school counsellor | Thursday | classes 6 to 12 | wellness room | Ms Puri
+3: special educator | Monday | children who need extra help in reading | resource room | Mr Minz
+4: diet adviser | first Friday of the month | hostel students | infirmary | Ms Lakra
+1e: On which day does the speech therapist come?
+1h: Speech therapist se time kaise milega, kisse baat karein?
+1h: bachha saaf nahi bolta, speech wali madam kis din aati h
+2e: Where does the school counsellor sit?
+2h: counsellor se milne ke liye kisko bolna h
+3e: Which children does the special educator help?
+3h: Special educator kis din aate hain?
+4e: How often does the diet adviser visit?
+4h: hostel walo ke liye diet wale expert kab aate hai
+
+## School band
+F: part | trial | teacher | lend | need
+T: School band: new {part}
+B: The school band needs {need} new {part}. The trial is on {trial} in the band room at 7:15 am. {teacher} trains them. {lend}. Band members must come to school early on parade days.
+1: drummers | 15 July 2026 | Mr D'Silva | The school lends the drum | 6
+2: flute players | 17 July 2026 | Ms Pereira | Bring your own flute | 8
+3: trumpet players | 22 July 2026 | Mr D'Silva | The school lends the trumpet | 4
+4: flag bearers | 24 July 2026 | Mr Rathore | White gloves are given | 10
+1e: How many drummers does the band want?
+1h: Band mein drum bajane ka trial kab hai?
+2e: Do flute players need their own instrument?
+2h: bansuri/flute walo ko band me kon sikhayega
+2h: Flute ka trial band ke liye kis din hoga?
+3e: When is the trial for the trumpet?
+3h: trumpet bajane wale kitne chahiye band ko
+4e: Who trains the flag bearers?
+4h: Jhanda pakadne walon ka trial kis tareekh ko hai?
+
+## Stationery counter
+F: item | price | limit | time | seller
+T: Stationery counter: {item}
+B: The stationery counter sells {item} at Rs {price} each during {time}. One student can buy at most {limit} in a week. {seller} is at the counter. Bring the exact amount, because change is often short.
+1: graph copies | 35 | three | the lunch break | Ms Rekha
+2: drawing sheets | 5 | twenty | the short break | Mr Balu
+3: geometry boxes | 110 | one | the lunch break | Mr Balu
+4: practical files | 60 | two | the first ten minutes of school | Ms Rekha
+1e: How many graph copies may one student buy?
+1h: graph copy kitne ki milti hai counter pe
+2e: When are drawing sheets sold?
+2h: Drawing sheet ek hafte mein kitni le sakte hain?
+3e: How much is a geometry box at school?
+3h: compass wala geometry box kon bechta h
+3h: Geometry box kis break mein milta hai?
+4e: At what time can we buy practical files?
+4h: practical file ke kitne paise lagenge
+
+## Night sky evenings
+F: event | date | from | who | guide
+T: Night sky evening: {event}
+B: Come and see {event} from the school roof on {date} from {from}. This evening is for {who}. {guide} will set up the telescope. If there are clouds, the evening is cancelled and not repeated.
+1: the rings of Saturn | 9 October 2026 | 7:00 pm | classes 6 to 8 | Mr Nambiar
+2: the craters of the Moon | 20 November 2026 | 6:30 pm | classes 3 to 5 | Ms Purohit
+3: a meteor shower | 13 December 2026 | 9:30 pm | classes 11 and 12 | Mr Kurian
+4: the moons of Jupiter | 15 January 2027 | 7:15 pm | classes 9 and 10 | Mr Nambiar
+1e: When can we look at Saturn from the roof?
+1h: Shani ke chhalle (Saturn rings) dekhne kaunsi class ja sakti hai?
+2e: Who shows the children the Moon through the telescope?
+2h: chand dekhne wali shaam kab hai school me
+2h: Moon craters dekhne ke liye kitne baje aana hai?
+3e: How late does the meteor shower evening start?
+3h: toot te taare / meteor shower kis din dikhega
+4e: Which classes are invited to see the moons of Jupiter?
+4h: Jupiter ke chaand kab dikhaye jayenge?
+
+## Student insurance
+F: plan | cover | premium | last | agent
+T: Student insurance: {plan}
+B: The {plan} plan covers {cover}. The premium is Rs {premium} for one year. Families who want it sign the form by {last}. {agent} answers questions at the help desk on Fridays. The plan is not compulsory.
+1: accident | broken bones and hospital stay | 240 | 17 July 2026 | Mr Wadhwa
+2: education | school fees if a parent dies | 610 | 24 July 2026 | Ms Sodhi
+3: travel | school trips outside the city | 130 | 31 July 2026 | Mr Wadhwa
+4: gadget | school tablets that break | 370 | 7 August 2026 | Ms Sodhi
+1e: What is the premium for the accident plan?
+1h: Haddi toot jaye to kaunsa insurance kaam aata hai?
+2e: What does the education insurance pay for?
+2h: education wala bima kab tak lena hai
+2h: Education plan ka saal ka premium kitna hai?
+3e: Who can explain the travel insurance?
+3h: trip ke liye travel insurance kitne ka h
+4e: Until when can we sign up for the tablet insurance?
+4h: Tablet toot gaya to kaunsa plan paisa deta hai?
+
+## Play area turns
+F: who | area | days | time | adult
+T: Play area turns for {who}
+B: Children of {who} use the {area} on {days} from {time}. {adult} looks after them. Other classes must wait for their own turn. Shoes stay outside the play area.
+1: nursery | ball pool | Mondays and Wednesdays | 9:20 am to 9:50 am | Ms Sushila
+2: lower KG | sand pit | Tuesdays and Thursdays | 9:20 am to 9:50 am | Ms Kamla
+3: upper KG | climbing frame | Mondays and Fridays | 10:10 am to 10:40 am | Ms Sushila
+4: class 1 | trampoline | Wednesdays and Fridays | 11:00 am to 11:25 am | Mr Balu
+1e: On which days does nursery play in the ball pool?
+1h: Nursery ke bachche ball pool mein kitne baje jaate hain?
+2e: Who looks after the lower KG children in the sand pit?
+2h: LKG ka ret (sand pit) me khelne ka din konsa h
+3e: What does upper KG play on?
+3h: UKG walon ka climbing frame ka time kya hai?
+3h: ukg play area me kis kis din jati h
+4e: When is it the turn of class 1 on the trampoline?
+4h: pehli class ke bachho ko trampoline pe kon dekhta hai
+
+## Visiting artists
+F: art | artist | date | who | charge
+T: Workshop with a visiting artist: {art}
+B: {artist} will teach {art} to {who} on {date} from 9:00 am to 12:00 noon in the craft room. Materials cost Rs {charge}. Finished work can be taken home. Wear old clothes.
+1: Madhubani painting | Ms Sunaina Jha | 8 August 2026 | classes 7 and 8 | 140
+2: Warli painting | Mr Dilip Vartha | 22 August 2026 | classes 5 and 6 | 110
+3: block printing | Ms Zubeida Khatri | 5 September 2026 | classes 9 and 10 | 220
+4: mask making | Mr Bapi Sutradhar | 19 September 2026 | classes 3 and 4 | 90
+1e: Who is the artist for Madhubani painting?
+1h: Madhubani wali workshop kis din hai?
+2e: How much are the materials for Warli art?
+2h: warli painting konsi class ke bachhe seekhenge
+2h: Warli sikhane kaun aa raha hai?
+3e: When is the block printing workshop?
+3h: block printing ka samaan kitne ka padega
+4e: Which classes learn to make masks?
+4h: Mask banane wali workshop kab rakhi hai?
+
+## Recycling points
+F: waste | bin | day | reward | teacher
+T: Recycling: {waste}
+B: Put {waste} in the {bin} bin beside the main stairs. It is emptied every {day}. The class that collects the most wins {reward} each month. {teacher} runs this collection. Do not mix it with food waste.
+1: used batteries | red | Monday | a plant | Mr Kurian
+2: plastic bottles | yellow | Wednesday | a football | Ms Lakra
+3: waste paper | blue | Friday | drawing books | Ms Baruah
+4: old phones and wires | black | last Saturday | a tour of a recycling plant | Mr Bora
+1e: In which bin do used batteries go?
+1h: Purani battery ka dabba kis teacher ki zimmedari hai?
+2e: What does the class with the most plastic bottles win?
+2h: plastic ki botal kis rang ke dustbin me dale
+2h: Plastic bottle wala bin kab khaali hota hai?
+3e: On which day is the paper bin emptied?
+3h: raddi kagaz kaunse dabbe me dalna h
+4e: Who collects old phones for recycling?
+4h: Purane phone aur taar jama karne par kya inaam hai?
+
+## Pen friends
+F: country | who | teacher | first | language
+T: Pen friends in {country}
+B: Students of {who} can write to pen friends in {country}. Letters are written in {language}. Give the first letter to {teacher} by {first}. The school pays for the stamps. Do not write your home address or phone number.
+1: Japan | class 7 | Ms Fonseca | 10 August 2026 | English
+2: France | class 8 | Ms Laurent | 17 August 2026 | French
+3: Kenya | class 6 | Mr Pinto | 24 August 2026 | English
+4: Nepal | class 5 | Ms Tripathi | 31 August 2026 | Hindi
+1e: Which class writes to children in Japan?
+1h: Japan ke dost ko pehli chitthi kab tak deni hai?
+2e: In which language are the letters to France?
+2h: france wale pen friend ki chithi kis teacher ko deni h
+3e: Who collects the letters for Kenya?
+3h: Kenya mein letter kaunsi class likh rahi hai?
+3h: kenya wala pehla letter dene ki last date
+4e: By when should the first letter for Nepal be ready?
+4h: nepal ke pen friend ko kis bhasha me likhna hai
