@@ -1,0 +1,620 @@
+# Search benchmark, test part. All notices and questions are invented for EduNest.
+# Format: see ml/search/benchmark.py. "2h" is a Hinglish question about notice 2 of the topic.
+
+## Vaccination drive
+F: who | vaccine | date | place | time
+T: {vaccine} vaccination for {who}
+B: The health department will give the {vaccine} vaccine to students of {who} on {date} in the {place}, from {time}. Send the signed consent slip one day before. A child with fever should not take the vaccine that day.
+1: class 5 | tetanus booster | 14 July 2026 | activity hall | 9:00 am
+2: class 5 | typhoid | 18 August 2026 | nursery block | 10:15 am
+3: class 10 | tetanus booster | 16 July 2026 | seminar room | 11:30 am
+4: class 8 girls | HPV | 21 July 2026 | activity hall | 8:45 am
+1e: On what date is the tetanus injection for class 5?
+1h: Paanchvi class walo ko tetanus ka teeka kab lagega?
+1h: class 5 tetnus booster kaha lagega, konsa hall?
+2e: Where will the class 5 children get their typhoid shot?
+2h: typhoid ka tika 5th class ko kis din lag raha h
+2h: Typhoid vaccine class 5 ke liye subah kitne bje se hai?
+3e: What time does the tetanus vaccination begin for class 10 students?
+3h: dasvi ke bachon ka tetanus injection kab hai
+4e: When are the class 8 girls being vaccinated?
+4h: HPV wala teeka kis tareekh ko lagega?
+4h: Aathvi ki ladkiyon ko vaccine kahan lagega?
+
+## Olympiad registration
+F: subject | classes | last | exam | cost | teacher
+T: {subject} Olympiad: registration open
+B: Students of classes {classes} can register for the {subject} Olympiad until {last}. The exam is held in school on {exam}. The registration costs Rs {cost} and includes a practice booklet. Give your name to {teacher}.
+1: Maths | 3 to 10 | 7 August 2026 | 12 November 2026 | 180 | Ms Bedi
+2: Science | 3 to 10 | 14 August 2026 | 19 November 2026 | 190 | Mr Kurian
+3: English | 1 to 8 | 21 August 2026 | 8 October 2026 | 160 | Ms Fonseca
+4: Cyber | 6 to 12 | 28 August 2026 | 3 December 2026 | 210 | Mr Talwar
+1e: Whom should my daughter tell if she wants to sit the maths olympiad?
+1h: Maths olympiad ka form bharne ki aakhri tareekh kya hai?
+1h: ganit olympiad ki registration kitne ki h
+2e: On which day is the science olympiad exam?
+2h: science olympiad me naam dene ki last date kb tak hai
+3e: Which classes may take part in the English olympiad?
+3h: English olympiad ka paper kab hoga?
+3h: angrezi wale olympiad ke liye kitne paise dene honge?
+4e: What does it cost to enter the cyber olympiad?
+4h: Cyber olympiad kaunsi class ke bachhe de sakte hain?
+4h: computer/cyber olympiad ka exam kis din hai
+
+## Student council election
+F: post | who | nominate | vote | place
+T: Student council: election of {post}
+B: Students of {who} can stand for {post}. Hand in the nomination form by {nominate}. Voting is on {vote} in the {place}, by secret ballot. Each candidate may put up two handmade posters.
+1: head boy and head girl | class 12 | 3 July 2026 | 10 July 2026 | main corridor
+2: house captains | class 11 | 8 July 2026 | 17 July 2026 | house rooms
+3: discipline prefects | class 10 | 13 July 2026 | 22 July 2026 | seminar room
+4: junior monitors | classes 4 and 5 | 20 July 2026 | 29 July 2026 | art room
+1e: When do students vote for the head girl?
+1h: Head boy banne ke liye form kab tak dena hai?
+1h: head boy / head girl ki voting kis jagah hogi
+2e: Which class can stand for house captain?
+2h: House captain ka election kis din h?
+2h: house kaptaan ke liye nomination ki last date btao
+3e: Where does the voting for discipline prefects take place?
+3h: Prefect banna hai, naam kab tak de sakte hai?
+4e: By what date must a class 4 child hand in the form to become a junior monitor?
+4h: Chhote bachon ke monitor ka chunav kab hoga?
+4h: junior monitor ki voting kaha pe hai
+
+## Board registration
+F: who | from | to | proof | desk
+T: Board registration for {who}
+B: The board registration of {who} is done at {desk} from {from} to {to}. Parents must check the spelling of all names and sign the form. Bring the original {proof} and two photos. Corrections after the last day cost Rs 500.
+1: class 9 | 3 August 2026 | 14 August 2026 | birth certificate | counter 2
+2: class 11 | 17 August 2026 | 28 August 2026 | class 10 marksheet | counter 3
+3: class 10 private candidates | 7 September 2026 | 11 September 2026 | class 9 report card | the exam office
+4: class 12 improvement candidates | 14 September 2026 | 18 September 2026 | class 12 marksheet | the exam office
+1e: What document do we need to bring for the class 9 board registration?
+1h: Nauvi class ka board registration kab se shuru h?
+1h: class 9 wale board form ke liye kaunse counter par jaana hai?
+2e: Until when can class 11 students be registered with the board?
+2h: gyarvi ke board registration mein kaunsa original kagaz lagega
+2h: 11th ka board registration kis counter pe ho rha hai?
+3e: When does registration open for private candidates of class 10?
+3h: Private se dasvi dene walon ka form kab tak bharega?
+4e: I want to improve my class 12 marks. On which days is the board registration?
+4h: improvement exam 12th ke liye registration ki aakhri date kya h
+
+## Hostel mess timings
+F: meal | start | end | sunday | extra
+T: Hostel mess: {meal} timing
+B: In the hostel mess, {meal} is served from {start} to {end}. On Sundays it starts at {sunday}. Hostel students must bring their mess card. Guests may join for {meal} at Rs {extra} per person.
+1: breakfast | 6:45 am | 7:30 am | 8:15 am | 45
+2: lunch | 1:20 pm | 2:15 pm | 12:45 pm | 90
+3: evening snacks | 4:45 pm | 5:10 pm | 5:00 pm | 30
+4: dinner | 7:45 pm | 8:40 pm | 7:30 pm | 95
+1e: What time does breakfast begin in the hostel on a normal school day?
+1h: Sunday ko hostel mein nashta kitne baje milta hai?
+1h: hostel ka breakfast kab tak milta h, late ho jaye to?
+2e: How much must a guest pay to have lunch in the hostel?
+2h: hostel me dopahar ka khana kitne bje se hai
+2h: Itwar ko mess mein lunch kab shuru hota hai?
+3e: Until when are evening snacks given out at the hostel?
+3h: Hostel mein shaam ka nashta kitne baje milta hai?
+4e: When does dinner finish in the mess?
+4h: raat ka khana hostel mess mein kab lagta hai?
+4h: mehmaan ko hostel me dinner karana ho to kitne rupay lagenge
+
+## Music room practice
+F: instrument | day | time | teacher | limit
+T: Music room: {instrument} practice
+B: The music room is open for {instrument} practice every {day} from {time}. {teacher} will guide the students. There are {limit} places, given to those who write their name on the list first. Clean the room before you leave.
+1: tabla | Monday | 2:00 pm to 3:00 pm | Mr Sarangi | 8
+2: guitar | Tuesday | 2:15 pm to 3:15 pm | Mr Lobo | 10
+3: harmonium | Wednesday | 2:00 pm to 2:45 pm | Ms Gokhale | 6
+4: keyboard | Friday | 2:30 pm to 3:30 pm | Mr Lobo | 5
+1e: On which weekday can students practise the tabla?
+1h: Tabla kaun sikhata hai?
+1h: tabla practice me kitne bachhe aa skte hai
+2e: How many places are there for guitar practice?
+2h: Guitar ki practice kis din hoti hai?
+2h: gitaar wali class kitne bje khatam hoti h
+3e: Who guides the harmonium students?
+3h: harmoniam ki practice kab hoti hai, konsa din
+4e: What are the hours for keyboard practice?
+4h: Keyboard seekhne ke liye kitni seats hain?
+4h: keybord practice kaunse din hai
+
+## Laboratory rules
+F: lab | wear | ban | fine | incharge
+T: Rules for the {lab} lab
+B: In the {lab} lab every student must wear {wear}. {ban} is not allowed. Broken equipment is charged at Rs {fine}. Report any accident at once to {incharge}, who is in charge of the lab.
+1: chemistry | a lab coat and safety glasses | Tasting or smelling any substance | 120 | Ms Purohit
+2: physics | closed shoes | Touching the mains switchboard | 200 | Mr Nambiar
+3: biology | gloves and a lab coat | Taking slides or specimens home | 80 | Ms D'Cruz
+4: computer | socks or shoe covers | Plugging in a personal pen drive | 350 | Mr Bora
+1e: What do students have to wear in the chemistry lab?
+1h: Chemistry lab mein kuch toot jaye to kitna paisa dena padega?
+1h: chemistry lab ki incharge kon hai
+2e: What are students forbidden to touch in the physics lab?
+2h: physics lab me kaise joote pehen ke jaana h
+2h: Physics lab mein accident ho to kisko batana hai?
+3e: Can my son bring a biology slide home?
+3h: Bio lab mein kya kya pehenna zaroori hai?
+4e: Who is responsible for the computer lab?
+4h: computer lab me apni pendrive laga sakte hai kya
+4h: Computer lab ka saamaan kharab hua to kitna charge lagega?
+
+## Uniformed groups camp
+F: group | from | to | place | cost | leader
+T: {group} camp
+B: The {group} camp runs from {from} to {to} at {place}. Each cadet or member pays Rs {cost} for food and tents. Bring a torch, a water bottle and a blanket. {leader} travels with the group.
+1: NCC | 5 October 2026 | 14 October 2026 | Pine Ridge ground | 850 | Mr Rathore
+2: Scouts | 9 October 2026 | 12 October 2026 | Silver Creek farm | 600 | Mr Minz
+3: Guides | 16 October 2026 | 19 October 2026 | Silver Creek farm | 620 | Ms Lakra
+4: Cubs and Bulbuls | 24 October 2026 | 25 October 2026 | the school field | 250 | Ms Handa
+1e: Where is the NCC camp being held?
+1h: NCC camp kab se kab tak hai?
+1h: ncc wale camp ka kharcha kitna h
+2e: What do scouts pay for their camp?
+2h: Scout camp mein bachon ke saath kaun jayega?
+2h: scouts ka camp kis tarikh se shuru ho rha hai
+3e: On what date do the Guides return from camp?
+3h: guides camp ki fees kitni rakhi hai
+4e: Which teacher goes with the Cubs and Bulbuls?
+4h: Cubs bulbul ka camp kahan lagega?
+4h: chhote bacho wala cub camp kab hai
+
+## Textbook sale
+F: who | date | room | price | missing
+T: Textbooks for {who}
+B: The textbook set for {who} is sold on {date} in {room}. The full set costs Rs {price}. Payment is by UPI or cash. The {missing} book has not arrived and will be given two weeks later.
+1: classes 1 and 2 | 6 April 2026 | room 4 | 1,240 | Hindi
+2: classes 3 to 5 | 7 April 2026 | room 6 | 1,680 | EVS
+3: classes 6 to 8 | 8 April 2026 | room 11 | 2,350 | Sanskrit
+4: classes 9 and 10 | 9 April 2026 | room 15 | 2,890 | social science
+1e: How much is the book set for a class 2 child?
+1h: Pehli class ki kitabein kis din milengi?
+1h: class 1 ki konsi book abhi nahi aayi
+2e: In which room are the class 4 textbooks sold?
+2h: chauthi class ki books ka set kitne ka h?
+2h: Class 5 ki kaunsi kitaab baad mein milegi?
+3e: On which date can we buy books for class 7?
+3h: saatvi ki kitabe kis kamre me mil rahi hain
+4e: Which class 10 book will come late?
+4h: Class 9 ki kitaabon ka poora set kitne rupaye ka hai?
+4h: dasvi class ki kitab kab milegi school me
+
+## Identity cards
+F: who | date | place | colour
+T: Identity card photos: {who}
+B: Photos for the new identity cards of {who} are taken on {date} in the {place}. Wear the full uniform and tie long hair back. The new cards have a {colour} ribbon. Anyone absent that day must bring a printed photo.
+1: the nursery and KG classes | 13 July 2026 | play room | yellow
+2: classes 1 to 5 | 14 July 2026 | art room | green
+3: classes 6 to 10 | 15 July 2026 | auditorium lobby | blue
+4: teachers and office staff | 17 July 2026 | conference room | red
+1e: Where will the KG children be photographed for their identity cards?
+1h: Nursery walon ki ID card photo kab khichegi?
+2e: What colour is the ribbon on the class 3 identity card?
+2h: class 4 ka i-card photo kaunse din hai
+2h: Teesri class ki ID photo kis room mein ho rahi hai?
+3e: When is the ID card photo day for class 8?
+3h: 9th class ke icard ki ribbon kis rang ki hogi
+3h: Class 7 ki ID card wali photo kahan khinchegi?
+4e: On which day are staff photographed for their cards?
+4h: teachers ka id card photo kaha hoga
+4h: Staff ke identity card ka ribbon kaunse colour ka hai?
+
+## Water tank cleaning
+F: block | date | hours | instead
+T: No water in the {block}
+B: The water tank of the {block} is cleaned on {date}. There is no tap water there from {hours}. Please use the taps {instead} during this time. Send a full water bottle with your child.
+1: primary block | 11 July 2026 | 7:30 am to 10:30 am | near the staff room
+2: senior block | 25 July 2026 | 9:00 am to 12:00 noon | behind the library
+3: science block | 8 August 2026 | 11:00 am to 2:00 pm | near the bicycle shed
+4: hostel block | 22 August 2026 | 5:00 am to 9:00 am | beside the kitchen
+1e: On which date will there be no water in the primary block?
+1h: Primary block mein paani kitne baje tak nahi aayega?
+1h: primary wale block ki tanki saaf ho rhi hai to paani kaha se le
+2e: Which taps can be used while the senior block tank is cleaned?
+2h: Senior block ki paani ki tanki kab saaf hogi?
+3e: During which hours is the science block without water?
+3h: science block me pani kis din band rahega
+3h: Science block mein nal band hone par paani kahan milega?
+4e: When is the hostel water tank being cleaned?
+4h: hostel me subah pani kitne bje tak band h
+4h: Hostel wali tanki ki safai kaunsi tareekh ko hai?
+
+## School gates
+F: gate | users | open | close | guard
+T: Use of {gate}
+B: {gate} is only for {users}. It opens at {open} and is locked at {close}. Show the entry slip to {guard}, the guard on duty. Do not leave vehicles in front of the gate.
+1: Gate 1 | visitors and office staff | 8:30 am | 4:30 pm | Mr Tamang
+2: Gate 2 | children who walk or cycle | 7:20 am | 8:10 am | Mr Pawar
+3: Gate 3 | parents' cars and scooters | 7:10 am | 8:20 am | Mr Yadav
+4: Gate 4 | delivery vans and kitchen workers | 5:30 am | 11:00 am | Mr Gurung
+1e: Which gate should a visitor use?
+1h: Gate 1 shaam ko kab band hota hai?
+2e: What time is the gate for children on bicycles opened?
+2h: paidal aane wale bachhe kis gate se andar jaye
+2h: Gate 2 par guard kaun hai?
+3e: I drop my daughter by car. Which gate do I use?
+3h: car se chhodne wale gate ka time kya h subah ka
+3h: Scooter wale parents ka gate kitne baje lock hota hai?
+4e: Who guards the entrance for delivery vans?
+4h: Saamaan ki gaadi kaunse gate se aayegi?
+4h: gate 4 kitne bje khulta hai
+
+## Drawing competition
+F: who | theme | date | size | prize
+T: Drawing competition for {who}
+B: The drawing competition for {who} is on {date}. The theme is "{theme}". The school gives one {size} sheet to each child; bring your own colours. The best drawing wins {prize}.
+1: classes 1 and 2 | My favourite animal | 5 August 2026 | A4 | a box of crayons
+2: classes 3 to 5 | A rainy day | 6 August 2026 | A3 | a set of water colours
+3: classes 6 to 8 | Save our rivers | 7 August 2026 | A3 | an easel
+4: classes 9 to 12 | The city in 2050 | 10 August 2026 | A2 | a book voucher of Rs 700
+1e: What is the drawing theme for class 1?
+1h: Doosri class ki drawing competition kab hai?
+1h: class 1 drawing me jeetne wale ko kya milega
+2e: On which day do class 4 children take part in the drawing contest?
+2h: barish wale topic par drawing kaunsi class banayegi
+2h: Class 3 ki drawing pratiyogita ka topic kya rakha hai?
+3e: What does the best drawing in classes 6 to 8 win?
+3h: Class 7 walon ko drawing mein kya banana hai?
+4e: What paper size do senior students of class 11 get for drawing?
+4h: 10th class ka drawing compitition kis din h
+4h: bade bachon (9 se 12) ki drawing ka inaam kya hai?
+
+## School magazine
+F: section | words | last | editor | topic
+T: School magazine: {section}
+B: Send your work for the {section} of the school magazine to {editor} by {last}. The limit is {words}. This year's topic is "{topic}". Write your name, class and roll number on every page.
+1: Hindi section | 400 words | 4 September 2026 | Ms Tripathi | Meri pehli yatra
+2: English section | 500 words | 11 September 2026 | Mr Pinto | A letter to my future self
+3: art and photo section | three pictures | 18 September 2026 | Ms Baruah | Light and shadow
+4: alumni section | 300 words | 25 September 2026 | Mr Suri | What school taught me
+1e: Who collects Hindi articles for the magazine?
+1h: Magazine ke liye hindi lekh kitne shabdon ka hona chahiye?
+1h: hindi section me lekh dene ki akhri tarikh kya h
+2e: What is the topic for English pieces in the school magazine?
+2h: Angrezi ka article magazine mein kisko dena hai?
+2h: english wala magazine article kb tak jama krna hai
+3e: How many photos can one student send to the magazine?
+3h: magazine me drawing ya photo bhejni ho to kis teacher ko de
+4e: By when can former students send in their magazine pieces?
+4h: Purane students magazine ke liye kitna lamba likh sakte hain?
+4h: alumni section ka topic kya hai magzine me
+
+## Career talks
+F: field | speaker | date | room | classes
+T: Career talk: {field}
+B: {speaker} will speak about careers in {field} on {date} at 12:15 pm in the {room}. The talk is for {classes}. Parents are welcome. Write your questions on a slip and drop them in the box outside the room.
+1: engineering | Mr Venkat Iyer | 4 August 2026 | seminar room | classes 11 and 12
+2: medicine | Dr Farah Siddiqui | 11 August 2026 | biology lab | classes 11 and 12
+3: law | Ms Ritu Chawla | 18 August 2026 | seminar room | classes 10 to 12
+4: design and fashion | Mr Neel Dutta | 25 August 2026 | art room | classes 9 to 12
+1e: Who is giving the talk about becoming an engineer?
+1h: Engineering wala career talk kab hai?
+1h: engineer banne pe jo talk h wo kis room me hoga
+2e: Where is the career session on medicine?
+2h: Doctor banne ke baare mein talk kaun dega?
+2h: medical career ka session kis tareekh ko h
+3e: Which classes can attend the talk on law as a career?
+3h: vakil banne wala talk kis din hai
+4e: What is the date of the design careers talk?
+4h: Fashion designing ke career par kaun bolne aa raha hai?
+4h: design wali talk konsi class ke liye h
+
+## Inter-school contests
+F: contest | host | date | team | teacher
+T: Inter-school {contest}: selection
+B: Our school will take part in the inter-school {contest} at {host} on {date}. We are sending {team}. Selection is by a short trial in the lunch break. Give your name to {teacher} this week.
+1: debate | Hillview School | 9 September 2026 | two speakers | Ms Chandra
+2: spelling bee | Riverdale School | 16 September 2026 | three students | Mr Pinto
+3: poetry recital | Hillview School | 23 September 2026 | one student from each house | Ms Tripathi
+4: general knowledge quiz | Sunrise School | 30 September 2026 | a team of four | Mr Kurian
+1e: How many speakers do we send to the debate at another school?
+1h: Debate competition kis school mein ho raha hai?
+1h: vaad vivad / debate ke liye naam kisko dena h
+2e: When is the inter-school spelling contest?
+2h: Spelling bee mein kitne bachche jayenge?
+2h: spelling bee kaha hoga, konse school me
+3e: Which teacher selects students for the poetry recital?
+3h: kavita paath competition ki date kya hai
+4e: Where is the general knowledge quiz held?
+4h: GK quiz mein team kitne logon ki hogi?
+4h: quiz compitition kis din h dusre school wala
+
+## Extra help classes
+F: subject | who | days | time | room | teacher
+T: Extra help in {subject} for {who}
+B: Free extra classes in {subject} for {who} are held on {days} from {time} in {room}. {teacher} teaches them. They are for students who scored below 40 percent, but anyone may ask to join.
+1: maths | class 8 | Mondays and Wednesdays | 1:15 pm to 2:00 pm | room 9 | Ms Bedi
+2: maths | class 10 | Tuesdays and Thursdays | 1:15 pm to 2:15 pm | room 14 | Mr Oak
+3: science | class 8 | Fridays | 1:20 pm to 2:10 pm | room 9 | Ms Purohit
+4: English | class 10 | Saturdays | 9:00 am to 10:30 am | room 16 | Ms Fonseca
+1e: On which days is there extra maths help for class 8?
+1h: Aathvi class ki maths ki extra class kaun leta hai?
+1h: class 8 maths extra class kitne bje tak chalti h
+2e: Who takes the additional maths lessons for class 10?
+2h: 10th ka maths remedial kis kis din hota hai?
+2h: dasvi ki ganit ki extra class konse room me hai
+3e: When can a weak class 8 student get help in science?
+3h: class 8 science ki extra classes kab lagti hai
+4e: What time are the Saturday English lessons for class 10?
+4h: English mein kamzor hai 10th ka baccha, extra class kis din hai?
+4h: class 10 english extra class kaunse kamre me h
+
+## Holiday homework
+F: who | task | submit | teacher | marks
+T: Autumn holiday homework: {who}
+B: Holiday homework for {who}: {task}. Submit it to {teacher} by {submit}. It carries {marks} marks in the second term. Work printed from the internet is not accepted.
+1: class 3 | make a paper model of your house | 27 October 2026 | Ms Handa | 5
+2: class 6 | write a diary for seven days | 28 October 2026 | Ms Fonseca | 10
+3: class 9 | prepare a survey on water use in ten homes | 30 October 2026 | Mr Kurian | 15
+4: class 11 | write a review of one novel | 2 November 2026 | Mr Pinto | 20
+1e: What does a class 3 child have to make during the autumn holidays?
+1h: Teesri class ka holiday homework kisko jama karna hai?
+2e: How many marks is the class 6 holiday homework worth?
+2h: chhati class ko chuttiyo me kya homework mila h
+2h: Class 6 ka holiday homework kab tak dena hai?
+3e: To whom does class 9 give the water survey?
+3h: Nauvi class ke chhuttiyon wale kaam ke kitne number hain?
+3h: 9th ka holiday homwork submit krne ki last date
+4e: What is the class 11 task for the autumn break?
+4h: class 11 ka novel review kab jama karna h
+4h: gyarahvi ke holiday homework mein kitne marks milenge?
+
+## Alumni meet
+F: batch | date | venue | contact | cost
+T: Alumni meet: {batch}
+B: Former students of the {batch} meet on {date} at the {venue}. Dinner costs Rs {cost} per person. Tell {contact} by phone or email if you are coming. Old school photos are welcome.
+1: batches 1991 to 2000 | 5 December 2026 | school lawn | Mr Suri | 700
+2: batches 2001 to 2010 | 12 December 2026 | auditorium | Ms Vaidya | 650
+3: batches 2011 to 2018 | 19 December 2026 | school lawn | Mr Khurana | 600
+4: batches 2019 to 2025 | 26 December 2026 | sports pavilion | Ms Puri | 450
+1e: I left school in 1995. When is my alumni meet?
+1h: 1998 mein pass out hue the, alumni meet mein dinner kitne ka hai?
+2e: Where do the students who finished in 2005 get together?
+2h: 2003 batch ka reunion kis tareekh ko h
+2h: 2008 wale batch ko alumni meet ke liye kisse baat karni hai?
+3e: Who is the contact person for the 2014 batch reunion?
+3h: 2016 me paas hue bacho ka alumni meet kab hai
+4e: What does dinner cost at the meet for the 2022 batch?
+4h: 2020 batch ka alumni milan kahan ho raha hai?
+4h: 2023 walo ki reunion ki date btaiye
+
+## Farewell and welcome parties
+F: party | hosts | date | place | dress
+T: {party}
+B: {hosts} will host the {party} on {date} in the {place}, from 10:30 am to 1:00 pm. Dress: {dress}. Phones and outside guests are not allowed. A group photo is taken at the end.
+1: farewell for class 12 | Class 11 students | 6 February 2027 | auditorium | sarees and suits
+2: farewell for class 10 | Class 9 students | 9 February 2027 | activity hall | school uniform with a badge
+3: welcome party for new class 11 students | Class 12 students | 18 July 2026 | auditorium | smart casual clothes
+4: goodbye party for retiring teachers | The student council | 27 March 2027 | staff garden | Indian wear
+1e: What should class 12 students wear to their farewell?
+1h: Barahvi ka farewell kab hai?
+1h: 12th ki farewell party kaha rakhi h
+2e: Which students are arranging the class 10 farewell?
+2h: dasvi class ki vidai party kis din hogi
+2h: Class 10 farewell mein kya pehen kar aana hai?
+3e: On what date are the new class 11 students welcomed?
+3h: gyarvi ke naye bachon ki fresher party kaun de raha h
+4e: Where is the goodbye party for teachers who are retiring?
+4h: Retire hone wale teachers ki party kab hai?
+4h: jo teachers retire ho rahe unki party me dress kya h
+
+## Weather changes
+F: reason | dates | who | change | contact
+T: {reason}: changed school hours
+B: Because of {reason}, {who} will have {change} on {dates}. School buses follow the new hours. The class teacher shares the work of the day in the class diary. Call {contact} if your child cannot come.
+1: dense fog | 7 to 9 January 2027 | nursery to class 5 | a late start at 10:00 am | Ms Vaidya
+2: a heatwave | 19 to 23 April 2027 | nursery to class 8 | an early finish at 11:30 am | Mr Khurana
+3: heavy rain | 30 and 31 July 2026 | all classes | online lessons from home | Ms Puri
+4: thick smog | 5 and 6 November 2026 | classes 1 to 12 | no outdoor games or assembly | Mr Suri
+1e: At what time do small children start school on the foggy days?
+1h: Kohre ki wajah se school kitne baje lagega?
+1h: fog wale dino me kis kis class ka time badla hai
+2e: When does school finish during the heatwave?
+2h: Garmi zyada hone par chhutti kitne bje hogi
+2h: loo / heatwave ke liye school timing kaunsi dates ko badli h
+3e: On which days are lessons online because of rain?
+3h: Tez baarish mein padhai ghar se hogi kya, kab?
+4e: What is stopped in school because of the smog?
+4h: pollution / smog ki wajah se khel kud kab band rahega
+4h: Smog ke time bachcha na aa sake to kisko call karein?
+
+## Safety drills
+F: drill | date | time | spot | leader
+T: {drill} drill
+B: A {drill} drill takes place on {date} at {time}. When the siren sounds, walk with your class to the {spot}. Do not run, and leave your bags behind. {leader} checks the attendance there.
+1: fire | 15 July 2026 | 10:10 am | front lawn | Mr Rathore
+2: earthquake | 12 August 2026 | 11:45 am | football field | Ms Lakra
+3: flood | 9 September 2026 | 9:20 am | second floor corridor | Mr Bora
+4: gas leak | 7 October 2026 | 12:30 pm | back gate parking | Ms Purohit
+1e: Where do classes gather in the fire drill?
+1h: Aag lagne wali drill kab hai?
+1h: fire drill me attendance kon check karega
+2e: What time is the earthquake practice?
+2h: bhukamp ki mock drill kis din hogi
+2h: Bhookamp drill mein bachon ko kahan khada hona hai?
+3e: Who takes attendance in the flood drill?
+3h: Baadh wali drill kitne baje hai?
+4e: On which date do we practise for a gas leak?
+4h: gas leak drill me kaha jana h sabko
+4h: gas leek ki practice kitne bje rakhi hai
+
+## Admissions
+F: level | age | from | to | test
+T: Admission to {level} for 2027-28
+B: Admission forms for {level} are given from {from} to {to} at the front office. {age}. The child will have {test}. Admission is decided by the principal and the list is put on the notice board.
+1: nursery | The child must be 3 years old on 31 March 2027 | 4 January 2027 | 22 January 2027 | a short play session
+2: class 1 | The child must be 6 years old on 31 March 2027 | 11 January 2027 | 29 January 2027 | a talk with a teacher
+3: class 6 | Bring the class 5 report card | 1 February 2027 | 12 February 2027 | a written test in English and maths
+4: class 11 | Bring the class 10 marksheet | 24 May 2027 | 11 June 2027 | an interview about the chosen stream
+1e: How old must my child be to join nursery?
+1h: Nursery ka admission form kab se milega?
+1h: nursary admission me bache ka test hota h kya
+2e: Until what date can I get the form for class 1 admission?
+2h: pehli class me daakhile ke liye umar kitni honi chahiye
+2h: Class 1 ke admission form kab se mil rahe hain?
+3e: Is there an entrance test for class 6?
+3h: chhathi me admission ki last date kya hai
+4e: When do class 11 admissions open?
+4h: Gyarahvi mein dakhile ke liye kya lana padega?
+4h: 11th admision me interview hoga ya test
+
+## Certificates from the office
+F: paper | cost | days | need | counter
+T: How to get a {paper}
+B: To get a {paper}, fill in the request form at counter {counter} and attach {need}. It costs Rs {cost} and is ready in {days} working days. Collect it yourself or send a signed letter.
+1: transfer certificate | 250 | 7 | the no-dues slip | 1
+2: bonafide certificate | 50 | 2 | a copy of the identity card | 3
+3: character certificate | 100 | 4 | a letter from the class teacher | 4
+4: duplicate marksheet | 400 | 15 | a police report of the loss | 2
+1e: What must be attached to get a transfer certificate?
+1h: TC banwane mein kitne din lagte hain?
+1h: transfer certificate ke liye konse counter pe jana h
+2e: How long does a bonafide certificate take?
+2h: bonafide ke kitne paise lagte h
+2h: Bonafide certificate ke liye kya lagana padta hai?
+3e: At which counter do I ask for a character certificate?
+3h: charitra praman patra kitne din me ban jayega
+4e: We lost the marksheet. What does a new copy cost?
+4h: Marksheet gum ho gayi, dusri nikalwane ke liye kya chahiye?
+4h: duplicate marksheet kitne din me milegi
+
+## Records to submit
+F: paper | why | last | who | place
+T: Submit a copy of the {paper}
+B: Please submit a copy of the {paper} for {who} by {last}. It is needed for {why}. Write the admission number on the copy and drop it in the box at the {place}. Never send the original.
+1: Aadhaar card | the government student portal | 24 July 2026 | all new students | front office
+2: caste certificate | the state scholarship list | 7 August 2026 | students of classes 9 to 12 | scholarship desk
+3: bank passbook | the uniform money transfer | 21 August 2026 | students of classes 1 to 8 | accounts window
+4: blood group report | the emergency card | 4 September 2026 | hostel students | infirmary
+1e: Why does the school want a copy of the Aadhaar card?
+1h: Aadhar card ki copy kab tak jama karni hai?
+1h: adhaar ki photocopy kaha deni h
+2e: Which students have to hand in a caste certificate?
+2h: jaati praman patra ki copy jama krne ki last date
+2h: Caste certificate kis kaam ke liye maanga hai?
+3e: Where do I drop the bank passbook copy?
+3h: Bank passbook ki photocopy kab tak deni hai?
+4e: By when must hostel students give their blood group report?
+4h: blood group ki report kyu mangi hai school ne
+4h: hostel ke bachon ki blood group report kahan jama hogi?
+
+## Festival celebrations
+F: festival | date | event | bring | time
+T: {festival} at school
+B: We celebrate {festival} at school on {date} from {time}. There will be {event}. Each child may bring {bring}. Classes run as usual after the programme.
+1: Janmashtami | 3 September 2026 | a dahi handi game and a small play | a flute or a peacock feather | 9:00 am
+2: Onam | 25 August 2026 | a flower carpet and a snake boat song | a bag of loose flowers | 8:30 am
+3: Gurpurab | 23 November 2026 | kirtan and a community meal | a clean handkerchief to cover the head | 10:00 am
+4: Christmas | 23 December 2026 | carols and a visit from Santa | one small gift for a classmate | 9:30 am
+1e: What can children bring for Janmashtami?
+1h: Janmashtmi ka program school mein kab hai?
+1h: dahi handi kis din hogi school me
+2e: On which date is Onam celebrated in school?
+2h: Onam par bachon ko kya lana hai?
+2h: onam ke din school me kya kya hoga
+3e: What time does the Gurpurab programme begin?
+3h: gurpurab pe langar kab h school me
+4e: What happens at the school Christmas celebration?
+4h: Christmas par baccha kya gift laye?
+4h: school me santa kis date ko aayega
+
+## Bicycle rules
+F: who | spot | rule | fine | from
+T: Bicycles: {who}
+B: From {from}, {who} must park their bicycles in the {spot}. {rule}. A bicycle left anywhere else is locked by the guard and released for Rs {fine}. The school is not responsible for loss.
+1: classes 6 to 8 | shed behind the canteen | A helmet is compulsory | 20 | 6 July 2026
+2: classes 9 to 12 | stand near the basketball court | Only bicycles with gears need a sticker | 40 | 13 July 2026
+3: teachers and staff | covered stand at the office | A yearly pass is needed | 60 | 20 July 2026
+4: owners of electric bicycles | charging point beside the generator room | Charging is limited to one hour | 100 | 3 August 2026
+1e: Where should a class 7 student park a bicycle?
+1h: Class 6 ke bachon ko cycle par helmet zaroori hai kya?
+1h: class 8 ki cycle galat jagah khadi ki to kitna fine h
+2e: Which bicycles of senior students need a sticker?
+2h: 11th wale apni cycle kaha lagaye
+2h: Class 10 ki cycle guard ne lock kar di, chhudane ke kitne rupaye?
+3e: From when do teachers need to use the covered bicycle stand?
+3h: teacher ki cycle ke liye pass lagta h kya
+4e: How long may an electric bicycle be charged at school?
+4h: E-cycle charge karne ki jagah kahan hai?
+4h: electric cycle galat jagah rakhne pe fine kitna lagega
+
+## Yoga sessions
+F: who | days | time | place | coach
+T: Yoga for {who}
+B: Yoga sessions for {who} are on {days} from {time} on the {place}. The coach is {coach}. Wear loose clothes and do not eat for two hours before. Bring your own mat.
+1: parents | Saturdays | 6:30 am to 7:15 am | front lawn | Ms Anjali Rao
+2: teachers | Tuesdays | 1:30 pm to 2:10 pm | auditorium stage | Ms Anjali Rao
+3: primary children | Mondays | 8:15 am to 8:45 am | front lawn | Mr Harish Negi
+4: hostel students | Thursdays and Sundays | 5:45 am to 6:30 am | hostel terrace | Mr Harish Negi
+1e: On which day can parents join yoga?
+1h: Mummy papa ke liye yoga kitne baje se hai?
+1h: parents wala yoga kaha hota h
+2e: Where is the yoga session for teachers?
+2h: teachers ka yoga kis din hota hai
+2h: Staff teacher yoga kab khatam hota hai?
+3e: Who teaches yoga to the primary children?
+3h: chhote bachon (primary) ka yog kaunse din h
+4e: How early does yoga start for hostel students?
+4h: Hostel walon ka yoga kaun karwata hai?
+4h: hostel me yoga hafte me kis kis din hai
+
+## Donation drives
+F: item | cause | from | to | box
+T: Donation drive: {item}
+B: The social service club is collecting {item} for {cause} from {from} to {to}. Leave them in the box {box}. Everything must be clean and usable. Please do not send money.
+1: old books | a village library | 6 July 2026 | 18 July 2026 | outside the library
+2: blankets and woollens | the night shelter | 7 December 2026 | 19 December 2026 | near the front office
+3: toys | a children's hospital | 9 November 2026 | 14 November 2026 | in the nursery corridor
+4: dry food and soap | families hit by the flood | 3 August 2026 | 8 August 2026 | beside the assembly stage
+1e: Who will receive the old books we donate?
+1h: Purani kitabein daan karne ka box kahan rakha hai?
+1h: old books donate karne ki last date kab h
+2e: When does the collection of blankets start?
+2h: kambal aur garam kapde kisko diye jayenge
+2h: Kambal donate karna hai, box kaunsi jagah hai?
+3e: Until which day can we give toys?
+3h: khilone daan me kahan dene hai
+4e: What is being collected for the flood families?
+4h: Baadh wale logon ke liye saamaan kab tak de sakte hain?
+4h: flood relief ka saman rakhne ka dibba kaha h
+
+## Report card day
+F: exam | who | date | time | room
+T: Report cards: {exam}, {who}
+B: Report cards of {exam} for {who} are given to parents on {date} from {time} in {room}. Bring the parent identity card. A report card is not given to a student alone. Marks can be discussed for five minutes.
+1: the first term | classes 1 to 5 | 10 October 2026 | 8:30 am to 11:00 am | the class rooms
+2: the first term | classes 6 to 12 | 11 October 2026 | 9:00 am to 1:00 pm | the auditorium
+3: the final term | classes 1 to 5 | 26 March 2027 | 8:00 am to 10:30 am | the activity hall
+4: the final term | classes 6 to 9 | 30 March 2027 | 9:30 am to 12:30 pm | the class rooms
+1e: On what date do class 4 parents get the first term report card?
+1h: Class 2 ka first term report card kahan milega?
+1h: teesri class first term ka riport card kitne bje se milega
+2e: Where are the first term report cards of class 9 handed out?
+2h: 8th ka pehle term ka report card kis din mil raha hai?
+2h: class 11 first term report card lene ka time kya h
+3e: When are the final report cards ready for class 5?
+3h: Class 3 ka final term ka report card kis jagah milega?
+4e: What are the hours for collecting the class 7 final term report card?
+4h: chhati class ka final report card kab milega
+4h: class 8 final term ka result card kaunse room me denge
+
+## Attendance machine
+F: who | method | from | where | late
+T: New attendance machine for {who}
+B: From {from}, {who} mark their attendance with a {method} at the machine {where}. Anyone who marks after {late} is counted as late. If the machine does not work, sign the paper register in the office.
+1: students of classes 9 to 12 | smart card | 3 August 2026 | at the senior stairs | 8:05 am
+2: teachers | fingerprint | 6 July 2026 | in the staff room | 7:45 am
+3: office and support staff | face scan | 13 July 2026 | at the back entrance | 7:15 am
+4: hostel students | wrist band | 17 August 2026 | at the hostel door | 9:00 pm
+1e: How do class 10 students mark their attendance now?
+1h: Class 12 ki smart card attendance kab se shuru hogi?
+1h: 9th ke bachhe kitne bje ke baad late mane jayenge machine me
+2e: Where is the attendance machine for teachers?
+2h: teachers fingerprint se hajri kab se lagayenge
+2h: Teacher ko kitne baje tak machine par attendance lagani hai?
+3e: From what date does support staff use the face scan?
+3h: Office staff ki face scan machine kahan lagi hai?
+4e: At what time is a hostel student marked late at night?
+4h: hostel me attendance kis cheez se lagegi ab
+4h: Hostel wrist band wali haziri kab se chalu hai?
