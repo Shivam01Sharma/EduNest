@@ -1,10 +1,18 @@
 """Load an embedding model and rank the notices of one benchmark part with it."""
 
+import hashlib
+from pathlib import Path
+
 import numpy as np
 
 from search import benchmark, config, metrics
 
 QUERY, PASSAGE = "query: ", "passage: "  # E5 was trained with these
+
+
+def file_sha256(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
 
 
 def load_model(path: str | None = None):

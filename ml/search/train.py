@@ -30,6 +30,7 @@ from search.encode import (
     PASSAGE,
     QUERY,
     by_language,
+    file_sha256,
     load_model,
     rank_part,
     refuse_changed_benchmark,
@@ -176,6 +177,7 @@ def main() -> None:
             "original": original,
             "runs": runs,
             "chosen": best,
+            "model_sha256": file_sha256(config.MODELS / config.VERSION / "model.safetensors"),
         },
     )
     print("original", original["all"])
