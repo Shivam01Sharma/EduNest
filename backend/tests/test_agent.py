@@ -231,6 +231,23 @@ def test_two_students_with_one_name(ask):
     assert "10-" not in done["answer"]
 
 
+def test_the_same_name_in_the_same_class_can_be_told_apart(ask, truth):
+    done = ask("teacher10", plan(need("results", student="Saanvi")), school=B)
+    rows = truth.execute(
+        """SELECT s.roll_no FROM students s JOIN classes c ON c.id = s.class_id
+           JOIN schools h ON h.id = s.school_id
+           WHERE h.slug = %s AND s.full_name = 'Saanvi Kumar' AND c.grade = 10""",
+        (B,),
+    ).fetchall()
+    assert len(rows) == 2
+    for (roll_no,) in rows:
+        assert f"Saanvi Kumar (10-A, roll number {roll_no})" in done["answer"]
+        wish = need("results", student="Saanvi Kumar", class_name="10-A", roll_no=roll_no)
+        found = ask("teacher10", plan(wish), draft("Here.", notices=False), school=B)
+        assert found["outcome"] == "answer"
+    assert "Saanvi Kulkarni (10-A)" in done["answer"]
+
+
 def test_a_parent_of_two_is_asked_which_child(ask):
     done = ask("parent1", plan(need("attendance"), language="hinglish"))
     assert done["outcome"] == "clarify"
