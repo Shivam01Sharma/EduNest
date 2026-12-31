@@ -17,6 +17,8 @@ evals/progress/
 *.safetensors
 *.onnx
 *.pt
+*.bundle
+edunest-search-model.zip
 models/
 mlruns/
 mlartifacts/
