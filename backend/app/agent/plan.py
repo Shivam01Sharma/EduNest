@@ -29,6 +29,10 @@ When = Literal["today", "yesterday", "this_week", "last_week", "this_month", "la
 class Need(BaseModel):
     tool: Tool
     query: str | None = Field(None, description="search_notices only: a complete question")
+    asked_about: str | None = Field(
+        None,
+        description="search_notices only: the thing, whose it is or who takes part, and the detail",
+    )
     student: str | None = Field(None, description="Student's name as given, without the class")
     class_name: str | None = Field(None, description="Class, for example 9-A")
     roll_no: int | None = Field(None, description="Roll number, only if the user gives one")
@@ -67,7 +71,8 @@ record and for search_notices about the rule.
 2. Any question about failing, passing the year, risk, chances or being in danger needs a risk tool,
 for every role. Do not use results or attendance instead.
 3. Write query as a complete question in the language of the message, without names of students.
-Ask only about what the notices should tell.
+Ask only about what the notices should tell. Write asked_about in English, for example "chess club,
+for class 7 students: last date to join". Say only what the message says about the people.
 4. A short message such as "and last month?" continues the earlier ones. Keep what it does not
 change: tool, student, class, subject, exam. If it asks something new about the same student, keep
 the student.

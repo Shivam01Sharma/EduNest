@@ -76,6 +76,7 @@ class Result:
     data: dict  # the raw record: given to the answer model, shown to the user and logged
     missing: str | None = None  # why nothing was found: a text in app/agent/replies.py
     hits: list[Hit] = field(default_factory=list)
+    about: str = ""  # what the notices should tell, fixed before they are read
 
     @property
     def route(self) -> str:
@@ -365,7 +366,9 @@ def search_notices(ctx: Context, need: Need, question: str) -> Result:
     hits = search(ctx.db, ctx.user, query, ctx.embedder, ctx.reranker, mode)
     found = [{"notice_id": hit.notice_id, "title": hit.title} for hit in hits]
     data = {"notices": found}
-    return Result("search_notices", {"query": query}, data, None if hits else "no_notice", hits)
+    args = {"query": query, "asked_about": need.asked_about}
+    missing = None if hits else "no_notice"
+    return Result("search_notices", args, data, missing, hits, need.asked_about or query)
 
 
 RECORD_TOOLS = {
