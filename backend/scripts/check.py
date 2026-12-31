@@ -1,4 +1,4 @@
-"""Run every check: lint, format, migration drift and all tests.
+"""Run every check for backend/ and ml/: lint, format, migration drift and all tests.
 
     python -m scripts.check
 
@@ -20,11 +20,15 @@ BACKEND = ROOT / "backend"
 TEMPLATE = "edunest_test_template"
 
 
-def run(name: str, args: list[str], env: dict[str, str]) -> tuple[str, int, str, float]:
+def run(
+    name: str, args: list[str], env: dict[str, str], project: str = "backend"
+) -> tuple[str, int, str, float]:
     start = time.perf_counter()
+    # ml/ has its own environment, and uv starts the right Python there.
+    python = [sys.executable] if project == "backend" else ["uv", "run", "python"]
     done = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", *args],
-        cwd=BACKEND,
+        [*python, "-m", *args],
+        cwd=ROOT / project,
         env=os.environ | env,
         capture_output=True,
         text=True,
@@ -40,6 +44,11 @@ def main() -> None:
         ("format", ["ruff", "format", "--check", "."], {}),
         ("migrations match models", ["alembic", "check"], {}),
     ]
+    ml = [
+        ("ml lint", ["ruff", "check", "."], {}, "ml"),
+        ("ml format", ["ruff", "format", "--check", "."], {}, "ml"),
+        ("ml tests", ["pytest"], {}, "ml"),
+    ]
     tests = [
         (
             path.name,
@@ -49,7 +58,7 @@ def main() -> None:
         for path in sorted((BACKEND / "tests").glob("test_*.py"))
     ]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        first = [pool.submit(run, *job) for job in static]
+        first = [pool.submit(run, *job) for job in [*static, *ml]]
         build(TEMPLATE)
         results = [job.result() for job in [*first, *(pool.submit(run, *job) for job in tests)]]
     passed = 0
