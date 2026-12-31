@@ -9,10 +9,10 @@ Read `docs/SPEC.md` for product and technical details.
 |---|---|
 | 1 Foundation | Done |
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
-| 3 RAG | Built and tuned on development questions. Test questions not used yet: waiting for owner approval. Free limit of `gemini-3.6-flash` is 20 calls a day |
+| 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 to 9 | Not started |
 
-All checks: 384 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
+All checks: 387 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
 
 ## Commands
 
