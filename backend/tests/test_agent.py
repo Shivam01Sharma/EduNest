@@ -208,6 +208,9 @@ def test_number_checks():
         assert unsupported(text, [record], []), text
     quote = ["Each family gets eight minutes. The fee is Rs 4,200, due 10 January 2027."]
     assert unsupported("8 minutes, Rs 4200 by January 10", [], quote) == []
+    passes = ["Each family gets three entry passes."]
+    assert unsupported("Each family gets 3 entry passes.", [], passes) == []
+    assert unsupported("Each family gets 4 entry passes.", [], passes) == ["4"]
     assert unsupported("Rs 4,000 by 12 January", [], quote) == ["12 january", "4000"]
 
 

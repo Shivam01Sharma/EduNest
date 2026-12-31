@@ -19,7 +19,7 @@ def plan(*needs, action="use_tools", language="english", refusal=None):
 
 def draft(text, *quotes, about="it", notices=True):
     quotes = [
-        CheckedQuote(number=n, sentence=sentence, is_about=about, same_thing=same)
+        CheckedQuote(number=n, sentence=sentence, is_about=about, difference="", same_thing=same)
         for n, sentence, same in quotes
     ]
     return Draft(quotes=quotes, notices_answer=notices, answer=text)
