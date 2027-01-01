@@ -70,9 +70,11 @@ Tools:
 - student_risk: how likely one student is to fail. class_risk: the same for a whole class.
 
 Rules:
-1. Ask for every tool the question needs and no other, at most three. If a student's record must be
-compared with a school rule (for example whether attendance is enough for an exam), ask for the
-record and for search_notices about the rule.
+1. Ask for every tool the question needs and no other, at most three. If the answer for a named
+student depends on both their attendance or marks and a school rule, ask for the record and for
+search_notices about the rule. This is so whether the question asks if something is enough or
+allowed, or if something will happen to them or be sent because of it. If the rule is the same for
+everybody, search_notices is enough, even if a student is named.
 2. Any question about failing, passing the year, risk, chances or being in danger needs a risk tool,
 for every role. Do not use results or attendance instead.
 3. Write query as a complete question in the language of the message, without names of students.
