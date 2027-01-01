@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --paper: #faf8f3;
+  --sheet: #fffefb;
+  --ink: #14213d;
+  --soft: #4d5670;
+  --rule: #ddd8ca;
+  --edge: #8a8672;
+  --margin: #d9958a;
+  --panel: #14213d;
+  --on-panel: #faf8f3;
+  --marigold: #e9a23b;
+  --wash: #fbe6bf;
+  --leaf: #2f7d5b;
+  --brick: #b5452f;
+  --on-brick: #fffefb;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e172b;
+  --sheet: #17233f;
+  --ink: #f3eee2;
+  --soft: #b4bbcc;
+  --rule: #2c3a5c;
+  --edge: #7e89a6;
+  --margin: #8f4a40;
+  --panel: #0a1122;
+  --on-panel: #f3eee2;
+  --wash: #5a431a;
+  --leaf: #7cc3a1;
+  --brick: #ee947d;
+  --on-brick: #0e172b;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-margin: var(--margin);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-marigold: var(--marigold);
+  --color-navy: #14213d;
+  --color-wash: var(--wash);
+  --color-leaf: var(--leaf);
+  --color-brick: var(--brick);
+  --color-on-brick: var(--on-brick);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --animate-bell: ring 1.6s ease-out 0.5s 1 both;
+  --animate-settle: settle 0.35s ease-out both;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--marigold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  ::selection {
+    background: var(--wash);
+  }
+}
+
+/* Writing paper: one fine line for every line of large text. */
+@utility ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--rule) 0);
+  background-size: 100% var(--line, 3rem);
+}
+
+/* A rubber stamp: two frames, set slightly by hand. */
+@utility stamp {
+  border: 1.5px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+
+/* The end of a cloth bookmark. */
+@utility ribbon-end {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 50%, 100% 100%, 0 100%);
+}
+
+dialog::backdrop {
+  background: rgb(10 17 34 / 0.55);
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(13deg);
+  }
+  35% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
