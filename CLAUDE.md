@@ -11,10 +11,10 @@ Read `docs/SPEC.md` for product and technical details.
 | 2 Risk model | Done: XGBoost 1.0.0, test ROC-AUC 0.769 (validation 0.819). See `docs/MODEL_CARD.md` |
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
-| 5 Agent | In progress: built; 20 of 20 development cases pass. The 60 test cases wait for the owner's approval. See `results/agent.json` |
+| 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
 | 6 to 9 | Not started |
 
-All checks: 975 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2026-12-31).
+All checks: 975 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01).
 
 ## Commands
 
@@ -79,7 +79,7 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   `results/` measured results
 - `backend/migrations`, `backend/scripts`, `backend/tests`
 - `ml/search` search benchmark, fine-tuning, export; `evals/search` its questions; `models/` (not in Git)
-- `docs/` specification, data credits, model card, search model result
+- `docs/` specification, data credits, model card, search model result, assistant result
 - `backend/app/rag` notice search and answers; `backend/scripts/evaluate_rag.py` evaluation
 - `backend/app/agent` LangGraph assistant; `backend/app/services.py` reads shared with the API;
   `backend/scripts/agent_*.py` its cases and marking
@@ -96,8 +96,9 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   change the questions, the marking, or tune on their results. A changed setup is refused.
 - The 339 search test questions in `evals/search/test.txt` have been used once. Do not change them,
   train again or change settings because of their results. A new attempt needs a new test.
-- The 60 assistant test cases (`t` in `evals/agent_cases.jsonl`) run once, only after the owner
-  approves. Tune on the `d` cases and `evals/agent_similar.jsonl` only. Rules: `evals/agent_rules.md`.
+- The 60 assistant test cases (`t` in `evals/agent_cases.jsonl`) have been used once, with the setup in
+  `evals/agent_test_run.json`. Do not change them, the marking, or tune on their results. A fix for
+  their failures needs new test cases. Rules: `evals/agent_rules.md`.
 - The risk test used 8,729 unseen records. Never write "ROC-AUC on 32,000+ records".
 - Every school-owned row has `school_id`. Isolation is enforced in PostgreSQL with row-level
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
