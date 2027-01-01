@@ -1,9 +1,9 @@
+import Link from "next/link";
 import saved from "@/content/samples.json";
 import { DemoDoors } from "@/components/demo-doors";
 import { Arrow } from "@/components/icons";
+import { PublicFooter, PublicHeader, Section } from "@/components/public";
 import { Sample, type SavedSample } from "@/components/sample";
-import { ThemeButton } from "@/components/theme-button";
-import { Wordmark } from "@/components/wordmark";
 import { shortDate } from "@/lib/dates";
 
 const ROLES = ["School admin", "Teacher", "Parent"];
@@ -13,30 +13,12 @@ const SEES = [
   ["Risk signals", "Whole school", "Own classes", "Never shown"],
 ] as const;
 
-/** A part of the page: its name is written in the margin, left of the red line. */
-function Section({ name, id, children }: { name: string; id?: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_1fr]">
-      <h2 className="px-5 pt-14 text-2xl sm:px-8 lg:pt-20 lg:pr-6">{name}</h2>
-      <div className="min-w-0 px-5 pt-6 pb-4 sm:px-8 lg:border-l-2 lg:border-margin lg:pt-20 lg:pl-12">{children}</div>
-    </section>
-  );
-}
-
 export default async function Landing({ searchParams }: PageProps<"/">) {
   const { ended } = await searchParams;
   const day = shortDate(saved.source.run_started);
   return (
     <div className="mx-auto max-w-[90rem]">
-      <header className="flex items-center justify-between px-5 py-3 sm:px-8">
-        <Wordmark />
-        <nav aria-label="Main" className="flex items-center gap-2">
-          <ThemeButton className="hover:bg-wash" />
-          <a href="#sign-in" className="flex min-h-11 items-center px-2 font-medium underline decoration-marigold decoration-2 underline-offset-4">
-            Open the demo
-          </a>
-        </nav>
-      </header>
+      <PublicHeader />
       <main id="main">
         <div className="grid border-y border-rule lg:grid-cols-[13rem_1fr]">
           <p className="hidden px-8 pt-20 font-mono text-xs leading-6 text-soft lg:block">
@@ -79,7 +61,10 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
             </p>
             <p>
               In its one final test the assistant got {saved.test.right} of {saved.test.of} cases right.
-              The samples above were picked from that test to show each route.
+              The samples above were picked from that test to show each route.{" "}
+              <Link href="/proof" className="font-medium underline decoration-marigold decoration-2 underline-offset-4">
+                See every result and every failure
+              </Link>
             </p>
           </div>
         </Section>
@@ -126,7 +111,10 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
           </div>
           <p className="mt-6 max-w-3xl leading-7 text-soft">
             The server and the database enforce these limits, not the wording given to the AI model. Each
-            school’s data is separate.
+            school’s data is separate.{" "}
+            <Link href="/wall" className="font-medium text-ink underline decoration-marigold decoration-2 underline-offset-4">
+              Try to cross from one school to the other
+            </Link>
           </p>
         </Section>
 
@@ -142,12 +130,7 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
           <DemoDoors />
         </Section>
       </main>
-      <footer className="mt-16 border-t border-rule px-5 py-8 text-sm leading-6 text-soft sm:px-8 lg:pl-[16rem]">
-        <p className="max-w-3xl">
-          All schools, people and notices here are invented. The risk model learned from UK university data
-          and is not proven for Indian schools.
-        </p>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }
