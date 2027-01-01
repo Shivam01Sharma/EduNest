@@ -5,7 +5,7 @@ import pytest
 
 from app.agent.checks import denies_records, without_gender
 from app.agent.replies import TEXTS
-from app.agent.write import Comparison, compared
+from app.agent.write import Comparison, compared, other_people
 from tests.agent_fakes import draft, need, plan, quoting
 from tests.conftest import B
 
@@ -153,6 +153,40 @@ def test_a_wrong_extra_quote_does_not_drop_the_right_one(ask):
 def test_a_similar_notice_is_still_not_an_answer(ask, name):
     done = two_part(ask, (RULE, [name]))
     assert (done["answer"], done["sources"]) == (f"77.2 percent. {NOT_FOUND}", [])
+
+
+@pytest.mark.parametrize(
+    ("asked", "said", "other"),
+    [
+        (["teachers"], ["teachers", "parents"], True),
+        (["teachers"], ["students"], True),
+        (["teachers"], ["teachers"], False),
+        (["parents"], ["teachers"], True),
+        (["parents", "teachers"], ["teachers", "parents"], False),
+        (["parents"], ["parents", "teachers"], False),
+        (["students"], ["parents"], False),
+        ([], ["teachers"], False),
+        (["teachers"], [], False),
+    ],
+)
+def test_code_compares_who_takes_part(asked, said, other):
+    assert other_people(frozenset(asked), said) is other
+
+
+def test_the_model_cannot_call_other_people_the_same(ask):
+    """The model says that everything fits, but its own list of people does not."""
+    title, sentence = "Parent-teacher meeting", "Please bring your child's report card."
+
+    def reply(message):
+        made = quoting(title, sentence, "Bring the report card.")(message)
+        made.quotes[0].people = ["parents", "teachers"]
+        return made
+
+    about = {"query": "Parent-teacher meeting in January: what to bring"}
+    done = ask("parent2", plan(need("search_notices", **about, people=["teachers"])), reply)
+    assert (done["outcome"], done["sources"]) == ("not_found", [])
+    both = plan(need("search_notices", **about, people=["teachers", "parents"]))
+    assert ask("parent2", both, reply)["answer"] == "Bring the report card."
 
 
 def test_a_number_from_a_dropped_quote_is_not_shown(ask):

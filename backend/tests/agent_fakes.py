@@ -26,6 +26,7 @@ def draft(text, *quotes, about="it", notices=True, records="", comparison=None):
             is_about=about,
             same_thing=same,
             same_people=True,
+            people=[],
             gives_detail=True,
         )
         for n, sentence, same in quotes
