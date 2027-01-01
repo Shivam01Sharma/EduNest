@@ -1,5 +1,5 @@
 import datetime as dt
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import (
     BaseModel,
@@ -225,3 +225,38 @@ class RiskOut(BaseModel):
     is_demo: bool
     data_label: str
     note: str
+
+
+class TrendPoint(BaseModel):
+    label: str
+    percent: float | None
+
+
+class TrendOut(BaseModel):
+    points: list[TrendPoint]
+    direction: Literal["rising", "steady", "falling"] | None
+    change: float | None = Field(description="Percentage points")
+
+
+class BellStudent(BaseModel):
+    student_id: int
+    full_name: str
+    roll_no: int
+    class_name: str
+    score: float
+    reasons: list[str]
+    absent_last_day: bool
+    attendance: TrendOut
+    marks: TrendOut
+
+
+class BellOut(BaseModel):
+    """Staff only. Parents get 403 before anything is looked up."""
+
+    classes: list[str]
+    students_scored: int
+    last_school_day: dt.date | None
+    note: str | None
+    data_label: str | None
+    model_version: str | None
+    students: list[BellStudent]

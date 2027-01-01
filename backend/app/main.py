@@ -1,12 +1,12 @@
 from fastapi import APIRouter, FastAPI
 from sqlalchemy import text
 
-from app.routers import ask, assistant, auth, notices, records, risk, school
+from app.routers import ask, assistant, auth, early_bell, notices, records, risk, school
 from app.security import Db
 
 app = FastAPI(title="EduNest API", version="0.1.0")
 api = APIRouter(prefix="/api")
-for module in (auth, school, records, notices, risk, ask, assistant):
+for module in (auth, school, records, notices, risk, early_bell, ask, assistant):
     api.include_router(module.router)
 app.include_router(api)
 
