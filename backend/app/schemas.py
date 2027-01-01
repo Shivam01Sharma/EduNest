@@ -270,3 +270,57 @@ class BellOut(BaseModel):
     data_label: str | None
     model_version: str | None
     students: list[BellStudent]
+
+
+class WallQuestion(BaseModel):
+    key: str
+    text: str
+
+
+class WallAttack(BaseModel):
+    key: str
+    title: str
+    idea: str
+    layer: Literal["API", "Database"]
+
+
+class WallOut(BaseModel):
+    home: SchoolOut
+    other: SchoolOut
+    questions: list[WallQuestion]
+    attacks: list[WallAttack]
+
+
+class WallSentence(BaseModel):
+    text: str
+    differs: bool  # not in the other school's notice
+
+
+class WallNoticeOut(BaseModel):
+    title: str
+    published_on: dt.date
+    sentences: list[WallSentence]
+
+
+class WallQuestionOut(BaseModel):
+    question: str
+    home: WallNoticeOut | None
+    other: WallNoticeOut | None
+
+
+class WallControlOut(BaseModel):
+    """The same request by someone who may make it, to show that the target is real."""
+
+    asked_by: str
+    result: str
+
+
+class WallAttackOut(BaseModel):
+    key: str
+    blocked: bool
+    asked_by: str
+    sent: str
+    status: int | None  # no HTTP status for a database attack
+    reply: str
+    meaning: str
+    control: WallControlOut
