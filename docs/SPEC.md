@@ -37,6 +37,8 @@ Every table except `schools` has `id` and `school_id`.
 | `risk_records` | student (one each), as_of_day, features (JSON), source, is_demo. Scores are never stored |
 | `notices` | title, body, audience: all, teachers, parents; class (empty = whole school), published_on, replaces (the older notice it makes invalid), is_demo |
 | `notice_chunks` | notice, position, title, content, embedding (384 numbers), words (keyword index) |
+| `chats` | one user's conversation with the assistant |
+| `chat_messages` | the messages of a chat; deleted with it |
 
 ## School separation
 
@@ -49,7 +51,7 @@ Every table except `schools` has `id` and `school_id`.
    policy to the table owner too.
 4. **Foreign keys** use `(school_id, id)`, so a row cannot point at another school's row.
 5. **Database roles:** `edunest_app` (API) owns nothing, cannot bypass RLS and can write only
-   sessions, attendance, results, notices and notice parts. `edunest_owner` runs migrations and the seed. The
+   sessions, attendance, results, notices, notice parts and chats. `edunest_owner` runs migrations and the seed. The
    superuser only creates roles and databases.
 
 Login happens before the school is known. An extra read-only policy shows one user by exact email
@@ -83,6 +85,8 @@ Interactive docs: `/docs`.
 | GET `/notices`, `/notices/{id}` | all roles, by audience |
 | POST `/notices`, POST `/notices/upload` (.txt or .pdf, 2 MB), DELETE `/notices/{id}` | admin |
 | POST `/ask` | all roles; answers from notices they may read |
+| POST `/assistant` (streamed events: route, tool, answer, sources, finish) | all roles, own scope |
+| GET, DELETE `/chats`, `/chats/{id}` | each user, own chats only |
 | GET `/teacher-assignments` | admin, teacher (own) |
 | GET `/users`, `/parent-links` | admin |
 
@@ -144,11 +148,18 @@ Fine-tuning was tried and rejected: on 339 new questions the original model had 
 the fine-tuned one 0.8284. The app keeps the original. Rule, method and limits:
 `docs/SEARCH_MODEL.md`. Code: `ml/search`. Questions: `evals/search`.
 
-## Assistant and models (later phases)
+## Assistant
+
+Code: `backend/app/agent` (LangGraph). Scores: `results/agent.json`. Design, result and weak points:
+`docs/ASSISTANT.md`.
 
 - Routes: **Notices** (RAG with sources), **Records** (database), **Risk** (allowed roles only). It
-  can also ask one clarifying question, refuse politely, or combine two routes. LangGraph,
-  read-only tools.
+  can also ask one clarifying question, refuse politely, or combine two routes.
+- Tools are read-only and typed, and use the same functions as the API (`app/services.py`). User,
+  role and school come from the session. Code checks the role before any lookup.
+- Code checks numbers, dates and quotes before an answer is shown. The raw record is sent with it.
+- Parents who ask about risk are pointed to the class teacher, with no score or hint.
+- Test: 55 of 60 cases right, 0 data leaks, 0 permission violations.
 
 ## Design system: "The Living Register"
 
