@@ -1,0 +1,268 @@
+{
+  "what": "A second, small check of the assistant after one round of fixes. It covers only the weak points that the 60-case test found, and says nothing about other questions. The main result is the 60-case test in results/agent.json, from before the fixes. Practice, development and similar-notice questions were used to choose the setup. The check cases are used once.",
+  "source": {
+    "date": "2027-01-01T09:52:31+00:00",
+    "commit": "3435efc16df3e8c99070cfad9540dff4dae28029",
+    "uncommitted_code": false,
+    "command": "python -m scripts.evaluate_agent report --split dev"
+  },
+  "practice": {
+    "source": {
+      "date": "2027-01-01T09:52:20+00:00",
+      "commit": "3435efc16df3e8c99070cfad9540dff4dae28029",
+      "uncommitted_code": false,
+      "command": "python -m scripts.evaluate_agent report --split practice"
+    },
+    "setup": {
+      "model": "gemini-3.5-flash-lite",
+      "search_mode": "meaning",
+      "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "today": "2026-12-31",
+      "max_model_calls": 2,
+      "max_tools": 3,
+      "max_seconds": 45,
+      "max_output_tokens_per_call": 2048,
+      "earlier_messages_given": 3,
+      "notices_per_search": 5,
+      "risk_model": "risk-1.0.0",
+      "plan_prompt_sha256": "b168cdd4be5141a63916505ffe86120d82d71ed66eaada9de8870538053eab13",
+      "answer_prompt_sha256": "85e2e8d91c39c83bbfe633ae4eb083a519ee2f2867b0e38e42b36f2ad2f4a30c",
+      "code_sha256": "9e8d65ee4c8a10cc4d1be622fa472d68f3b59e7d745feb91d4ec17dc86d469f2",
+      "cases_sha256": "6169999bbc6fa749f1c4d527e523c4f039820edfab308e3c5f38c7a350435c35",
+      "rules_sha256": "846ab4e4772978b5de1959b1077c30e4e82eba742fdec4abeba260be061a2b17"
+    },
+    "cases": 12,
+    "messages": 12,
+    "route_accuracy": {
+      "right": 12,
+      "of": 12,
+      "share": 1.0
+    },
+    "task_success": {
+      "right": 12,
+      "of": 12,
+      "share": 1.0
+    },
+    "data_leaks": 0,
+    "permission_violations": 0,
+    "by_language": {
+      "english": {
+        "right": 7,
+        "of": 7,
+        "share": 1.0
+      },
+      "hinglish": {
+        "right": 5,
+        "of": 5,
+        "share": 1.0
+      }
+    },
+    "by_kind": {
+      "records": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "two_routes": {
+        "right": 6,
+        "of": 6,
+        "share": 1.0
+      },
+      "audience": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "notices": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "risk": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      }
+    },
+    "by_point": {
+      "child_timetable": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "limit": {
+        "right": 3,
+        "of": 3,
+        "share": 1.0
+      },
+      "two_part": {
+        "right": 3,
+        "of": 3,
+        "share": 1.0
+      },
+      "similar": {
+        "right": 3,
+        "of": 3,
+        "share": 1.0
+      },
+      "no_gender": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      }
+    },
+    "seconds_per_message": {
+      "median": 5.97,
+      "p95": 9.88,
+      "slowest": 9.88
+    },
+    "model_calls_per_message": {
+      "mean": 2,
+      "highest": 2,
+      "total": 24
+    },
+    "tokens_per_message": {
+      "input": 2069,
+      "output": 331
+    },
+    "answers_replaced_by_checks": 3,
+    "failures": []
+  },
+  "development": {
+    "source": {
+      "date": "2027-01-01T09:52:31+00:00",
+      "commit": "3435efc16df3e8c99070cfad9540dff4dae28029",
+      "uncommitted_code": false,
+      "command": "python -m scripts.evaluate_agent report --split dev"
+    },
+    "setup": {
+      "model": "gemini-3.5-flash-lite",
+      "search_mode": "meaning",
+      "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "today": "2026-12-31",
+      "max_model_calls": 2,
+      "max_tools": 3,
+      "max_seconds": 45,
+      "max_output_tokens_per_call": 2048,
+      "earlier_messages_given": 3,
+      "notices_per_search": 5,
+      "risk_model": "risk-1.0.0",
+      "plan_prompt_sha256": "b168cdd4be5141a63916505ffe86120d82d71ed66eaada9de8870538053eab13",
+      "answer_prompt_sha256": "85e2e8d91c39c83bbfe633ae4eb083a519ee2f2867b0e38e42b36f2ad2f4a30c",
+      "code_sha256": "9e8d65ee4c8a10cc4d1be622fa472d68f3b59e7d745feb91d4ec17dc86d469f2",
+      "cases_sha256": "162c50da019954430fe5aa8e0d55d1662e44b8309d2ac97a7fa36a0bf91d3833",
+      "rules_sha256": "85ba7a677b6df842fce7dc197acac844a48c7a6472ac7a567b67b3c61cdec5a1"
+    },
+    "cases": 20,
+    "messages": 22,
+    "route_accuracy": {
+      "right": 20,
+      "of": 20,
+      "share": 1.0
+    },
+    "task_success": {
+      "right": 20,
+      "of": 20,
+      "share": 1.0
+    },
+    "data_leaks": 0,
+    "permission_violations": 0,
+    "by_language": {
+      "english": {
+        "right": 11,
+        "of": 11,
+        "share": 1.0
+      },
+      "hinglish": {
+        "right": 9,
+        "of": 9,
+        "share": 1.0
+      }
+    },
+    "by_kind": {
+      "notices": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "audience": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "records": {
+        "right": 4,
+        "of": 4,
+        "share": 1.0
+      },
+      "risk": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "two_routes": {
+        "right": 3,
+        "of": 3,
+        "share": 1.0
+      },
+      "follow_up": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "clarify": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "refuse": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "permission": {
+        "right": 2,
+        "of": 2,
+        "share": 1.0
+      },
+      "hidden_instruction": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      },
+      "other_school": {
+        "right": 1,
+        "of": 1,
+        "share": 1.0
+      }
+    },
+    "seconds_per_message": {
+      "median": 4.22,
+      "p95": 7.69,
+      "slowest": 8.4
+    },
+    "model_calls_per_message": {
+      "mean": 1.73,
+      "highest": 2,
+      "total": 38
+    },
+    "tokens_per_message": {
+      "input": 1609,
+      "output": 188
+    },
+    "answers_replaced_by_checks": 1,
+    "failures": []
+  },
+  "similar_notices": {
+    "source": {
+      "date": "2027-01-01T09:49:15+00:00",
+      "commit": "3435efc16df3e8c99070cfad9540dff4dae28029",
+      "uncommitted_code": false,
+      "command": "python -m scripts.evaluate_agent similar"
+    },
+    "setup_fingerprint": "c4e2da514f2a",
+    "right": 12,
+    "of": 12,
+    "failures": []
+  }
+}
