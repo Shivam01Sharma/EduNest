@@ -192,7 +192,7 @@ def write(state: State, runtime: Runtime[Run]) -> State:
         }
         values = writing.values(run.question, found, hits, run.history[-HISTORY:], **about)
         draft = _call(run, writing.prompt, run.models.writer, values)
-    done = writing.finish(draft, found, hits, made.language)
+    done = writing.finish(draft, found, hits, made.language, run.question)
     if run.ctx.user.role is Role.parent and RISK_TALK.search(done.text):
         return _stop(made, "refuse", "risk_for_parent") | {"note": "risk talk for a parent"}
     return {
