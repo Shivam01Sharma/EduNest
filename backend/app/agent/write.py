@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from app.agent import replies
 from app.agent.checks import (
+    HIDDEN,
     denies_records,
     limit_in,
     opens_with_verdict,
@@ -137,6 +138,15 @@ def records_for(found: list[Result]) -> list[dict]:
     ]
 
 
+def readable(data):
+    """A record in words the model may repeat: "flagged: no" and "max marks", and no row ids."""
+    if isinstance(data, dict):
+        return {k.replace("_", " "): readable(v) for k, v in data.items() if k not in HIDDEN}
+    if isinstance(data, list):
+        return [readable(item) for item in data]
+    return {True: "yes", False: "no"}[data] if isinstance(data, bool) else data
+
+
 def values(
     question: str, found: list[Result], hits: list[Hit], history: list[dict], **about
 ) -> dict:
@@ -151,7 +161,8 @@ def values(
     ]
     asked = [message["question"] for message in history]
     return {
-        "records": json.dumps(records_for(found), ensure_ascii=False, default=str) or "none",
+        "records": json.dumps(readable(records_for(found)), ensure_ascii=False, default=str)
+        or "none",
         "notices": json.dumps(notices, ensure_ascii=False, indent=1) if notices else "none",
         "history": json.dumps(asked, ensure_ascii=False) if asked else "none",
         "question": question,
