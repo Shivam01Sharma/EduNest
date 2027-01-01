@@ -15,6 +15,8 @@ import time
 
 DATABASE = "edunest_web_test"
 os.environ |= {"PG_DATABASE": DATABASE, "EDUNEST_ENV": "test", "GEMINI_API_KEY": ""}
+# The one in scripts.testdb, which can be imported only after this.
+os.environ["DEMO_PASSWORD"] = "demo-password-for-tests"  # noqa: S105
 
 import uvicorn
 
