@@ -12,9 +12,11 @@ Read `docs/SPEC.md` for product and technical details.
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
 | 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
-| 6 to 9 | Not started |
+| 6 Web app | In progress: Landing, Ask and Early Bell wait for the owner's design approval. Then Admin and Parent pages |
+| 7 to 9 | Not started |
 
-All checks: 975 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01).
+All checks: 1,188 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
+6 unit and 9 browser tests.
 
 ## Commands
 
@@ -67,6 +69,18 @@ uv run python -m search.evaluate               # final test; refuses a second ru
 uv run python -m search.export                 # ONNX copy of the chosen model in models/
 ```
 
+Website, from `web/`. Memory is low: do not run the dev server, a build and the tests together.
+
+```
+npm install
+npm run dev                                    # http://localhost:3000, needs the API on port 8000
+npm run lint ; npm run types ; npm run unit
+npm run build ; npm run e2e                    # browser tests in Edge; they start their own test API
+```
+
+The browser tests use `scripts.web_testapi`: the real API on database `edunest_web_test`, with a fake
+model. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
+
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
 Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
 `lotus-lake.example` or `banyan-hill.example`. Password: `DEMO_PASSWORD` in `.env`.
@@ -84,7 +98,7 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
 - `backend/app/agent` LangGraph assistant; `backend/app/services.py` reads shared with the API;
   `backend/scripts/agent_*.py` its cases and marking
 - `evals/` questions, judge sample, test setup; `evals/progress/` saved work (not in Git)
-- Created when its phase starts: `web/` website
+- `web/app` pages, `web/components`, `web/lib` helpers, `web/content` saved answers, `web/tests`
 
 ## Rules
 
@@ -122,6 +136,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   stays until the owner approves deleting it. Sources: EnterpriseDB 16.15-1 binaries zip and
   conda-forge `pgvector-0.8.6-h2466b09_0.conda`, SHA-256
   `5730998991a2b7349c4253ed7881f339bd43d005949b655edc616cca8caf21dd`.
+- Also works: Next.js 16.5.3 with Turbopack, Tailwind 4.3.5, Playwright 1.66.1 with the installed Edge.
+  TypeScript stays at 5.9 and ESLint at 9, which the Next.js lint rules support.
 - Also works: onnxruntime 1.32.0, onnx 1.24.0. Training the search model needs too much memory here.
 - Missing: Docker and WSL.
 - `docker-compose.yml` has not been run yet, because Docker is not installed.
