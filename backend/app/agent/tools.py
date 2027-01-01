@@ -155,19 +155,21 @@ def find_student(ctx: Context, need: Need) -> dict | None:
     return _person(fits[0], classes) if fits else None
 
 
-def find_class(ctx: Context, need: Need) -> dict | None:
+def find_class(ctx: Context, need: Need) -> tuple[dict | None, dict | None]:
+    """The class, and the student it was found through, if the user asked about a student."""
     classes, wanted = _classes(ctx), _wanted_class(need.class_name)
+    student = None
     if need.student or (ctx.user.role is Role.parent and not wanted):
         student = find_student(ctx, need)
-        wanted = student["class_name"] if student else None
-        if wanted is None:
-            return None
+        if student is None:
+            return None, None
+        wanted = student["class_name"]
     if wanted is None:
         if len(classes) != 1:
             raise AskBack("which_class", list(classes.values()))
         wanted = next(iter(classes.values()))
     ids = [class_id for class_id, name in classes.items() if name == wanted]
-    return {"class_id": ids[0], "class_name": wanted} if ids else None
+    return ({"class_id": ids[0], "class_name": wanted} if ids else None), student
 
 
 def _time(value: dt.time) -> str:
@@ -255,7 +257,7 @@ def _extremes(exam: str, rows: list[dict]) -> dict:
 
 
 def timetable(ctx: Context, need: Need) -> Result:
-    found = find_class(ctx, need)
+    found, student = find_class(ctx, need)
     if found is None:
         return Result("timetable", {}, {}, "no_student" if need.student else "no_class")
     subject = _subject(ctx, need.subject)
@@ -273,13 +275,15 @@ def timetable(ctx: Context, need: Need) -> Result:
         if (not need.weekday or DAYS[slot.weekday - 1] == need.weekday)
         and (subject is None or slot.subject_id == subject[0])
     ]
+    # With the child's name, the lessons are plainly that child's lessons.
+    data = ({"student": student} if student else {}) | {"class": found}
     if not lessons:
-        return Result("timetable", args, {"class": found}, "no_records")
-    return Result("timetable", args, {"class": found, "lessons": lessons})
+        return Result("timetable", args, data, "no_records")
+    return Result("timetable", args, data | {"lessons": lessons})
 
 
 def class_attendance(ctx: Context, need: Need) -> Result:
-    found = find_class(ctx, need)
+    found, _ = find_class(ctx, need)
     if found is None:
         return Result("class_attendance", {}, {}, "no_class")
     start, end = dates(need, ctx.today)
@@ -332,7 +336,7 @@ def student_risk(ctx: Context, need: Need) -> Result:
 
 
 def class_risk(ctx: Context, need: Need) -> Result:
-    found = find_class(ctx, need)
+    found, _ = find_class(ctx, need)
     if found is None:
         return Result("class_risk", {}, {}, "no_class")
     args = {"class_id": found["class_id"]}
