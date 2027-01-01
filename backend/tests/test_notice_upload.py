@@ -112,3 +112,30 @@ def test_cannot_replace_the_other_schools_notice(client_for, value, school_ids):
     )
     response = upload(client_for("admin", A), "a.txt", b"We replace yours.", replaces_id=other)
     assert response.status_code == 404
+
+
+def status_of(client, notice_id: int) -> dict:
+    rows = {row["notice_id"]: row for row in client.get("/api/notices/index").json()}
+    return rows[notice_id]
+
+
+def test_index_status(client_for, value, column, school_ids):
+    admin = client_for("admin")
+    rows = admin.get("/api/notices/index").json()
+    own = column("SELECT id FROM notices WHERE school_id = %s", school_ids[A])
+    assert sorted(row["notice_id"] for row in rows) == sorted(own)
+    assert all(row["parts"] > 0 for row in rows)
+    for login in ("teacher1", "parent1"):
+        assert client_for(login).get("/api/notices/index").status_code == 403
+
+    old = admin.post("/api/notices/upload", data=FORM, files={"file": ("a.txt", b"Kites at 4.")})
+    old_id = old.json()["id"]
+    assert status_of(admin, old_id) == {"notice_id": old_id, "parts": 1, "replaced_by": None}
+    form = FORM | {"replaces_id": old_id}
+    new = admin.post("/api/notices/upload", data=form, files={"file": ("b.txt", b"Kites at 5.")})
+    new_id = new.json()["id"]
+    assert status_of(admin, old_id)["replaced_by"] == new_id
+    assert admin.delete(f"/api/notices/{new_id}").status_code == 204
+    assert status_of(admin, old_id)["replaced_by"] is None
+    assert admin.delete(f"/api/notices/{old_id}").status_code == 204
+    assert value("SELECT count(*) FROM notice_chunks WHERE notice_id = %s", old_id) == 0

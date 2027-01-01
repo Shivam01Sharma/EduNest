@@ -165,6 +165,12 @@ class NoticeOut(Out):
     is_demo: bool
 
 
+class NoticeIndexOut(Out):
+    notice_id: int
+    parts: int = Field(description="Searchable parts. 0 means that answers cannot use it")
+    replaced_by: int | None = Field(description="Answers leave out a replaced notice")
+
+
 class NoticeIn(In):
     title: text(200)
     body: text(20000)

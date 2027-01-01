@@ -3,8 +3,8 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from langchain_core.embeddings import Embeddings
 from pydantic import ValidationError
-from sqlalchemy import insert, select
-from sqlalchemy.orm import Session
+from sqlalchemy import func, insert, select
+from sqlalchemy.orm import Session, aliased
 
 from app import scope
 from app.clock import school_today
@@ -12,7 +12,7 @@ from app.models import Audience, Notice, NoticeChunk, School, SchoolClass
 from app.rag.documents import MAX_BYTES, BadDocument, read_document
 from app.rag.embedding import get_embedder
 from app.rag.index import chunk_rows
-from app.schemas import NoticeIn, NoticeOut
+from app.schemas import NoticeIn, NoticeIndexOut, NoticeOut
 from app.security import AdminUser, CurrentUser, Db, Identity
 
 router = APIRouter(prefix="/notices", tags=["notices"])
@@ -23,6 +23,27 @@ Embedder = Annotated[Embeddings, Depends(get_embedder)]
 def list_notices(user: CurrentUser, db: Db):
     query = scope.notices(user).order_by(Notice.published_on.desc(), Notice.id.desc())
     return db.scalars(query).all()
+
+
+@router.get("/index", response_model=list[NoticeIndexOut])
+def index_status(user: AdminUser, db: Db):
+    """What the assistant can find of each notice."""
+    newer = aliased(Notice)
+    return db.execute(
+        select(
+            Notice.id.label("notice_id"),
+            func.count(NoticeChunk.id).label("parts"),
+            newer.id.label("replaced_by"),
+        )
+        .outerjoin(
+            NoticeChunk,
+            (NoticeChunk.school_id == Notice.school_id) & (NoticeChunk.notice_id == Notice.id),
+        )
+        .outerjoin(newer, (newer.school_id == Notice.school_id) & (newer.replaces_id == Notice.id))
+        .where(Notice.school_id == user.school_id)
+        .group_by(Notice.id, newer.id)
+        .order_by(Notice.id)
+    ).all()
 
 
 @router.get("/{notice_id}", response_model=NoticeOut)
