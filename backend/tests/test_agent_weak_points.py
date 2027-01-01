@@ -5,7 +5,7 @@ import pytest
 
 from app.agent.checks import denies_records, without_gender
 from app.agent.replies import TEXTS
-from app.agent.write import Comparison, compared, other_people
+from app.agent.write import Comparison, compared, other_people, readable
 from tests.agent_fakes import draft, need, plan, quoting
 from tests.conftest import B
 
@@ -238,3 +238,17 @@ def test_a_gender_of_an_unclear_person_falls_back_to_the_record(ask):
         "teacher1", plan(need("class_risk", class_name="9-A")), draft("He is.", notices=False)
     )
     assert "students of Class 9-A are flagged" in done["answer"]
+
+
+# 5. No database words in an answer
+
+
+def test_the_model_sees_words_and_no_ids(ask):
+    data = [{"student": {"student_id": 7, "name": "Mira"}, "flagged": False, "max_marks": 40}]
+    assert readable(data) == [{"student": {"name": "Mira"}, "flagged": "no", "max marks": 40}]
+    wish = need("student_risk", student="Dev Thakur")
+    done = ask("teacher1", plan(wish), draft("Here.", notices=False))
+    sent = done["seen"][1]
+    assert '"flagged": "' in sent
+    assert "student_id" not in sent
+    assert done["tools"][0]["result"]["flagged"] in (True, False)  # the log keeps the raw record
