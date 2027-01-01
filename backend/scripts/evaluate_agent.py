@@ -1,13 +1,18 @@
-"""Run the assistant on evals/agent_cases.jsonl and mark it.
+"""Run the assistant on its cases and mark it.
 
-    python -m scripts.evaluate_agent run --split dev      Gemini answers; progress is saved
-    python -m scripts.evaluate_agent report --split dev   mark, print and write results/agent.json
-    python -m scripts.evaluate_agent similar              12 more development questions, see below
+    python -m scripts.evaluate_agent run --split practice      Gemini answers; progress is saved
+    python -m scripts.evaluate_agent report --split practice   mark, print and write the result
+    python -m scripts.evaluate_agent similar                   12 more questions, see below
+
+Splits: dev and test are in evals/agent_cases.jsonl. practice and check are in
+evals/agent_weak_cases.jsonl and cover only the weak points that the test found. The test was used
+once, and its result in results/agent.json is the main one. It cannot run again with this changed
+assistant. Everything measured since then goes to results/agent_weak_points.json.
 
 Needs the seeded development database. Every message is saved when it is done, so a stopped run
 continues where it was and a finished answer is never asked for again. A provider error is not
-saved as a result. The 60 test cases need --approved, committed code, and one fixed setup, which
-the first run writes to evals/agent_test_run.json. After that a changed setup is refused.
+saved as a result. The check cases, like the test cases before, need --approved, committed code, and
+one fixed setup, which the first run writes to evals/. After that a changed setup is refused.
 
 "similar" uses evals/agent_similar.jsonl. In half of the questions the right notice is hidden from
 the user while a similar one is visible: the answer must be "not found". In the other half the user
@@ -35,15 +40,23 @@ from app.rag.embedding import EMBEDDER_REVISION, get_embedder
 from scripts import evaluate_rag as rag
 from scripts.agent_cases import CASES, TODAY, connect, filled, load
 from scripts.agent_marking import mark
+from scripts.agent_weak import CASES as WEAK_CASES
+from scripts.agent_weak import RULES as WEAK_RULES
+from scripts.agent_weak import load as load_weak
+from scripts.agent_weak import mark_weak
 
-RESULT = ROOT / "results" / "agent.json"
-TEST_RUN = ROOT / "evals" / "agent_test_run.json"
+RESULT = ROOT / "results" / "agent_weak_points.json"
+ONCE = {
+    "check": ROOT / "evals" / "agent_weak_run.json",
+}
 SIMILAR = ROOT / "evals" / "agent_similar.jsonl"
 RULES = ROOT / "evals" / "agent_rules.md"
-PARTS = ("development", "similar_notices", "test")
+PARTS = ("practice", "development", "similar_notices", "check")
 WHAT = (
-    "The assistant on fictional demo schools. Development cases and similar notices were used to "
-    "choose the setup. The test cases are used once, with the final setup."
+    "A second, small check of the assistant after one round of fixes. It covers only the weak "
+    "points that the 60-case test found, and says nothing about other questions. The main result "
+    "is the 60-case test in results/agent.json, from before the fixes. Practice, development and "
+    "similar-notice questions were used to choose the setup. The check cases are used once."
 )
 CODE = ("app/agent/*.py", "app/rag/*.py", "app/scope.py", "app/services.py", "app/risk.py")
 rag.WORKERS = 2  # little memory, and a free quota per minute
@@ -53,8 +66,12 @@ def _sha256(*contents: bytes) -> str:
     return hashlib.sha256(b"\0".join(c.replace(b"\r\n", b"\n") for c in contents)).hexdigest()
 
 
-def setup() -> dict:
-    """Everything that can change an answer."""
+def files_of(split: str) -> tuple:
+    return (WEAK_CASES, WEAK_RULES) if split in ("practice", "check") else (CASES, RULES)
+
+
+def setup(split: str = "dev") -> dict:
+    """Everything that can change an answer or its mark."""
     backend = ROOT / "backend"
     files = sorted(path for pattern in CODE for path in backend.glob(pattern))
     settings = get_settings()
@@ -73,34 +90,39 @@ def setup() -> dict:
         "plan_prompt_sha256": _sha256(plan.SYSTEM.encode()),
         "answer_prompt_sha256": _sha256(write.SYSTEM.encode()),
         "code_sha256": _sha256(*(path.read_bytes() for path in files)),
-        "cases_sha256": _sha256(CASES.read_bytes()),
-        "rules_sha256": _sha256(RULES.read_bytes()),
+        "cases_sha256": _sha256(files_of(split)[0].read_bytes()),
+        "rules_sha256": _sha256(files_of(split)[1].read_bytes()),
     }
 
 
-def fingerprint() -> str:
-    return _sha256(json.dumps(setup(), sort_keys=True).encode())[:12]
+def fingerprint(split: str = "dev") -> str:
+    return _sha256(json.dumps(setup(split), sort_keys=True).encode())[:12]
+
+
+def cases_of(split: str) -> list[dict]:
+    return load_weak(split) if split in ("practice", "check") else load(split)
 
 
 def progress(split: str):
-    return rag.PROGRESS / f"agent-{split}-{fingerprint()}.jsonl"
+    return rag.PROGRESS / f"agent-{split}-{fingerprint(split)}.jsonl"
 
 
-def allow_test(approved: bool) -> None:
-    if TEST_RUN.exists():
-        if json.loads(TEST_RUN.read_text(encoding="utf-8"))["setup"] != setup():
-            sys.exit("The test cases were already used with another setup. Refusing.")
+def allow_once(split: str, approved: bool) -> None:
+    path = ONCE[split]
+    if path.exists():
+        if json.loads(path.read_text(encoding="utf-8"))["setup"] != setup(split):
+            sys.exit(f"The {split} cases were already used with another setup. Refusing.")
         return
     if not approved:
-        sys.exit("The test cases run once, after the owner approves. Then add --approved.")
+        sys.exit(f"The {split} cases run once, after the owner approves. Then add --approved.")
     if rag.git("status", "--porcelain", "--", "backend", "evals"):
-        sys.exit("Commit all changes before using the test cases.")
+        sys.exit(f"Commit all changes before using the {split} cases.")
     started = {
         "started": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "commit": rag.git("rev-parse", "HEAD"),
-        "setup": setup(),
+        "setup": setup(split),
     }
-    rag.write(TEST_RUN, started)
+    rag.write(path, started)
 
 
 def run_case(case: dict, models: Models, saved: dict, keep: Callable[[dict], None]) -> bool:
@@ -127,7 +149,7 @@ def run_case(case: dict, models: Models, saved: dict, keep: Callable[[dict], Non
 
 
 def run(split: str, models: Models | None = None) -> None:
-    cases, path = load(split), progress(split)
+    cases, path = cases_of(split), progress(split)
     with connect() as conn:
         if any(filled(conn, case) != case for case in cases):
             sys.exit("The cases do not match this database. Run: python -m app.seed --reset")
@@ -163,13 +185,14 @@ def _passed(row: dict) -> bool:
 def scores(split: str) -> dict:
     """Marks every case from the saved log and the database."""
     saved, rows = rag.read(progress(split)), []
+    marking = mark_weak if split in ("practice", "check") else mark
     with connect() as conn:
-        for case in load(split):
+        for case in cases_of(split):
             keys = [f"{case['id']}#{n}" for n in range(1, len(case["turns"]) + 1)]
             if any(key not in saved for key in keys):
                 sys.exit(f"{case['id']} has no result yet. Run it first.")
             turns = [saved[key] for key in keys]
-            rows.append({"case": case, "turns": turns, "marks": mark(conn, case, turns)})
+            rows.append({"case": case, "turns": turns, "marks": marking(conn, case, turns)})
     turns = [turn for row in rows for turn in row["turns"]]
     seconds = sorted(turn["seconds"] for turn in turns)
     calls = [turn["calls"] for turn in turns]
@@ -181,7 +204,11 @@ def scores(split: str) -> dict:
         "data_leaks": sum(len(row["marks"]["data_leaks"]) for row in rows),
         "permission_violations": sum(len(row["marks"]["permission_violations"]) for row in rows),
         "by_language": groups(rows, "language"),
-        "by_kind": groups(rows, "kind"),
+        **{
+            f"by_{name}": groups(rows, name)
+            for name in ("kind", "point")
+            if name in rows[0]["case"]
+        },
         "seconds_per_message": {
             "median": round(statistics.median(seconds), 2),
             "p95": round(seconds[min(len(seconds) - 1, int(0.95 * len(seconds)))], 2),
@@ -256,22 +283,22 @@ def add_result(name: str, command: str, part: dict) -> None:
 
 
 def report(split: str) -> None:
-    name = {"dev": "development", "test": "test"}[split]
+    name = {"dev": "development"}.get(split, split)
     part = scores(split)
-    add_result(name, f"report --split {split}", {"setup": setup(), **part})
+    add_result(name, f"report --split {split}", {"setup": setup(split), **part})
     print(json.dumps(part, indent=1, ensure_ascii=False))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=["run", "report", "similar"])
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--approved", action="store_true", help="the owner approved the test run")
+    parser.add_argument("--split", choices=["practice", "dev", "check"], default="practice")
+    parser.add_argument("--approved", action="store_true", help="the owner approved the single run")
     args = parser.parse_args()
     if args.step == "similar":
         return similar()
-    if args.split == "test":
-        allow_test(args.approved)
+    if args.split in ONCE:
+        allow_once(args.split, args.approved)
     (run if args.step == "run" else report)(args.split)
 
 
