@@ -2,10 +2,10 @@ import "server-only";
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import type { Me, Role, School } from "./types";
+import type { Me, Role, School, Wall, WallAnswer } from "./types";
 
 export const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 export const SESSION = "edunest_session";
@@ -46,4 +46,38 @@ export function demoPassword(): string {
   const line = readFileSync(file, "utf8").match(/^DEMO_PASSWORD=(.*)$/m);
   if (!line?.[1]) throw new Error("DEMO_PASSWORD is not set");
   return line[1].trim().replace(/^(["'])(.*)\1$/, "$2");
+}
+
+/** True if the request comes from a page of this site. */
+export function sameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  return Boolean(origin) && URL.parse(origin!)?.host === request.headers.get("host");
+}
+
+/** The visitor's address, for the API's request limit. The last one was added nearest to us. */
+function visitor(given: Headers): Record<string, string> {
+  const address = given.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return address ? { "x-forwarded-for": address } : {};
+}
+
+/** Ask the public Wall. No cookie is sent, so a visitor's own login plays no part. */
+export async function askWall(route: string, method = "GET"): Promise<Response> {
+  return fetch(`${API_URL}/api/wall${route}`, {
+    method,
+    headers: visitor(await headers()),
+    cache: "no-store",
+  });
+}
+
+/** What the page shows first, or null if the demo schools do not answer. */
+export async function openWall(): Promise<{ wall: Wall; first: WallAnswer | null } | null> {
+  try {
+    const page = await askWall("");
+    if (!page.ok) return null;
+    const wall = (await page.json()) as Wall;
+    const answer = await askWall(`/questions/${wall.questions[0]!.key}`);
+    return { wall, first: answer.ok ? ((await answer.json()) as WallAnswer) : null };
+  } catch {
+    return null;
+  }
 }
