@@ -12,11 +12,11 @@ Read `docs/SPEC.md` for product and technical details.
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
 | 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
-| 6 Web app | In progress: Landing, Ask and Early Bell wait for the owner's design approval. Then Admin and Parent pages |
+| 6 Web app | Part 6A done: Landing, Ask, Early Bell, Admin and Parent pages. The Wall and Proof are not built |
 | 7 to 9 | Not started |
 
-All checks: 1,188 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
-6 unit and 9 browser tests.
+All checks: 1,193 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
+8 unit and 13 browser tests.
 
 ## Commands
 
@@ -70,6 +70,7 @@ uv run python -m search.export                 # ONNX copy of the chosen model i
 ```
 
 Website, from `web/`. Memory is low: do not run the dev server, a build and the tests together.
+On battery the laptop is slower and browser tests can run out of time; plug it in and run them alone.
 
 ```
 npm install
