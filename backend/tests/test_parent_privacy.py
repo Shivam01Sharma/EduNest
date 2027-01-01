@@ -42,6 +42,7 @@ def test_no_route_gives_a_parent_risk_information(client_for):
         "class_id": child["class_id"],
         "notice_id": parent.get("/api/notices").json()[0]["id"],
         "chat_id": 0,
+        "key": "attendance",  # the public Wall
     }
     routes = get_routes()
     assert set(routes) >= STAFF
