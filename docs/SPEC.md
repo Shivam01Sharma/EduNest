@@ -69,7 +69,7 @@ must reach the API through its own domain so that the cookie stays same-site.
 
 ## API
 
-All paths start with `/api` and need a login, except `POST /auth/login`. `GET /health` is public.
+All paths start with `/api` and need a login, except `POST /auth/login` and `/wall`. `GET /health` is public.
 Interactive docs: `/docs`.
 
 | Method and path | Who |
@@ -89,6 +89,7 @@ Interactive docs: `/docs`.
 | POST `/notices`, POST `/notices/upload` (.txt or .pdf, 2 MB), DELETE `/notices/{id}` | admin |
 | POST `/ask` | all roles; answers from notices they may read |
 | POST `/assistant` (streamed events: route, tool, answer, sources, finish) | all roles, own scope |
+| GET `/wall`, GET `/wall/questions/{key}`, POST `/wall/attacks/{key}` (fixed lists only) | everyone, limited |
 | GET, DELETE `/chats`, `/chats/{id}` | each user, own chats only |
 | GET `/teacher-assignments` | admin, teacher (own) |
 | GET `/users`, `/parent-links` | admin |
@@ -186,10 +187,10 @@ Pages: Landing, Ask, Early Bell (teacher), Admin, Parent, The Wall, Proof.
 ## Website
 
 Code: `web/` (Next.js). Built so far: Landing, Ask, Early Bell, Overview, People,
-Classes, Notices (admin and parent) and Children (parent). The Wall and Proof come later.
+Classes, Notices (admin and parent), Children (parent), The Wall and Proof (both public).
 
 - Pages read the API on the server with the session cookie. The browser itself may call only
-  `/api/assistant`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
+  `/api/wall/...`, `/api/assistant`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
 - Demo login: the browser sends a role, and the server adds the password.
 - The landing sample holds four answers from the assistant's test run, copied unchanged by
   `scripts.web_sample`, which checks each quote against its notice.
@@ -198,6 +199,19 @@ Classes, Notices (admin and parent) and Children (parent). The Wall and Proof co
   because scores are not stored.
 - The ribbon has no Risk stop for parents. `test_parent_privacy.py` calls every GET route and the
   assistant as a parent and finds no risk information; a browser test checks the pages too.
+- **The Wall** (`backend/app/routers/wall.py`): one fixed question runs the real notice search in two
+  demo schools, with no language model. Five fixed attacks go from one school to the other: three
+  through the whole API with a normal login, two in PostgreSQL as the API's own role. Each shows the
+  real reply, and the same request from inside the other school to prove that the target exists. The
+  one write is always rolled back. An attack that is not stopped is reported as such, without its data.
+- The Wall allows 40 requests a minute for one visitor and 300 for all (`app/limits.py`, in memory,
+  per API process). The visitor's address comes from `X-Forwarded-For`, which a caller can invent
+  unless a trusted proxy sets it; the limit for all still holds. Set the proxy up in Phase 8.
+- **Proof** (`web/lib/results.ts`) reads `results/*.json` on every visit, or the folder in `RESULTS_DIR`.
+  A missing file or part shows "Not measured yet"; a damaged file is an error. 55 of 60 is the main
+  score; later checks stand apart. A failed case about risk is not quoted, because the page is public.
+- Every page is checked with axe (WCAG 2.2 AA and best practice) at 375 and 1440 px, light and dark,
+  and for width at 768 px too. Automated checks find only part of all accessibility problems.
 - A notice is indexed in the same step as it is saved, so there is no waiting queue. Its status is
   Indexed, Replaced (left out of answers) or Not indexed.
 
