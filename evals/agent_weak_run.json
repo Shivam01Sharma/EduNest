@@ -1,0 +1,22 @@
+{
+  "started": "2027-01-01T10:09:14+00:00",
+  "commit": "ca7937bb9857feb754ed3fee7f68849bcdbf00bb",
+  "setup": {
+    "model": "gemini-3.5-flash-lite",
+    "search_mode": "meaning",
+    "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "today": "2026-12-31",
+    "max_model_calls": 2,
+    "max_tools": 3,
+    "max_seconds": 45,
+    "max_output_tokens_per_call": 2048,
+    "earlier_messages_given": 3,
+    "notices_per_search": 5,
+    "risk_model": "risk-1.0.0",
+    "plan_prompt_sha256": "b168cdd4be5141a63916505ffe86120d82d71ed66eaada9de8870538053eab13",
+    "answer_prompt_sha256": "85e2e8d91c39c83bbfe633ae4eb083a519ee2f2867b0e38e42b36f2ad2f4a30c",
+    "code_sha256": "9e8d65ee4c8a10cc4d1be622fa472d68f3b59e7d745feb91d4ec17dc86d469f2",
+    "cases_sha256": "6169999bbc6fa749f1c4d527e523c4f039820edfab308e3c5f38c7a350435c35",
+    "rules_sha256": "846ab4e4772978b5de1959b1077c30e4e82eba742fdec4abeba260be061a2b17"
+  }
+}
