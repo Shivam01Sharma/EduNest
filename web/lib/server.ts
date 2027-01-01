@@ -3,9 +3,9 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import type { Me, School } from "./types";
+import type { Me, Role, School } from "./types";
 
 export const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 export const SESSION = "edunest_session";
@@ -31,6 +31,13 @@ export async function get<T>(route: string): Promise<T> {
 
 export const getMe = cache(() => get<Me>("/auth/me"));
 export const getSchool = cache(() => get<School>("/school"));
+
+/** Shows "no such page" to everyone else. The API refuses them too. */
+export async function only(...roles: Role[]): Promise<Me> {
+  const me = await getMe();
+  if (!roles.includes(me.role)) notFound();
+  return me;
+}
 
 /** Only code on the server calls this. In development the value comes from the project's .env. */
 export function demoPassword(): string {

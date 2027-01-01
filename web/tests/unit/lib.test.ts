@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { shortDate } from "../../lib/dates.ts";
 import { eventReader } from "../../lib/events.ts";
 import { cut } from "../../lib/highlight.ts";
+import { readers, weekdayToday } from "../../lib/school.ts";
 
 test("events survive being cut anywhere", () => {
   const stream = 'event: route\ndata: {"routes":["notices"]}\n\nevent: answer\ndata: {"text":"Haan. ₹50"}\n\n';
@@ -43,4 +44,14 @@ test("every saved quote is found in its notice", () => {
 test("days are shown in Indian time", () => {
   assert.equal(shortDate("2026-12-31T19:00:00+00:00"), "1 Jan 2027");
   assert.equal(shortDate("2026-12-18"), "18 Dec 2026");
+});
+
+test("the weekday is the one in India", () => {
+  assert.equal(weekdayToday(new Date("2027-01-03T19:00:00Z")), 1);
+  assert.equal(weekdayToday(new Date("2027-01-03T12:00:00Z")), 7);
+});
+
+test("readers of a notice are named", () => {
+  assert.equal(readers("all"), "Everyone");
+  assert.equal(readers("parents", "9-A"), "Parents of 9-A");
 });
