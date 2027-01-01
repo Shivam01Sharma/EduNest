@@ -12,11 +12,11 @@ Read `docs/SPEC.md` for product and technical details.
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
 | 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
-| 6 Web app | Part 6A done: Landing, Ask, Early Bell, Admin and Parent pages. The Wall and Proof are not built |
+| 6 Web app | Done: Landing, Ask, Early Bell, Admin and Parent pages, The Wall and Proof. See `docs/SPEC.md` |
 | 7 to 9 | Not started |
 
-All checks: 1,193 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
-8 unit and 13 browser tests.
+All checks: 1,212 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
+11 unit and 26 browser tests.
 
 ## Commands
 
@@ -80,7 +80,7 @@ npm run build ; npm run e2e                    # browser tests in Edge; they sta
 ```
 
 The browser tests use `scripts.web_testapi`: the real API on database `edunest_web_test`, with a fake
-model. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
+model. They also start the site without result files, on port 3011. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
 
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
 Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
@@ -119,6 +119,8 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   security as well as in code. A new table needs a policy with FORCE; the tests check this.
 - Demo schools, people and notices are fictional and labelled as demo data.
 - Risk scores are visible to admins and to teachers for their own classes, never to parents.
+- Public API addresses are listed in `tests/test_auth.py`. The Wall takes only its fixed questions and
+  attacks, never text from a visitor.
 - Secrets stay in `.env`. `.env.example` lists the names.
 - Test on real PostgreSQL, never SQLite. Commit in small steps. Ask before pushing.
 
