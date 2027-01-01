@@ -23,7 +23,7 @@ export function Page({
 
 export function Waiting({ title, doing }: { title: string; doing: string }) {
   return (
-    <Page title={title} intro={<p role="status" className="text-soft">{doing}</p>}>
+    <Page title={title} intro={<p role="status" data-testid="waiting" className="text-soft">{doing}</p>}>
       <div aria-hidden="true" className="mt-10 border-t border-ink">
         {[1, 2, 3, 4, 5].map((line) => (
           <div key={line} className="flex h-14 items-center border-b border-rule">
@@ -110,9 +110,9 @@ export function Register({
               >
                 {cell.text}
                 {at === 0 && (
-                  <dl className="mt-1 space-y-0.5 text-sm font-normal sm:hidden">
+                  <dl className="mt-1 flex flex-wrap gap-x-5 gap-y-0.5 text-sm font-normal sm:hidden">
                     {cells.slice(1).map((other, n) => (
-                      <div key={n} className="flex gap-2">
+                      <div key={n} className="flex min-w-0 gap-2">
                         <dt className="shrink-0 text-soft">{head[n + 1]}</dt>
                         <dd className={`min-w-0 break-words ${other.look ?? ""}`}>{other.text}</dd>
                       </div>
