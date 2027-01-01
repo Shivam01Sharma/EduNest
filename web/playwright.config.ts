@@ -12,6 +12,7 @@ export default defineConfig({
     baseURL: "http://localhost:3010",
     channel: process.env.BROWSER_CHANNEL ?? "msedge",
     trace: "retain-on-failure",
+    actionTimeout: 15_000,
   },
   webServer: [
     {
@@ -25,6 +26,13 @@ export default defineConfig({
       command: "npx next start -p 3010",
       url: "http://localhost:3010",
       env: { API_URL: "http://127.0.0.1:8010", DEMO_PASSWORD: "demo-password-for-tests" },
+      reuseExistingServer: false,
+    },
+    {
+      // The same site before anything has been measured, and with no API behind it.
+      command: "npx next start -p 3011",
+      url: "http://localhost:3011",
+      env: { API_URL: "http://127.0.0.1:9", RESULTS_DIR: "tests/no-results" },
       reuseExistingServer: false,
     },
   ],
