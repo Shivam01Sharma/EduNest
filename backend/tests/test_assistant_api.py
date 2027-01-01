@@ -31,7 +31,7 @@ def stream(client, question="How is Dev?", **more):
 
 
 ATTENDANCE = plan(need("attendance", student="Dev"))
-SAID = draft("Dev was there 92.1% of the time. He was absent 9 days.", notices=False)
+SAID = draft("Dev was there 92.1% of the time. Dev was absent 9 days.", notices=False)
 
 
 def test_events_and_memory(client_for, say):

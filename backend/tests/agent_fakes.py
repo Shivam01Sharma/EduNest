@@ -17,22 +17,35 @@ def plan(*needs, action="use_tools", language="english", refusal=None):
     return Plan(language=language, action=action, refusal=refusal, needs=list(needs))
 
 
-def draft(text, *quotes, about="it", notices=True):
+def draft(text, *quotes, about="it", notices=True, records="", comparison=None):
+    """notices=False: the text is the record part. A quote is (number, sentence, same thing)."""
     quotes = [
-        CheckedQuote(number=n, sentence=sentence, is_about=about, difference="", same_thing=same)
+        CheckedQuote(
+            number=n,
+            sentence=sentence,
+            is_about=about,
+            same_thing=same,
+            same_people=True,
+            gives_detail=True,
+        )
         for n, sentence, same in quotes
     ]
-    return Draft(quotes=quotes, notices_answer=notices, answer=text)
+    return Draft(
+        quotes=quotes,
+        comparison=comparison,
+        records_text=records if notices else text,
+        notices_text=text if notices else "",
+    )
 
 
-def quoting(title, sentence, text, same=True):
+def quoting(title, sentence, text, same=True, **parts):
     """A draft that quotes the notice with this title, whatever number it was given."""
 
     def reply(message):
         start = message.index("Notices (JSON data):\n") + len("Notices (JSON data):\n")
         notices = json.JSONDecoder().raw_decode(message[start:])[0]
         number = next((n["number"] for n in notices if n["title"] == title), 99)
-        return draft(text, (number, sentence, same))
+        return draft(text, (number, sentence, same), **parts)
 
     return reply
 

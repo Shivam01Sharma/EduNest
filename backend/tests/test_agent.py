@@ -221,9 +221,15 @@ QUERY = "Attendance needed for exams: students need how much attendance to sit t
 
 def test_two_routes_in_one_answer(ask):
     planned = plan(need("attendance", student="Krish"), need("search_notices", query=QUERY))
-    done = ask("parent32", planned, quoting(TITLE, RULE, "No, 74.6% is below 75 percent."))
+    done = ask(
+        "parent32",
+        planned,
+        quoting(
+            TITLE, RULE, "At least 75 percent is needed.", records="Krish's attendance is 74.6%."
+        ),
+    )
     assert done["routes"] == ["records", "notices"]
-    assert done["answer"] == "No, 74.6% is below 75 percent."
+    assert done["answer"] == "Krish's attendance is 74.6%. At least 75 percent is needed."
     assert done["sources"][0]["quote"] == RULE
     assert done["calls"] == 2
     assert done["events"][:3] == ["route", "tool", "tool"]
@@ -271,8 +277,15 @@ def test_what_was_asked_is_fixed_before_the_notices_are_read(ask):
 
 def test_the_record_is_kept_when_the_notice_part_fails(ask):
     planned = plan(need("attendance", student="Krish"), need("search_notices", query=QUERY))
-    done = ask("parent32", planned, quoting(TITLE, RULE, "Yes, enough.", same=False))
-    assert "74.6%" in done["answer"]
+    done = ask(
+        "parent32",
+        planned,
+        quoting(
+            TITLE, RULE, "75 percent is needed.", same=False, records="Krish's attendance is 74.6%."
+        ),
+    )
+    assert done["answer"].startswith("Krish's attendance is 74.6%. ")
+    assert "75" not in done["answer"]
     assert TEXTS["no_notice"][0] in done["answer"]
 
 
