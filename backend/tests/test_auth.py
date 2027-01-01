@@ -95,10 +95,20 @@ def test_deactivated_user_is_locked_out_at_once(client, truth):
         truth.execute("UPDATE users SET is_active = true WHERE email = %s", (email,))
 
 
-def test_every_endpoint_except_login_and_health_needs_a_login(client):
+# A new public address must be added here on purpose.
+PUBLIC = {
+    "/api/auth/login",
+    "/health",
+    "/api/wall",
+    "/api/wall/questions/{key}",
+    "/api/wall/attacks/{key}",
+}
+
+
+def test_every_endpoint_except_the_public_ones_needs_a_login(client):
     checked = 0
     for path, methods in app.openapi()["paths"].items():
-        if path in {"/api/auth/login", "/health"}:
+        if path in PUBLIC:
             continue
         url = path.replace("{class_id}", "1").replace("{student_id}", "1")
         url = url.replace("{notice_id}", "1")
