@@ -83,7 +83,9 @@ Interactive docs: `/docs`.
 | PUT `/results` | admin, teacher of that subject and class |
 | GET `/students/{id}/risk`, `/classes/{id}/risk` | admin, teacher (own classes) |
 | GET `/early-bell` (flagged students, reasons, attendance and marks trends) | admin, teacher (own classes) |
+| GET `/attendance/last-day` | admin, teacher (own classes) |
 | GET `/notices`, `/notices/{id}` | all roles, by audience |
+| GET `/notices/index` (searchable parts, and which notice replaces it) | admin |
 | POST `/notices`, POST `/notices/upload` (.txt or .pdf, 2 MB), DELETE `/notices/{id}` | admin |
 | POST `/ask` | all roles; answers from notices they may read |
 | POST `/assistant` (streamed events: route, tool, answer, sources, finish) | all roles, own scope |
@@ -183,17 +185,21 @@ Pages: Landing, Ask, Early Bell (teacher), Admin, Parent, The Wall, Proof.
 
 ## Website
 
-Code: `web/` (Next.js). Built so far: Landing, Ask, Early Bell.
+Code: `web/` (Next.js). Built so far: Landing, Ask, Early Bell, Overview, People,
+Classes, Notices (admin and parent) and Children (parent). The Wall and Proof come later.
 
 - Pages read the API on the server with the session cookie. The browser itself may call only
-  `/api/assistant` and `/api/notices/{id}`, through `web/app/api`, which also checks the origin.
+  `/api/assistant`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
 - Demo login: the browser sends a role, and the server adds the password.
 - The landing sample holds four answers from the assistant's test run, copied unchanged by
   `scripts.web_sample`, which checks each quote against its notice.
 - Early Bell trends: attendance compares the last three school weeks with the three before, marks
   the last two exams. A change under 5 points is "steady". The risk score itself has no trend,
   because scores are not stored.
-- The ribbon has no Risk stop for parents.
+- The ribbon has no Risk stop for parents. `test_parent_privacy.py` calls every GET route and the
+  assistant as a parent and finds no risk information; a browser test checks the pages too.
+- A notice is indexed in the same step as it is saved, so there is no waiting queue. Its status is
+  Indexed, Replaced (left out of answers) or Not indexed.
 
 ## Phases
 
