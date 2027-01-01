@@ -47,6 +47,14 @@ def test_numbers_match_the_records(client_for, truth):
         assert [p["percent"] for p in row["marks"]["points"]] == pytest.approx(exams, abs=0.06)
 
 
+def test_last_day_is_the_last_marked_day(client_for, value, school_ids):
+    day = value("SELECT max(day) FROM attendance WHERE school_id = %s", school_ids[B])
+    for login in ("teacher1", "admin"):
+        client = client_for(login, B)
+        assert client.get("/api/attendance/last-day").json() == {"day": day.isoformat()}
+        assert client.get("/api/early-bell").json()["last_school_day"] == day.isoformat()
+
+
 def test_parents_are_refused(client_for):
     for client in (client_for("parent1"), client_for("parent2", B)):
         response = client.get("/api/early-bell")

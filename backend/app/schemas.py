@@ -244,6 +244,10 @@ class TrendOut(BaseModel):
     change: float | None = Field(description="Percentage points")
 
 
+class LastDayOut(BaseModel):
+    day: dt.date | None = Field(description="Empty if nothing has been marked")
+
+
 class BellStudent(BaseModel):
     student_id: int
     full_name: str

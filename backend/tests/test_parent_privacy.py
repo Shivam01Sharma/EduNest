@@ -13,6 +13,7 @@ STAFF = {
     "/api/parent-links",
     "/api/teacher-assignments",
     "/api/early-bell",
+    "/api/attendance/last-day",
     "/api/notices/index",
     "/api/classes/{class_id}/students",
     "/api/classes/{class_id}/attendance",
