@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Bell as BellMark, Flag } from "@/components/icons";
 import { TrendBars } from "@/components/trend-bars";
 import { longDate } from "@/lib/dates";
-import { get, getMe } from "@/lib/server";
+import { get, only } from "@/lib/server";
 import type { Bell, BellStudent } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Early Bell" };
@@ -68,8 +67,7 @@ function Line({ student }: { student: BellStudent }) {
 }
 
 export default async function EarlyBell({ searchParams }: PageProps<"/early-bell">) {
-  const me = await getMe();
-  if (me.role === "parent") notFound();
+  await only("teacher", "admin");
   const [bell, { class: wanted }] = await Promise.all([get<Bell>("/early-bell"), searchParams]);
   const chosen = bell.classes.find((name) => name === wanted);
   const shown = bell.students.filter((student) => !chosen || student.class_name === chosen);
@@ -93,6 +91,9 @@ export default async function EarlyBell({ searchParams }: PageProps<"/early-bell
               {absent > 0 && `, when ${absent} of them ${absent === 1 ? "was" : "were"} absent`}.
             </>
           )}
+        </p>
+        <p className="mt-2 max-w-2xl text-soft">
+          The score is a model’s estimate from demo data, not a verdict.
         </p>
         {bell.classes.length > 1 && (
           <nav aria-label="Class" className="mt-6 flex flex-wrap gap-x-1 border-b border-ink">
