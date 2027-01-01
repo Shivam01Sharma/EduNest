@@ -6,6 +6,7 @@ test("a teacher checks the Early Bell and asks about a student", async ({ page }
   await expect(page).toHaveURL("/early-bell");
   const lines = page.getByRole("main").getByRole("listitem").filter({ has: page.getByRole("heading") });
   await expect(lines.first()).toContainText(/Flagged 0\.\d\d/);
+  await expect(page.getByText("not a verdict")).toBeVisible();
   const everyone = await lines.count();
   await expect(lines.first()).toContainText("Attendance by week");
   await expect(page.getByText("not proven for Indian schools")).toBeVisible();
