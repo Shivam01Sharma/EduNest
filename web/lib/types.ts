@@ -95,3 +95,27 @@ export type Bell = {
   model_version: string | null;
   students: BellStudent[];
 };
+
+export type WallNotice = {
+  title: string;
+  published_on: string;
+  sentences: { text: string; differs: boolean }[];
+};
+export type WallAnswer = { question: string; home: WallNotice | null; other: WallNotice | null };
+export type WallAttack = { key: string; title: string; idea: string; layer: "API" | "Database" };
+export type Wall = {
+  home: School;
+  other: School;
+  questions: { key: string; text: string }[];
+  attacks: WallAttack[];
+};
+export type WallResult = {
+  key: string;
+  blocked: boolean;
+  asked_by: string;
+  sent: string;
+  status: number | null;
+  reply: string;
+  meaning: string;
+  control: { asked_by: string; result: string };
+};
