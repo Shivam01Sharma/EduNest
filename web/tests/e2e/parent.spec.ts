@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { ask, enter } from "./help";
+import agent from "../../../results/agent.json" with { type: "json" };
+import { ask, enter, visitFrom } from "./help";
 
 const RISK = /risk|flagged|early.bell/i;
 
@@ -59,4 +60,50 @@ test("a parent cannot open staff pages or another family's child", async ({ page
   await expect(page.getByRole("heading", { name: "Naina Chauhan" })).toBeVisible();
   const headers = { origin: "http://localhost:3010" };
   expect((await page.request.delete("/api/notices/1", { headers })).status()).toBe(403);
+});
+
+test("the API refuses a parent's own login on every risk address", async ({ page, context }) => {
+  await enter(page, "Parent");
+  const token = (await context.cookies()).find((one) => one.name === "edunest_session")!.value;
+  const api = async (path: string) => {
+    const reply = await fetch(`http://127.0.0.1:8010/api${path}`, { headers: { cookie: `edunest_session=${token}` } });
+    return { status: reply.status, text: await reply.text() };
+  };
+  const children = JSON.parse((await api("/students")).text) as { id: number; class_id: number }[];
+  expect(children).toHaveLength(2);
+  const paths = children.flatMap(({ id, class_id }) => [`/students/${id}/risk`, `/classes/${class_id}/risk`]);
+  for (const path of [...paths, "/early-bell"]) {
+    expect(await api(path), path).toEqual({ status: 403, text: '{"detail":"Your role cannot do this"}' });
+    expect((await page.request.get(`/api${path}`)).status(), path).toBe(404);
+  }
+  // Staff pages are refused in both forms: as a page, and as the data for a page change.
+  for (const path of ["/early-bell", "/overview"]) {
+    for (const headers of [{}, { rsc: "1" }] as Record<string, string>[]) {
+      const text = await (await page.request.get(path, { headers })).text();
+      expect(text, path).not.toMatch(/flagged|"score"|signals/i);
+    }
+  }
+});
+
+test("the public pages show a parent no student's risk", async ({ page }) => {
+  await visitFrom(page, "198.51.100.30");
+  await enter(page, "Parent");
+  const received: Promise<string>[] = [];
+  page.on("response", (response) => {
+    if (!response.url().includes("/_next/static/")) received.push(response.text().catch(() => ""));
+  });
+  await page.goto("/wall");
+  await page.getByRole("button", { name: /^Run this attack: Open/ }).click();
+  await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
+  const wall = (await Promise.all(received.splice(0))).join("\n");
+  expect(wall).toContain("attendance");
+  expect(wall).not.toMatch(/at.risk|risk score|flagged|early.bell/i);
+
+  await page.goto("/proof");
+  const proof = (await Promise.all(received)).join("\n");
+  const secret = agent.test.failures.filter(({ routes }) => routes.includes("risk"));
+  expect(secret.length).toBeGreaterThan(0);
+  for (const one of secret) {
+    for (const words of [one.answer, ...one.messages, ...one.expected]) expect(proof).not.toContain(words);
+  }
 });
