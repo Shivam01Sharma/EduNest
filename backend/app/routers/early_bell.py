@@ -54,12 +54,19 @@ def marks_trend(exams: list[tuple[str, float]]) -> TrendOut:
     return trend(points, last[0] if len(last) == 2 else None, last[-1] if last else None)
 
 
-def _attendance(db: Session, user: Identity, ids: list[int]) -> dict[int, dict[dt.date, bool]]:
-    last = db.scalar(
+def _last_day(db: Session, user: Identity) -> dt.date | None:
+    """The last day marked for anyone this user may see, flagged or not."""
+    own = scope.students(user).with_only_columns(Student.id)
+    return db.scalar(
         select(func.max(Attendance.day)).where(
-            Attendance.school_id == user.school_id, Attendance.student_id.in_(ids)
+            Attendance.school_id == user.school_id, Attendance.student_id.in_(own)
         )
     )
+
+
+def _attendance(
+    db: Session, user: Identity, ids: list[int], last: dt.date | None
+) -> dict[int, dict[dt.date, bool]]:
     found: dict[int, dict[dt.date, bool]] = defaultdict(dict)
     if last is not None:
         rows = db.execute(
@@ -100,10 +107,10 @@ def early_bell(user: StaffUser, db: Db) -> BellOut:
     flagged = sorted((s for s in scores if s.flagged), key=lambda s: -s.score)
     ids = [score.student_id for score in flagged]
     students = {row.id: row for row in db.scalars(scope.students(user).where(Student.id.in_(ids)))}
-    attendance, exams = _attendance(db, user, ids), _exams(db, user, ids)
+    last_day = _last_day(db, user)
+    attendance, exams = _attendance(db, user, ids, last_day), _exams(db, user, ids)
     days = sorted({day for one in attendance.values() for day in one})
     weeks = sorted({day - dt.timedelta(days=day.weekday()) for day in days})[-WEEKS:]
-    last_day = days[-1] if days else None
     return BellOut(
         classes=list(names.values()),
         students_scored=len(scores),
