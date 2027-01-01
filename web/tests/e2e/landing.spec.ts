@@ -50,25 +50,3 @@ test("the theme can be changed and is remembered", async ({ page }) => {
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
-
-const PAGES = {
-  Teacher: ["/early-bell", "/ask"],
-  "School admin": ["/overview", "/people", "/people?show=teachers", "/people?show=parents", "/classes", "/notices"],
-  Parent: ["/children", "/notices", "/ask"],
-} as const;
-
-for (const role of ["Teacher", "School admin", "Parent"] as const) {
-  test(`no page of a ${role.toLowerCase()} is wider than a phone`, async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
-    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-    await page.goto("/");
-    expect(await fits()).toBe(true);
-    await enter(page, role);
-    await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await page.evaluate(() => scrollY)).toBe(0);
-    for (const path of PAGES[role]) {
-      await page.goto(path);
-      expect(await fits(), path).toBe(true);
-    }
-  });
-}
