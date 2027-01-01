@@ -7,8 +7,8 @@ import { Arrow } from "./icons";
 
 const DOORS: { role: Role; name: string; sees: string }[] = [
   { role: "teacher", name: "Teacher", sees: "Early Bell for classes 9‑A and 9‑B, and Ask" },
-  { role: "parent", name: "Parent", sees: "Ask about two children, in 9‑A and 10‑B" },
-  { role: "admin", name: "School admin", sees: "Ask and Early Bell for the whole school" },
+  { role: "parent", name: "Parent", sees: "Two children, in 9‑A and 10‑B" },
+  { role: "admin", name: "School admin", sees: "People, classes, notices and Early Bell for the whole school" },
 ];
 
 /** Three lines in the visitors' book. Works without JavaScript too. */
