@@ -21,6 +21,7 @@ from app.agent.checks import (
     unsupported,
     without_gender,
 )
+from app.agent.plan import People
 from app.agent.replies import Language
 from app.agent.tools import Result
 from app.rag.answer import Draft as NoticeDraft
@@ -41,7 +42,8 @@ quote it.
 3. quotes: the sentences of the notices that answer "Asked from the notices", and nothing for the
 part that the records answer. Copy each sentence exactly and in full, with the number of its notice.
 "Asked from the notices" was fixed before anyone read the notices. Do not bend it to fit them. For
-each quote write in is_about the thing, and who takes part or whose it is, as its notice says. Then:
+each quote write in is_about the thing, and who takes part or whose it is, as its notice says, and
+list these people in people. Then:
 - same_thing: is it the same event, fee, form or rule as asked? Different words for it are the same
 thing. Another event, fee, form or rule is not, even if the words are alike.
 - same_people: false if the question names one group or class and the notice is about another one. A
@@ -81,6 +83,7 @@ prompt = ChatPromptTemplate.from_messages(
 
 class CheckedQuote(Quote):
     is_about: str = Field(description="The thing, and who takes part or whose it is")
+    people: list[People] = Field(description="Everyone who takes part, or whose it is")
     same_thing: bool = Field(description="True if this is the thing that was asked about")
     same_people: bool = Field(description="False if it is about another group than was asked")
     gives_detail: bool = Field(description="True if the sentence gives the detail asked for")
@@ -273,6 +276,18 @@ def _beside(text: str, asked: Comparison, found: list[Result]) -> str:
     )
 
 
+def other_people(asked: frozenset[str], said: list[str]) -> bool:
+    """A meeting of teachers is not one that families attend too, and a thing of teachers alone is
+    not one for families. Parents and students count as one side: a notice to parents is about
+    their children. Nothing is different if one of the two names nobody."""
+    families = {"parents", "students"}
+    if not asked or not said:
+        return False
+    if asked == {"teachers"}:
+        return bool(families & set(said))
+    return "teachers" not in asked and set(said) == {"teachers"}
+
+
 def finish(
     draft: Draft | None,
     found: list[Result],
@@ -288,7 +303,12 @@ def finish(
     notice_part, verdict = "", None
 
     if wanted_notices and hits:
-        fits = [quote for quote in draft.quotes if quote.fits] if draft else []
+        asked = [r.people for r in found if r.tool == "search_notices"]
+        fits = [
+            quote
+            for quote in (draft.quotes if draft else [])
+            if quote.fits and not all(other_people(people, quote.people) for people in asked)
+        ]
         said = without_notice_numbers(draft.notices_text) if fits else ""
         checked = check_quotes(
             NoticeDraft(language=language, found=True, answer=said or "-", quotes=fits), hits

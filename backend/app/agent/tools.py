@@ -77,6 +77,7 @@ class Result:
     missing: str | None = None  # why nothing was found: a text in app/agent/replies.py
     hits: list[Hit] = field(default_factory=list)
     about: str = ""  # what the notices should tell, fixed before they are read
+    people: frozenset[str] = frozenset()  # whose thing it is, if the message says so
 
     @property
     def route(self) -> str:
@@ -372,7 +373,8 @@ def search_notices(ctx: Context, need: Need, question: str) -> Result:
     data = {"notices": found}
     args = {"query": query, "asked_about": need.asked_about}
     missing = None if hits else "no_notice"
-    return Result("search_notices", args, data, missing, hits, need.asked_about or query)
+    about, people = need.asked_about or query, frozenset(need.people)
+    return Result("search_notices", args, data, missing, hits, about, people)
 
 
 RECORD_TOOLS = {

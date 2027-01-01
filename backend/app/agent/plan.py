@@ -23,6 +23,7 @@ Tool = Literal[
     "class_risk",
 ]
 Weekday = Literal["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+People = Literal["teachers", "parents", "students"]
 When = Literal["today", "yesterday", "this_week", "last_week", "this_month", "last_month"]
 
 
@@ -32,6 +33,10 @@ class Need(BaseModel):
     asked_about: str | None = Field(
         None,
         description="search_notices only: the thing, whose it is or who takes part, and the detail",
+    )
+    people: list[People] = Field(
+        default_factory=list,
+        description="search_notices only: who takes part in the thing or whose it is, by its name",
     )
     student: str | None = Field(None, description="Student's name as given, without the class")
     class_name: str | None = Field(None, description="Class, for example 9-A")
@@ -73,6 +78,9 @@ for every role. Do not use results or attendance instead.
 3. Write query as a complete question in the language of the message, without names of students.
 Ask only about what the notices should tell. Write asked_about in English, for example "chess club,
 for class 7 students: last date to join". Say only what the message says about the people.
+Write in people who takes part in the thing asked about, or whose it is, if the message says so: a
+teachers' meeting has teachers, a parent-teacher meeting has parents and teachers, and for sports
+day nobody is named.
 4. A short message such as "and last month?" continues the earlier ones. Keep what it does not
 change: tool, student, class, subject, exam. If it asks something new about the same student, keep
 the student.
