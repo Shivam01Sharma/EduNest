@@ -111,6 +111,22 @@
   clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 50%, 100% 100%, 0 100%);
 }
 
+/* The wall between two schools: courses of brick. */
+@utility wall {
+  background-color: var(--brick);
+  background-image:
+    linear-gradient(var(--sheet) 1.5px, transparent 0), linear-gradient(90deg, var(--sheet) 1.5px, transparent 0),
+    linear-gradient(90deg, var(--sheet) 1.5px, transparent 0);
+  background-position:
+    0 0,
+    0 0,
+    0.625rem 0.5rem;
+  background-size:
+    100% 0.5rem,
+    1.25rem 1rem,
+    1.25rem 1rem;
+}
+
 dialog::backdrop {
   background: rgb(10 17 34 / 0.55);
 }
