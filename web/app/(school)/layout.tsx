@@ -2,31 +2,32 @@ import { signOut } from "@/app/actions";
 import { SchoolNav } from "@/components/school-nav";
 import { ThemeButton } from "@/components/theme-button";
 import { Wordmark } from "@/components/wordmark";
-import { PAGES } from "@/lib/roles";
+import { LOGINS, PAGES } from "@/lib/roles";
 import { getMe, getSchool } from "@/lib/server";
 
-const ROLE = { admin: "School admin", teacher: "Teacher", parent: "Parent" };
-
-/** The register's navy spine, with the page beside it. */
+/** The register's spine in the colour of this login, with the page beside it. */
 export default async function SchoolLayout({ children }: { children: React.ReactNode }) {
   const [me, school] = await Promise.all([getMe(), getSchool()]);
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_1fr]">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 bg-panel px-4 pt-2 text-on-panel lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start lg:overflow-y-auto lg:px-0 lg:py-6">
+    <div data-login={me.role} className="lg:grid lg:grid-cols-[15.5rem_1fr]">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 bg-spine px-4 pt-2 text-on-panel lg:sticky lg:top-0 lg:h-dvh lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start lg:overflow-y-auto lg:px-0 lg:py-6">
         <div className="lg:px-6">
           <Wordmark />
-          <p className="hidden text-sm leading-6 opacity-85 lg:mt-3 lg:block">{school.name}</p>
+          <p className="hidden text-sm leading-6 lg:mt-3 lg:block">{school.name}</p>
         </div>
         <div className="order-last w-full lg:order-none">
           <SchoolNav pages={PAGES[me.role]} />
         </div>
-        <div className="flex items-center gap-1 lg:mt-auto lg:flex-wrap lg:px-6">
+        <div className="flex items-center gap-1 lg:mx-6 lg:mt-auto lg:flex-wrap lg:border-t lg:border-on-panel/30 lg:pt-5">
           <p className="hidden w-full leading-6 lg:block">
+            <span className="mb-2 block w-fit rounded-sm bg-on-panel px-2 font-mono text-xs leading-6 font-medium text-navy">
+              {LOGINS[me.role]}
+            </span>
             {me.full_name}
-            <span className="block text-sm opacity-85">{ROLE[me.role]}, demo account</span>
+            <span className="block text-sm">Demo account</span>
           </p>
           <form action={signOut} className="lg:-ml-2">
-            <button className="min-h-11 px-2 text-sm font-medium underline decoration-marigold decoration-2 underline-offset-4">
+            <button className="min-h-11 rounded-md px-2 text-sm font-medium underline underline-offset-4 transition-colors hover:bg-on-panel/15">
               Sign out
             </button>
           </form>
