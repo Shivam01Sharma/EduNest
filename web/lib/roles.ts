@@ -11,6 +11,13 @@ export const LOGINS: Record<Login, string> = {
   super_admin: "Super admin",
 };
 
+/** The demo accounts of the logins that work today. A new one also needs its account in `enterDemo`. */
+export const DOORS: { login: Role; name: string; person: string; sees: string }[] = [
+  { login: "teacher", name: LOGINS.teacher, person: "Classes 9‑A and 9‑B", sees: "The Early Bell list of students to check on, and the assistant." },
+  { login: "parent", name: LOGINS.parent, person: "Two children, 9‑A and 10‑B", sees: "Attendance, results, timetable and notices for both children." },
+  { login: "admin", name: LOGINS.admin, person: "The whole school", sees: "People, classes, notices and Early Bell for every class." },
+];
+
 export const HOME: Record<Role, string> = { teacher: "/early-bell", parent: "/children", admin: "/overview" };
 
 export const PAGES: Record<Role, { href: string; name: string }[]> = {

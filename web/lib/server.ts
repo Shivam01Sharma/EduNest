@@ -19,12 +19,12 @@ export class ApiError extends Error {
 /** Read from the API as the person who is logged in. Sends the session cookie and nothing else. */
 export async function get<T>(route: string): Promise<T> {
   const token = (await cookies()).get(SESSION)?.value;
-  if (!token) redirect("/?ended=1#sign-in");
+  if (!token) redirect("/login?ended=1");
   const response = await fetch(`${API_URL}/api${route}`, {
     headers: { cookie: `${SESSION}=${token}` },
     cache: "no-store",
   });
-  if (response.status === 401) redirect("/?ended=1#sign-in");
+  if (response.status === 401) redirect("/login?ended=1");
   if (!response.ok) throw new ApiError(response.status);
   return response.json() as Promise<T>;
 }
