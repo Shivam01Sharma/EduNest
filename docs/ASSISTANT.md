@@ -60,3 +60,34 @@ These were not fixed after the test. Fixing them needs new test cases.
 - All schools, people and notices are invented. Real questions will be more varied.
 - Questions, notices and records used in an answer are sent to Google. On the free tier Google may use
   them to improve its products, so only demo data may be used.
+
+## The 16 waiting check cases
+
+Eight of the 24 check cases for the weak points were answered before the free Gemini limit of the day
+ended. The other 16 need the code and the data of that day: a changed setup is refused, on purpose. Part
+P7 changed the login, the permissions and the database, so both were kept first:
+
+- the Git tag `before-school-build` (commit 02047eb) holds the code, the prompts and the risk model
+- `evals/progress/before-school-build/` (not in Git) holds a copy of the demo database, the saved answers,
+  the risk model and the settings in use, without passwords. The copy was put into a second database and
+  every table was the same as the original
+
+To finish the check, when Gemini may be used again (from `backend/`, in Git Bash):
+
+```
+uv run python -m scripts.localdb start
+uv run python -m scripts.keep_check restore          # fills database edunest_check and compares it
+git worktree add ../../edunest-check before-school-build
+cp ../.env ../../edunest-check/.env
+cp -r ../models ../../edunest-check/
+mkdir -p ../../edunest-check/evals/progress
+cp ../evals/progress/before-school-build/progress/*.jsonl ../../edunest-check/evals/progress/
+cd ../../edunest-check/backend
+uv sync --group evals
+export PG_DATABASE=edunest_check
+uv run python -m scripts.evaluate_agent run --split check      # asks Gemini for the 16 open cases only
+uv run python -m scripts.evaluate_agent report --split check
+```
+
+Then copy the new file in `results/` and the progress file back, and remove the folder with
+`git worktree remove --force ../../edunest-check`. It holds a copy of `.env`, so do not leave it there.
