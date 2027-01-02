@@ -41,6 +41,7 @@ from app.models import (
 from app.rag.embedding import get_embedder
 from app.rag.index import chunk_rows
 from app.security import hasher
+from app.seed_base import add_base, enter
 
 SEED = 2026
 ACADEMIC_YEAR = "2026-27"
@@ -248,6 +249,7 @@ def bulk_add(db: Session, model, school_id: int, rows: list[dict]) -> None:
 def seed_school(
     db: Session, index: int, school: dict, rng: random.Random, password: str, embedder: Embeddings
 ) -> None:
+    code = school["slug"].split("-")[0]
     school_id = db.scalar(text("SELECT nextval(pg_get_serial_sequence('schools', 'id'))"))
     set_school(db, school_id)
     db.add(
@@ -257,6 +259,7 @@ def seed_school(
             name=school["name"],
             city=school["city"],
             is_demo=True,
+            code=code,
         )
     )
     db.flush()
@@ -297,7 +300,13 @@ def seed_school(
             )
             diligence = rng.gauss(0, 1)
             traits.append((diligence, 0.5 * diligence + 0.87 * rng.gauss(0, 1)))
-    student_ids = add(Student, students)
+    # Login names count the users first and then the students, as migration 0006 does.
+    staff = 1 + 2 * len(SUBJECTS)
+    first = staff + len(families) + 1
+    student_ids = add(
+        Student,
+        [row | {"login_name": f"{code}-{n:04d}"} for n, row in enumerate(students, first)],
+    )
 
     # One admin, two teachers per subject (one per grade), one parent per family.
     domain = f"{school['slug']}.example"
@@ -322,8 +331,9 @@ def seed_school(
                 "full_name": name,
                 "role": role,
                 "is_active": True,
+                "login_name": f"{code}-{n:04d}",
             }
-            for login, role, name in people
+            for n, (login, role, name) in enumerate(people, 1)
         ],
     )
     teacher_ids = user_ids[1 : 1 + 2 * len(SUBJECTS)]
@@ -416,6 +426,9 @@ def seed(
         for index, school in enumerate(SCHOOLS):
             rng = random.Random(SEED + index)  # noqa: S311 - demo data, not security
             seed_school(db, index, school, rng, password, embedder)
+        add_base(db)  # after all three, so that every older ID stays the same
+        for school in SCHOOLS:
+            enter(db, school["slug"])
             counts[school["slug"]] = {
                 model.__tablename__: db.scalar(select(func.count()).select_from(model))
                 for model in (

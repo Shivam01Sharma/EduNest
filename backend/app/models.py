@@ -14,6 +14,7 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     Identity,
     Index,
+    LargeBinary,
     MetaData,
     Numeric,
     String,
@@ -29,6 +30,14 @@ class Role(enum.StrEnum):
     admin = "admin"
     teacher = "teacher"
     parent = "parent"
+
+
+class Level(enum.StrEnum):
+    """Levels that are given to a teacher login. Head of department, class teacher and subject
+    teacher are not written here: they come from departments, classes and assignments."""
+
+    principal = "principal"
+    vice_principal = "vice_principal"
 
 
 class AttendanceStatus(enum.StrEnum):
@@ -61,12 +70,25 @@ class Base(DeclarativeBase):
 
 class School(Base):
     __tablename__ = "schools"
+    __table_args__ = (
+        CheckConstraint("code ~ '^[a-z][a-z0-9]{1,11}$'", name="code_format"),
+        CheckConstraint("staff_limit >= 0 AND student_limit >= 0", name="limits_positive"),
+        CheckConstraint("week_days IN (5, 6)", name="week_days"),
+    )
 
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
     name: Mapped[str] = mapped_column(String(200))
     slug: Mapped[str] = mapped_column(String(50), unique=True)
     city: Mapped[str] = mapped_column(String(100))
     is_demo: Mapped[bool] = mapped_column(default=False)
+    code: Mapped[str] = mapped_column(String(12), unique=True)  # the start of every login name
+    next_login_no: Mapped[int] = mapped_column(server_default="1")
+    # Active IDs. A trigger on users and students enforces both limits.
+    staff_limit: Mapped[int] = mapped_column(server_default="50")
+    student_limit: Mapped[int] = mapped_column(server_default="500")
+    academic_year: Mapped[str] = mapped_column(String(9), server_default="2026-27")
+    week_days: Mapped[int] = mapped_column(server_default="5")  # 5, or 6 with Saturday
+    logo_version: Mapped[int] = mapped_column(server_default="0")  # 0 = no logo
 
 
 class SchoolOwned(Base):
@@ -91,13 +113,18 @@ class User(SchoolOwned):
     __table_args__ = (
         UniqueConstraint("school_id", "id"),
         CheckConstraint("email = lower(email)", name="email_lowercase"),
+        CheckConstraint("level IS NULL OR role = 'teacher'", name="level_of_teacher"),
     )
 
-    email: Mapped[str] = mapped_column(String(254), unique=True)
+    email: Mapped[str | None] = mapped_column(String(254), unique=True)
+    login_name: Mapped[str] = mapped_column(String(24), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
     full_name: Mapped[str] = mapped_column(String(120))
     role: Mapped[Role] = mapped_column(text_enum(Role))
     is_active: Mapped[bool] = mapped_column(default=True)
+    level: Mapped[Level | None] = mapped_column(text_enum(Level))
+    must_change_password: Mapped[bool] = mapped_column(server_default="false")
+    is_fixed: Mapped[bool] = mapped_column(server_default="false")  # a one-click demo account
 
 
 class UserSession(SchoolOwned):
@@ -117,19 +144,50 @@ class SchoolClass(SchoolOwned):
     __table_args__ = (
         UniqueConstraint("school_id", "id"),
         UniqueConstraint("school_id", "academic_year", "grade", "section"),
+        ForeignKeyConstraint(
+            ["school_id", "class_teacher_id"],
+            ["users.school_id", "users.id"],
+            ondelete="SET NULL (class_teacher_id)",
+        ),
     )
 
     grade: Mapped[int]
     section: Mapped[str] = mapped_column(String(5))
     academic_year: Mapped[str] = mapped_column(String(9))
+    class_teacher_id: Mapped[int | None]
+
+
+class Department(SchoolOwned):
+    __tablename__ = "departments"
+    __table_args__ = (
+        UniqueConstraint("school_id", "id"),
+        UniqueConstraint("school_id", "name"),
+        ForeignKeyConstraint(
+            ["school_id", "head_id"],
+            ["users.school_id", "users.id"],
+            ondelete="SET NULL (head_id)",
+        ),
+    )
+
+    name: Mapped[str] = mapped_column(String(80))
+    head_id: Mapped[int | None]
 
 
 class Subject(SchoolOwned):
     __tablename__ = "subjects"
-    __table_args__ = (UniqueConstraint("school_id", "id"), UniqueConstraint("school_id", "code"))
+    __table_args__ = (
+        UniqueConstraint("school_id", "id"),
+        UniqueConstraint("school_id", "code"),
+        ForeignKeyConstraint(
+            ["school_id", "department_id"],
+            ["departments.school_id", "departments.id"],
+            ondelete="SET NULL (department_id)",
+        ),
+    )
 
     code: Mapped[str] = mapped_column(String(10))
     name: Mapped[str] = mapped_column(String(80))
+    department_id: Mapped[int | None]
 
 
 class Student(SchoolOwned):
@@ -145,6 +203,8 @@ class Student(SchoolOwned):
     admission_no: Mapped[str] = mapped_column(String(20))
     roll_no: Mapped[int]
     full_name: Mapped[str] = mapped_column(String(120))
+    login_name: Mapped[str] = mapped_column(String(24), unique=True)  # for the student login (P8)
+    is_active: Mapped[bool] = mapped_column(server_default="true")
 
 
 class ParentLink(SchoolOwned):
@@ -221,6 +281,64 @@ class TimetableSlot(SchoolOwned):
     period: Mapped[int]
     starts_at: Mapped[dt.time]
     ends_at: Mapped[dt.time]
+
+
+class SchoolPeriod(SchoolOwned):
+    """The bell times of the school. Lessons keep the same times as their period."""
+
+    __tablename__ = "school_periods"
+    __table_args__ = (
+        UniqueConstraint("school_id", "period"),
+        CheckConstraint("period BETWEEN 1 AND 12", name="period_range"),
+        CheckConstraint("starts_at < ends_at", name="time_order"),
+    )
+
+    period: Mapped[int]
+    starts_at: Mapped[dt.time]
+    ends_at: Mapped[dt.time]
+
+
+class SchoolLogo(SchoolOwned):
+    """A small PNG that our own code has drawn again from the uploaded picture."""
+
+    __tablename__ = "school_logos"
+    __table_args__ = (UniqueConstraint("school_id"),)
+
+    png: Mapped[bytes] = mapped_column(LargeBinary)
+
+
+class Substitution(SchoolOwned):
+    """One lesson on one day, given by another teacher. It opens the class for that day only."""
+
+    __tablename__ = "substitutions"
+    __table_args__ = (
+        UniqueConstraint("class_id", "day", "period"),
+        UniqueConstraint("substitute_id", "day", "period"),
+        CheckConstraint("substitute_id <> absent_id", name="two_teachers"),
+        same_school("class_id", "classes"),
+        same_school("subject_id", "subjects"),
+        same_school("absent_id", "users"),
+        same_school("substitute_id", "users"),
+    )
+
+    day: Mapped[dt.date]
+    period: Mapped[int]
+    class_id: Mapped[int]
+    subject_id: Mapped[int]
+    absent_id: Mapped[int]
+    substitute_id: Mapped[int]
+
+
+class Change(SchoolOwned):
+    """History: who changed what and when. The API can add lines, never change or delete them."""
+
+    __tablename__ = "changes"
+    __table_args__ = (same_school("user_id", "users"), Index(None, "school_id", "at"))
+
+    user_id: Mapped[int]
+    at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    kind: Mapped[str] = mapped_column(String(20))
+    what: Mapped[str] = mapped_column(String(300))
 
 
 class Notice(SchoolOwned):
