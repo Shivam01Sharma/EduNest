@@ -64,3 +64,5 @@ export function Bell({ className = "size-6", ring = false }: Props & { ring?: bo
     </svg>
   );
 }
+export const Search = (p: Props) => <Icon {...p}><circle cx="9" cy="9" r="5.500" /><path d="m13 13 4 4" /></Icon>;
+export const Eye = (p: Props) => <Icon {...p}><path d="M2 10c2-3.500 4.700-5.300 8-5.300s6 1.800 8 5.300c-2 3.500-4.700 5.300-8 5.300S4 13.500 2 10Z" /><circle cx="10" cy="10" r="2.300" /></Icon>;

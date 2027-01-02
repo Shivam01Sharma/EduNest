@@ -18,7 +18,7 @@ export default function PageError({ reset }: { error: Error; reset: () => void }
         <p className="mt-3 leading-7 text-soft">
           The school’s records did not answer. Nothing has been changed.
         </p>
-        <button type="button" onClick={again} className="mt-6 min-h-11 bg-ink px-5 font-medium text-paper">
+        <button type="button" onClick={again} className="button mt-6">
           Try again
         </button>
       </div>
