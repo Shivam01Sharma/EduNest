@@ -5,7 +5,7 @@ import path from "node:path";
 import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import type { Me, Role, School, Wall, WallAnswer } from "./types";
+import type { Done, Me, Role, School, Wall, WallAnswer } from "./types";
 
 export const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 export const SESSION = "edunest_session";
@@ -29,7 +29,11 @@ export async function get<T>(route: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export const getMe = cache(() => get<Me>("/auth/me"));
+export const getMe = cache(async () => {
+  const me = await get<Me>("/auth/me");
+  if (me.must_change_password) redirect("/new-password");
+  return me;
+});
 export const getSchool = cache(() => get<School>("/school"));
 
 /** Shows "no such page" to everyone else. The API refuses them too. */
@@ -48,6 +52,34 @@ export function demoPassword(): string {
   return line[1].trim().replace(/^(["'])(.*)\1$/, "$2");
 }
 
+/** Change something in the API as the person who is logged in. `problem` can be shown to them. */
+export async function change<T = null>(method: string, route: string, body?: unknown): Promise<Done<T>> {
+  const token = (await cookies()).get(SESSION)?.value;
+  if (!token) redirect("/login?ended=1");
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/api${route}`, {
+      method,
+      headers: { cookie: `${SESSION}=${token}`, "content-type": "application/json", ...visitor(await headers()) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store",
+    });
+  } catch {
+    return { problem: "The school is not answering. Please try again in a minute." };
+  }
+  if (response.status === 401) redirect("/login?ended=1");
+  const answer = response.status === 204 ? null : await response.json().catch(() => null);
+  if (response.ok) return { data: answer as T };
+  return { problem: said(answer?.detail) };
+}
+
+/** The API's own words: one sentence, or the first of a list of wrong fields. */
+function said(detail: unknown): string {
+  const words = Array.isArray(detail) ? (detail[0] as { msg?: string })?.msg : detail;
+  if (typeof words !== "string") return "This was not saved. Please try again.";
+  return `${words.replace(/^Value error, /, "")}.`.replace(/([.?!])\.$/, "$1");
+}
+
 /** True if the request comes from a page of this site. */
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -55,7 +87,7 @@ export function sameOrigin(request: Request): boolean {
 }
 
 /** The visitor's address, for the API's request limit. The last one was added nearest to us. */
-function visitor(given: Headers): Record<string, string> {
+export function visitor(given: Headers): Record<string, string> {
   const address = given.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   return address ? { "x-forwarded-for": address } : {};
 }

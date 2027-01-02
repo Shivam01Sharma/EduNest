@@ -45,3 +45,9 @@ export function average(values: (number | null)[]): number | null {
   if (known.length === 0) return null;
   return Math.round((known.reduce((sum, value) => sum + value, 0) / known.length) * 10) / 10;
 }
+
+/** Today as "2027-01-02", where the schools are. */
+export const today = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "Asia/Kolkata" }).format(now);
+
+/** 1 for Monday to 7 for Sunday, for a day like "2027-01-02". */
+export const weekdayOf = (day: string) => new Date(`${day}T00:00:00Z`).getUTCDay() || 7;

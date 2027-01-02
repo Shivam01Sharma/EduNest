@@ -73,3 +73,9 @@ export function Toast({ children }: { children: string | null }) {
     </div>
   );
 }
+
+/** What went wrong with the whole form, in words. */
+export function Problem({ children }: { children?: React.ReactNode }) {
+  if (!children) return null;
+  return <p role="alert" className="flex gap-2 rounded-md border border-brick bg-brick-wash px-4 py-3 font-medium"><Halt className="mt-1 size-4" />{children}</p>;
+}

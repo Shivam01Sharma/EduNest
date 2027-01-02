@@ -28,7 +28,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <ThemeButton className="mt-3 ml-auto hover:bg-wash" />
         <div className="mx-auto my-auto w-full max-w-xl">
           <h1 className="text-4xl sm:text-5xl">Come in</h1>
-          <p className="mt-3 text-lg leading-8">Use the email and password that your school gave you.</p>
+          <p className="mt-3 text-lg leading-8">Use the login name or email, and the password, that your school gave you.</p>
           {ended && (
             <p role="alert" className="mt-6 rounded-md border border-marigold bg-wash px-4 py-3">
               Your session has ended. Log in again to come back.

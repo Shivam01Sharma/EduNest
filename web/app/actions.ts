@@ -1,9 +1,9 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { HOME } from "@/lib/roles";
-import { API_URL, SESSION, demoPassword } from "@/lib/server";
+import { API_URL, SESSION, demoPassword, visitor } from "@/lib/server";
 import type { Me, Role } from "@/lib/types";
 
 const DEMO: Record<Role, string> = {
@@ -12,15 +12,18 @@ const DEMO: Record<Role, string> = {
   admin: "admin@neem-valley.example",
 };
 
-/** Opens a session. The API's cookie is passed on to the browser. Null means a wrong email or password. */
+class TooMany extends Error {}
+
+/** Opens a session. The API's cookie is passed on to the browser. Null means a wrong name or password. */
 async function open(email: string, password: string): Promise<Me | null> {
   const response = await fetch(`${API_URL}/api/auth/login`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...visitor(await headers()) },
     body: JSON.stringify({ email, password }),
     cache: "no-store",
   });
   if (response.status === 401) return null;
+  if (response.status === 429) throw new TooMany(((await response.json()) as { detail: string }).detail);
   const cookie = response.headers.getSetCookie().find((one) => one.startsWith(`${SESSION}=`));
   if (!response.ok || !cookie) throw new Error(`Login answered ${response.status}`);
   const me = (await response.json()) as Me;
@@ -51,23 +54,26 @@ export async function enterDemo(_before: string | null, form: FormData): Promise
 
 export type LoginProblem = { given: string; email?: string; password?: string; form?: string };
 
-/** Logs in with an email and a password from the school. Nothing of the password is kept or sent back. */
+/** Logs in with a login name or an email, and a password from the school. Nothing of the password is kept or sent back. */
 export async function logIn(_before: LoginProblem | null, form: FormData): Promise<LoginProblem | null> {
   const given = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
   const problem: LoginProblem = { given: given.slice(0, 254) };
-  if (!/^\S+@\S+$/.test(given)) problem.email = given ? "This is not a complete email address." : "Write your school email.";
+  if (!/^(\S+@\S+|[a-z][a-z0-9]*-\d+)$/i.test(given)) {
+    problem.email = given ? "Write a login name like neem-0142, or a complete email." : "Write your login name or email.";
+  }
   if (!password) problem.password = "Write your password.";
   if (problem.email || problem.password) return problem;
   let me: Me | null;
   try {
     me = given.length > 254 || password.length > 200 ? null : await open(given, password);
   } catch (error) {
+    if (error instanceof TooMany) return { ...problem, form: error.message };
     console.error("Login failed:", error instanceof Error ? error.message : "unknown");
     return { ...problem, form: "The school is not answering. Please try again in a minute." };
   }
-  if (!me) return { ...problem, form: "Wrong email or password. Check both, or ask the school office for help." };
-  redirect(HOME[me.role]);
+  if (!me) return { ...problem, form: "Wrong login name or password. Check both, or ask the school office for help." };
+  redirect(me.must_change_password ? "/new-password" : HOME[me.role]);
 }
 
 export async function signOut() {

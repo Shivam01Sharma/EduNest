@@ -19,8 +19,8 @@ export function LoginForm() {
       {problem?.form && (
         <p role="alert" className="rounded-md border border-brick bg-brick-wash px-4 py-3 font-medium">{problem.form}</p>
       )}
-      <Field label="School email" error={problem?.email}>
-        {(own) => <input {...own} name="email" type="email" autoComplete="username" maxLength={254} required defaultValue={problem?.given} />}
+      <Field label="Login name or email" error={problem?.email}>
+        {(own) => <input {...own} name="email" type="text" autoCapitalize="none" spellCheck={false} autoComplete="username" maxLength={254} required defaultValue={problem?.given} />}
       </Field>
       <Field label="Password" error={problem?.password}>
         {(own) => (

@@ -1,7 +1,23 @@
 export type Role = "admin" | "teacher" | "parent";
-export type Me = { user_id: number; role: Role; full_name: string; email: string };
-export type School = { id: number; name: string; city: string; is_demo: boolean };
-export type ClassRow = { id: number; grade: number; section: string };
+export type Level = "principal" | "vice_principal";
+export type Me = {
+  user_id: number;
+  role: Role;
+  full_name: string;
+  email: string | null;
+  level: Level | null;
+  login_name: string;
+  must_change_password: boolean;
+  is_fixed: boolean;
+};
+export type School = { id: number; name: string; city: string; is_demo: boolean; logo_version: number };
+export type ClassRow = {
+  id: number;
+  grade: number;
+  section: string;
+  class_teacher_id: number | null;
+  class_teacher: string | null;
+};
 export type Student = {
   id: number;
   class_id: number;
@@ -9,8 +25,49 @@ export type Student = {
   roll_no: number;
   full_name: string;
 };
-export type Person = { id: number; full_name: string; email: string; role: Role; is_active: boolean };
-export type Subject = { id: number; name: string };
+export type Person = {
+  id: number;
+  full_name: string;
+  email: string | null;
+  login_name: string;
+  role: Role;
+  level: Level | null;
+  is_active: boolean;
+  must_change_password: boolean;
+  is_fixed: boolean;
+};
+/** A student as the admin sees it, also when the ID is switched off. */
+export type StudentRow = Student & { login_name: string; is_active: boolean };
+export type IdUse = { staff_used: number; staff_limit: number; student_used: number; student_limit: number };
+export type PersonKind = Role | "student";
+export type IdSlip = { id: number; kind: PersonKind; full_name: string; login_name: string; starting_password: string | null };
+export type ImportResult = {
+  columns: string[];
+  rows: { line: number; cells: string[]; error: string | null }[];
+  problem: string | null;
+  saved: boolean;
+  slips: IdSlip[];
+};
+export type Subject = { id: number; code: string; name: string; department_id: number | null };
+export type Department = { id: number; name: string; head_id: number | null };
+export type ClassTeachers = {
+  class_teacher: string | null;
+  subjects: { subject_id: number; subject_name: string; teacher_id: number; teacher_name: string }[];
+};
+export type Period = { period: number; starts_at: string; ends_at: string };
+export type Settings = { academic_year: string; week_days: number; logo_version: number; periods: Period[] };
+export type SetupCounts = { classes: number; subjects: number; teachers: number; students: number; lessons: number };
+export type Lesson = { class_id: number; subject_id: number; teacher_id: number; weekday: number; period: number };
+export type Substitution = {
+  id: number;
+  day: string;
+  period: number;
+  class_id: number;
+  subject_id: number;
+  absent_id: number;
+  substitute_id: number;
+};
+export type Change = { id: number; at: string; user_id: number; who: string; role: Role; kind: string; what: string };
 export type Assignment = { teacher_id: number; class_id: number; subject_id: number };
 export type ParentLink = { parent_id: number; student_id: number };
 export type Mark = { student_id: number; day: string; status: "present" | "late" | "absent" };
@@ -119,3 +176,6 @@ export type WallResult = {
   meaning: string;
   control: { asked_by: string; result: string };
 };
+
+/** What a server action gives back: the data, or a sentence that says what went wrong. */
+export type Done<T = null> = { data: T; problem?: undefined } | { problem: string; data?: undefined };
