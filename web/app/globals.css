@@ -13,9 +13,9 @@
   --margin: #d9958a;
   --panel: #14213d;
   --on-panel: #faf8f3;
-  --marigold: #e9a23b;
+  --marigold: #f5a524;
   --wash: #fbe6bf;
-  --leaf: #2f7d5b;
+  --leaf: #1d7a50;
   --brick: #b5452f;
   --on-brick: #ffffff;
   --brick-wash: #fbe9e4;
@@ -25,6 +25,9 @@
   --royal-deep: #2449b4;
   --link: #2f5bd8;
   --cover: #14213d;
+  --sky-wash: #e6f4ff;
+  --mint-wash: #e3f6ea;
+  --peach-wash: #fff0e0;
   --shade: 20 33 61;
 }
 
@@ -48,6 +51,9 @@
   --notice: #f0b65c;
   --link: #9db5ff;
   --cover: #1a294d;
+  --sky-wash: #14244a;
+  --mint-wash: #123036;
+  --peach-wash: #2c2440;
   --shade: 0 0 0;
 }
 
@@ -57,9 +63,9 @@
  */
 :root,
 [data-login="admin"] {
-  --accent: #14213d;
-  --accent-wash: #e6e9f1;
-  --spine: #14213d;
+  --accent: #22337a;
+  --accent-wash: #e7ebfc;
+  --spine: #22337a;
 }
 [data-login="student"] {
   --accent: #0b7375;
@@ -68,13 +74,13 @@
 }
 [data-login="teacher"] {
   --accent: #2f5bd8;
-  --accent-wash: #e6ecfc;
+  --accent-wash: #e3ecff;
   --spine: #2f5bd8;
 }
 [data-login="parent"] {
-  --accent: #8a4f7d;
-  --accent-wash: #f6e9f2;
-  --spine: #8a4f7d;
+  --accent: #96397f;
+  --accent-wash: #fbe8f5;
+  --spine: #96397f;
 }
 [data-login="super_admin"] {
   --accent: #85591f;
@@ -129,6 +135,9 @@
   --color-marigold: var(--marigold);
   --color-navy: #14213d;
   --color-wash: var(--wash);
+  --color-sky-wash: var(--sky-wash);
+  --color-mint-wash: var(--mint-wash);
+  --color-peach-wash: var(--peach-wash);
   --color-leaf: var(--leaf);
   --color-brick: var(--brick);
   --color-on-brick: var(--on-brick);
@@ -231,11 +240,11 @@
 /* A loose page of the register. */
 @utility sheet {
   border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  border-radius: 0.875rem;
   background: var(--sheet);
   box-shadow:
     0 1px 2px rgb(var(--shade) / 0.05),
-    0 12px 28px -20px rgb(var(--shade) / 0.35);
+    0 22px 44px -26px rgb(var(--shade) / 0.45);
 }
 
 /* The main button of a page. */
@@ -446,7 +455,7 @@ dialog::backdrop {
 /* The cloth of a class book. White text passes 4.5:1 on each of them in both themes. */
 [data-cloth="0"] { --cloth: #2f5bd8; }
 [data-cloth="1"] { --cloth: #0b7375; }
-[data-cloth="2"] { --cloth: #8a4f7d; }
+[data-cloth="2"] { --cloth: #96397f; }
 [data-cloth="3"] { --cloth: #85591f; }
 [data-cloth="4"] { --cloth: #26345a; }
 
@@ -485,80 +494,117 @@ dialog::backdrop {
  * sunrise in the dark one. `data-hour` sets another hour for one picture.
  */
 :root,
-[data-hour="morning"] {
-  --d-sky: #dbe7f8; --d-low: #fbe3b6; --d-line: #14213d; --d-wall: #fffaf0; --d-shade: #e9dfc8;
-  --d-roof: #2f5bd8; --d-roof-2: #2449b4; --d-tree: #2f7d5b; --d-tree-2: #4a9a77; --d-hill: #b9cfc0;
-  --d-hill-2: #9dbcaa; --d-ground: #c9d8b6; --d-path: #f1e2bf; --d-fence: #f3e9d2; --d-window: #f6c063;
-  --d-off: #8f9bb5; --d-door: #85591f; --d-cloud: #ffffff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+[data-theme] [data-hour="morning"] {
+  --d-sky: #6cc0ff; --d-mid: #c2e7ff; --d-low: #fff0d2; --d-far: #a9c6f5; --d-hill: #8fd0b4; --d-hill-2: #5fbd8c;
+  --d-line: #27479f; --d-wall: #fffdf8; --d-trim: #ffffff; --d-shade: #e3e9f7; --d-accent: #f47c5d;
+  --d-roof: #2f5bd8; --d-roof-2: #2347b3; --d-window: #a8dcff; --d-glass-2: #64b5f6; --d-inside: #cfdcf6;
+  --d-door: #0f8f86; --d-tree: #2a9d6a; --d-tree-2: #43b97f; --d-tree-3: #86dba9; --d-trunk: #96603a;
+  --d-flower: #ff8a4c; --d-flower-2: #ee5d3a; --d-flower-3: #ffc05c; --d-ground: #8ad48f; --d-path: #ffedc9;
+  --d-cloud: #ffffff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
 }
 [data-theme="dark"],
-[data-hour="evening"] {
-  --d-sky: #101b36; --d-low: #41406f; --d-line: #060c1b; --d-wall: #3a4a75; --d-shade: #2c3a60;
-  --d-roof: #1f3160; --d-roof-2: #16244a; --d-tree: #1d4a45; --d-tree-2: #2c6559; --d-hill: #1e2c50;
-  --d-hill-2: #182545; --d-ground: #16303a; --d-path: #454a6c; --d-fence: #2b3a63;
-  --d-window: #f4b650; --d-off: #1a2747; --d-door: #6b4719; --d-cloud: #24345f; --d-sun: 0; --d-moon: 1;
-  --d-text: #f3eee2;
-}
-[data-theme] [data-hour="morning"] {
-  --d-sky: #dbe7f8; --d-low: #fbe3b6; --d-line: #14213d; --d-wall: #fffaf0; --d-shade: #e9dfc8;
-  --d-roof: #2f5bd8; --d-roof-2: #2449b4; --d-tree: #2f7d5b; --d-tree-2: #4a9a77; --d-hill: #b9cfc0;
-  --d-hill-2: #9dbcaa; --d-ground: #c9d8b6; --d-path: #f1e2bf; --d-fence: #f3e9d2; --d-window: #f6c063;
-  --d-door: #85591f; --d-cloud: #ffffff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+[data-theme] [data-hour="evening"] {
+  --d-sky: #1d2b78; --d-mid: #69479b; --d-low: #e8798a; --d-far: #6a569f; --d-hill: #43508f; --d-hill-2: #2f5f80;
+  --d-line: #1b2763; --d-wall: #e4defa; --d-trim: #fbf7ff; --d-shade: #bfb8e6; --d-accent: #e0708a;
+  --d-roof: #3f63e0; --d-roof-2: #2d4bbd; --d-window: #ffd873; --d-glass-2: #ffb84d; --d-inside: #8d86cc;
+  --d-door: #147d84; --d-tree: #1f7a6d; --d-tree-2: #2e9a82; --d-tree-3: #5cc2a0; --d-trunk: #5d4160;
+  --d-flower: #ee6f86; --d-flower-2: #c94f78; --d-flower-3: #ffa99a; --d-ground: #2f8377; --d-path: #cdbbe6;
+  --d-cloud: #7f78c8; --d-sun: 0; --d-moon: 1; --d-text: #ffffff;
 }
 [data-theme] [data-hour="lesson"] {
-  --d-sky: #bcd6f7; --d-low: #e8f1fb; --d-line: #14213d; --d-wall: #ffffff; --d-shade: #e6e0d0;
-  --d-roof: #2f5bd8; --d-roof-2: #2449b4; --d-tree: #2f7d5b; --d-tree-2: #4a9a77; --d-hill: #b5d1b9;
-  --d-hill-2: #98bfa4; --d-ground: #c2d8ac; --d-path: #f3e7cb; --d-fence: #f6eedc; --d-window: #c9dcf5;
-  --d-door: #85591f; --d-cloud: #ffffff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+  --d-sky: #3fa9ff; --d-mid: #93d2ff; --d-low: #e2f5ff; --d-far: #9cc4f7; --d-hill: #7ed0a6; --d-hill-2: #4fb981;
+  --d-line: #27479f; --d-wall: #ffffff; --d-trim: #ffffff; --d-shade: #dfe8f8; --d-accent: #f5714f;
+  --d-roof: #2f5bd8; --d-roof-2: #2347b3; --d-window: #b9e4ff; --d-glass-2: #6bbcf9; --d-inside: #c9daf7;
+  --d-door: #0f8f86; --d-tree: #249a63; --d-tree-2: #3fb878; --d-tree-3: #83dba5; --d-trunk: #96603a;
+  --d-flower: #ff8040; --d-flower-2: #ea5430; --d-flower-3: #ffbd52; --d-ground: #7fd184; --d-path: #fff0cf;
+  --d-cloud: #ffffff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
 }
 [data-theme] [data-hour="homework"] {
-  --d-sky: #f3c98b; --d-low: #f9e2bf; --d-line: #14213d; --d-wall: #fdeed3; --d-shade: #e5cda3;
-  --d-roof: #35509f; --d-roof-2: #2a4186; --d-tree: #3c6f4c; --d-tree-2: #5b8c62; --d-hill: #cfb98d;
-  --d-hill-2: #b9a678; --d-ground: #c8c391; --d-path: #f0d9ab; --d-fence: #f2dfbb; --d-window: #f6c063;
-  --d-door: #7a4f19; --d-cloud: #fdebcf; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+  --d-sky: #ff9a76; --d-mid: #ffc48c; --d-low: #ffe9b0; --d-far: #d79ac0; --d-hill: #b5b37f; --d-hill-2: #7fae78;
+  --d-line: #4a3f8f; --d-wall: #fff3df; --d-trim: #fffaf0; --d-shade: #f2d9c4; --d-accent: #ef6a55;
+  --d-roof: #4a5fd0; --d-roof-2: #394bb0; --d-window: #ffd980; --d-glass-2: #ffb65c; --d-inside: #e6c6cf;
+  --d-door: #1d8a80; --d-tree: #3c9160; --d-tree-2: #5eab6c; --d-tree-3: #a5cf7c; --d-trunk: #8a5636;
+  --d-flower: #ff7a4a; --d-flower-2: #dd4f3a; --d-flower-3: #ffc266; --d-ground: #a4c874; --d-path: #ffe5b4;
+  --d-cloud: #ffe9d6; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
 }
 
 .school-sky {
-  background: linear-gradient(var(--d-sky) 30%, var(--d-low) 88%);
+  background: linear-gradient(var(--d-sky), var(--d-mid) 48%, var(--d-low) 86%);
 }
 .school-drawing .window { fill: var(--d-window); }
-.school-drawing .leaf-left { transform: scaleX(0.3); transform-origin: 312px 0; }
-.school-drawing .leaf-right { transform: scaleX(0.3); transform-origin: 448px 0; }
-.school-drawing .tower-bell { transform-origin: 380px 88px; }
+.school-drawing .leaf-left { transform: scaleX(0.3); transform-origin: 306px 0; }
+.school-drawing .leaf-right { transform: scaleX(0.3); transform-origin: 454px 0; }
+.school-drawing .tower-bell { transform-origin: 380px 72px; }
 .school-drawing .sun { opacity: var(--d-sun); }
 .school-drawing .moon { opacity: var(--d-moon); }
+.school-drawing .plan { opacity: 0; }
 
-/* The start of the day, played once when the front page or the gate opens. */
+/*
+ * The flock. A bird circles by moving from side to side and, a quarter of a round later, up and down.
+ * It is drawn twice: in front of the school on the way right, behind it on the way left.
+ */
+.fly-x { transform: translateX(calc(var(--rx) * -0.55)); animation: fly-x var(--time) cubic-bezier(0.37, 0, 0.63, 1) var(--from) infinite; }
+.fly-y { transform: translateY(calc(var(--ry) * -0.4)); animation: fly-y var(--time) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--from) - var(--time) / 4) infinite; }
+.fly-front { animation: fly-front var(--time) step-end var(--from) infinite; }
+.fly-back { visibility: hidden; animation: fly-back var(--time) step-end var(--from) infinite; }
+.fly-x .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.42s ease-in-out infinite; }
+[data-still="yes"] :is(.fly-x, .fly-y, .fly-front, .fly-back, .wing) { animation-play-state: paused; }
+@keyframes fly-x { 0%, 100% { transform: translateX(calc(var(--rx) * -1)); } 50% { transform: translateX(var(--rx)); } }
+@keyframes fly-y { 0%, 100% { transform: translateY(calc(var(--ry) * -1)); } 50% { transform: translateY(var(--ry)); } }
+@keyframes fly-front { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+@keyframes fly-back { 0% { visibility: hidden; } 50%, 100% { visibility: visible; } }
+@keyframes flap { 50% { transform: scaleY(-0.55); } }
+
+/* Clouds drift and the flag moves where the StillButton can stop them. */
+.day-starts .cloud { animation: drift 16s ease-in-out infinite alternate; }
+.day-starts .cloud:nth-child(even) { animation-duration: 23s; animation-direction: alternate-reverse; }
+.day-starts .flag { transform-box: fill-box; transform-origin: 0 50%; animation: wave 1.6s ease-in-out infinite; }
+[data-still="yes"] :is(.cloud, .flag) { animation-play-state: paused; }
+@keyframes drift { to { translate: 46px 0; } }
+@keyframes wave { 50% { transform: skewY(7deg) scaleX(0.9); } }
+
+/* Depth: the further away a layer is, the longer it stays when the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .day-starts :is(.deep-1, .deep-2, .deep-3) { animation: deep linear both; animation-timeline: scroll(root); animation-range: 0 42rem; }
+  .deep-1 { --deep: 130px; }
+  .deep-2 { --deep: 70px; }
+  .deep-3 { --deep: 30px; }
+}
+@keyframes deep { to { transform: translateY(var(--deep)); } }
+
+/* The start of the day, played once: the architect's plan is drawn, then the school stands in colour. */
 .day-starts.school-sky::before {
   position: absolute;
   inset: 0;
-  background: #0a1122;
+  background:
+    linear-gradient(rgb(47 91 216 / 0.16) 1px, transparent 1px) 0 0 / 100% 26px,
+    linear-gradient(90deg, rgb(47 91 216 / 0.16) 1px, transparent 1px) 0 0 / 26px 100%,
+    #dfeaff;
   content: "";
   pointer-events: none;
   opacity: 0;
-  animation: dawn 0.9s ease-out both;
+  animation: plan-leaves 0.5s ease-out 0.7s backwards;
 }
-.day-starts .window { animation: light-up 0.15s ease-out calc(150ms + var(--i) * 32ms) both; }
-.day-starts .tower-bell { animation: ring 0.9s ease-out 0.1s both; }
+[data-theme="dark"] .day-starts.school-sky::before { background-color: #1b2c6b; }
+.day-starts .plan { animation: plan-leaves 0.4s ease-out 1s backwards; }
+.day-starts .plan path { stroke: #2f5bd8; stroke-dasharray: 1; animation: draw 0.7s ease-out calc(var(--i) * 80ms) both; }
+[data-theme="dark"] .day-starts .plan path { stroke: #b9ccff; }
+.day-starts .built { animation: built 0.6s var(--ease-page) 0.7s backwards; }
+.day-starts .window { animation: light-up 0.2s ease-out calc(1s + var(--i) * 28ms) backwards; }
+.day-starts .tower-bell { animation: ring 0.9s ease-out 1.1s backwards; }
 .day-starts .leaf-left,
-.day-starts .leaf-right { animation: gate-opens 0.6s var(--ease-page) 0.35s both; }
-.day-starts .sun { animation: sun-up 0.9s ease-out both; }
-.day-starts .bird-lands { animation: bird-lands 0.8s var(--ease-page) 0.2s both; }
-.day-starts .wing { transform-box: fill-box; transform-origin: 20% 100%; animation: flap 0.2s linear 0.2s 4; }
+.day-starts .leaf-right { animation: gate-opens 0.6s var(--ease-page) 1s backwards; }
+.day-starts .sun { animation: sun-up 0.9s ease-out 0.5s backwards; }
 
 /* The day on the front page: the same school, another hour. */
 .day-passes .school-drawing *,
 .day-passes.school-drawing * { transition: fill 0.4s ease-out, opacity 0.4s ease-out; }
 
-@keyframes dawn { from { opacity: 0.8; } }
-@keyframes light-up { from { fill: var(--d-off); } }
+@keyframes plan-leaves { from { opacity: 1; } }
+@keyframes built { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes light-up { from { fill: var(--d-trim); } }
 @keyframes gate-opens { from { transform: scaleX(1); } }
 @keyframes sun-up { from { transform: translateY(80px); } }
-@keyframes bird-lands {
-  from { transform: translate(190px, -170px); }
-  70% { transform: translate(14px, -22px); }
-}
-@keyframes flap { 50% { transform: scaleY(-0.7); } }
 
 /* The logo: the nest draws itself, the book settles into it and the bird flies home. Once in a visit. */
 .logo-nest { stroke-dasharray: 1; }
@@ -566,17 +612,24 @@ dialog::backdrop {
 [data-visit="first"] .logo-plays .logo-nest { animation: draw 0.35s ease-out both; }
 [data-visit="first"] .logo-plays .logo-book { animation: book-settles 0.3s var(--ease-page) 0.25s both; }
 [data-visit="first"] .logo-plays .logo-bird { animation: bird-home 0.45s var(--ease-page) 0.45s both; }
+[data-visit="first"] .logo-plays .logo-wing { animation: wing-out 0.45s linear 0.45s both, flap 0.15s linear 0.45s 3; }
 .logo-hops:hover .logo-bird,
-.logo-hops:focus-visible .logo-bird { animation: bird-hops 0.5s ease-out; }
+.logo-hops:focus-visible .logo-bird { animation: bird-round 1s ease-in-out; }
+.logo-hops:hover .logo-wing,
+.logo-hops:focus-visible .logo-wing { animation: wing-out 1s linear, flap 0.2s linear 5; }
+.logo-wing { opacity: 0; transform-box: fill-box; transform-origin: 60% 100%; }
+@keyframes wing-out { 5%, 90% { opacity: 1; } }
 @keyframes book-settles { from { opacity: 0; transform: translateY(-9px); } }
 @keyframes bird-home {
   from { opacity: 0; transform: translate(13px, -11px) rotate(-14deg); }
   60% { opacity: 1; transform: translate(2px, -3px) rotate(8deg); }
 }
-@keyframes bird-hops {
-  25% { transform: translateY(-3px) rotate(-10deg); }
-  50% { transform: translateY(0) rotate(6deg); }
-  70% { transform: translateY(-1.5px) rotate(0); }
+/* One round above the nest, then home. */
+@keyframes bird-round {
+  20% { transform: translate(9px, -5px) rotate(-12deg); }
+  40% { transform: translate(4px, -12px) scaleX(-1); }
+  62% { transform: translate(-13px, -7px) scaleX(-1); }
+  82% { transform: translate(-7px, -3px) rotate(8deg); }
 }
 
 /* The Wall: each brick is laid once, from the ground up. */

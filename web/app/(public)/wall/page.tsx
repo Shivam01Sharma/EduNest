@@ -24,7 +24,7 @@ export default async function WallPage() {
           <Section name="Same question">
             <WallQuestion wall={open.wall} first={open.first} />
           </Section>
-          <Section name="Try to cross">
+          <Section name="Try to cross" tone="sky">
             <p className="mb-8 max-w-3xl text-lg leading-8">
               Five fixed attacks, each from {open.wall.home.name} towards {open.wall.other.name}. None of
               them can change data, and you cannot type your own.

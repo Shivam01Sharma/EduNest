@@ -260,7 +260,7 @@ export default async function ProofPage() {
           <FrontPage figures={front} />
         </Section>
       )}
-      <Section name="The assistant">
+      <Section name="The assistant" tone="sky">
         <Assistant file={agent} />
       </Section>
       <Section name="Later checks">
@@ -293,13 +293,13 @@ export default async function ProofPage() {
           ]}
         />
       </Section>
-      <Section name="Answers from notices">
+      <Section name="Answers from notices" tone="mint">
         <Notices file={rag} judge={read("judge_check")} />
       </Section>
       <Section name="Risk model">
         <Risk file={risk} validation={read("risk_validation")} />
       </Section>
-      <Section name="Search model">
+      <Section name="Search model" tone="peach">
         <Search file={read("embeddings")} />
       </Section>
       <Section name="Every result file">

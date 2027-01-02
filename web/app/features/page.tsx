@@ -89,14 +89,12 @@ export default function Features() {
     <>
     <PublicHeader />
     <main id="main">
-      <div className="mx-auto max-w-[90rem]">
-        <Opening title="Three ways into one school." note="What works today">
-          <p>
-            Each login opens its own rooms and no others. The pieces below are the real ones from the
-            product, filled with saved answers from the test run of {shortDate(saved.source.run_started)}. Press them.
-          </p>
-        </Opening>
-      </div>
+      <Opening title="Three ways into one school." note="What works today">
+        <p>
+          Each login opens its own rooms and no others. The pieces below are the real ones from the
+          product, filled with saved answers from the test run of {shortDate(saved.source.run_started)}. Press them.
+        </p>
+      </Opening>
       <Login
         role="teacher"
         Mark={BellLine}
@@ -121,7 +119,7 @@ export default function Features() {
       >
         <PinnedNotice notice={notice} source={source} />
       </Login>
-      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 px-5 pt-14 sm:px-8 lg:pl-16">
+      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 px-5 py-14 sm:px-8 lg:px-16">
         <p className="max-w-xl font-serif text-3xl leading-10">See it from the inside. The demo school is open.</p>
         <Link href="/login" className="button min-h-12 px-6">Choose a login<Arrow className="size-5" /></Link>
       </div>

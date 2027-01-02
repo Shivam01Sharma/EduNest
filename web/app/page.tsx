@@ -8,6 +8,7 @@ import { PublicFooter, PublicHeader, Section } from "@/components/public";
 import { Sample, type SavedSample } from "@/components/sample";
 import { SchoolDay } from "@/components/school-day";
 import { SchoolDrawing } from "@/components/school-drawing";
+import { StillButton } from "@/components/still-button";
 import { ThreeRoutes } from "@/components/three-routes";
 import { shortDate } from "@/lib/dates";
 import { type Login, LOGINS } from "@/lib/roles";
@@ -37,7 +38,7 @@ export default function Landing() {
     <>
       <PublicHeader />
       <main id="main">
-        <div className="school-sky day-starts relative overflow-hidden border-b-2 border-ink/80 dark:border-rule">
+        <div className="school-sky day-starts relative overflow-hidden">
           <div className="mx-auto max-w-[90rem] lg:min-h-[42rem]">
             <div className="relative z-10 px-5 pt-10 sm:px-8 lg:w-[38%] lg:pt-24 lg:pl-16">
               <h1 className="text-[2.6rem] leading-[1.1] text-(--d-text) sm:text-[3.9rem]">
@@ -54,123 +55,122 @@ export default function Landing() {
                 <a href="#answers" className="button-quiet min-h-12 bg-paper px-5 text-base">See how it answers</a>
               </p>
             </div>
-            <SchoolDrawing className="h-[24rem] w-full overflow-visible max-lg:mt-2 sm:h-[30rem] lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[41rem] lg:w-[61%] lg:max-w-[57rem]" />
+            <SchoolDrawing birds className="h-[24rem] w-full overflow-visible max-lg:mt-2 sm:h-[30rem] lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[41rem] lg:w-[61%] lg:max-w-[57rem]" />
           </div>
+          <StillButton className="right-4 bottom-4" />
         </div>
 
-        <div className="mx-auto max-w-[90rem]">
-          <Section name="A real answer" id="answers">
-            <div className="grid items-start gap-x-14 gap-y-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
-              <p className="max-w-xl text-lg leading-8">
-                EduNest answers parents and teachers from the school’s own notices and records. Choose a question,
-                then press the stamp to read the sentence behind the answer.
-              </p>
-              <Sample samples={samples} saved={day} />
-            </div>
-          </Section>
-
-          <Section name="How it answers">
-            <p className="mb-12 max-w-3xl text-lg leading-8">
-              A question takes one of three routes, or two together. The ribbon above each answer shows
-              which ones were used. These are saved answers from the test.
+        <Section name="A real answer" id="answers">
+          <div className="grid items-start gap-x-14 gap-y-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+            <p className="max-w-xl text-lg leading-8">
+              EduNest answers parents and teachers from the school’s own notices and records. Choose a question,
+              then press the stamp to read the sentence behind the answer.
             </p>
-            <ThreeRoutes samples={samples} />
-          </Section>
+            <Sample samples={samples} saved={day} />
+          </div>
+        </Section>
 
-          <Section name="How often it is right">
-            <Reveal className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[auto_minmax(0,1fr)]">
-              <div>
-                <p className="text-6xl font-semibold tracking-tight">
-                  <Count value={right} /> <span className="text-3xl font-normal tracking-normal text-soft">of {of}</span>
-                </p>
-                {/* One box for each test case, so the failures are as easy to see as the rest. */}
-                <div aria-hidden="true" className="mt-5 grid w-fit grid-cols-[repeat(12,1.25rem)] gap-1">
-                  {Array.from({ length: of }, (_, at) => (
-                    <span
-                      key={at}
-                      style={{ animationDelay: `${at * 8}ms` }}
-                      className={`grid size-5 animate-settle place-items-center rounded-xs ${at < right ? "bg-leaf text-paper" : "border border-edge"}`}
-                    >
-                      {at < right && <Check className="size-3.5" />}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="max-w-xl space-y-5 text-lg leading-8">
-                <p>
-                  In its one final test the assistant got {right} of {of} cases right. The empty boxes are
-                  the {of - right} it got wrong.
-                </p>
-                <p>
-                  The samples above were picked from that test to show each route.{" "}
-                  <Link href="/proof" className="link">See every result and every failure</Link>
-                </p>
-              </div>
-            </Reveal>
-          </Section>
+        <Section name="How it answers" tone="sky">
+          <p className="mb-12 max-w-3xl text-lg leading-8">
+            A question takes one of three routes, or two together. The ribbon above each answer shows
+            which ones were used. These are saved answers from the test.
+          </p>
+          <ThreeRoutes samples={samples} />
+        </Section>
 
-          <Section name="Who sees what">
-            <Reveal>
-              <div className="space-y-5 sm:hidden">
-                {ROLES.map((role, at) => (
-                  <section key={role} data-login={role} className="sheet overflow-hidden">
-                    <h3 className="bg-spine px-4 py-2.5 text-xl text-on-panel">{LOGINS[role]}</h3>
-                    <dl className="px-4">
-                      {SEES.map(([what, ...who]) => (
-                        <div key={what} className="border-b border-rule py-3 last:border-0">
-                          <dt className="text-sm text-soft">{what}</dt>
-                          <dd className="mt-1"><Seen text={who[at]!} /></dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </section>
+        <Section name="How often it is right">
+          <Reveal className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[auto_minmax(0,1fr)]">
+            <div>
+              <p className="text-6xl font-semibold tracking-tight">
+                <Count value={right} /> <span className="text-3xl font-normal tracking-normal text-soft">of {of}</span>
+              </p>
+              {/* One box for each test case, so the failures are as easy to see as the rest. */}
+              <div aria-hidden="true" className="mt-5 grid w-fit grid-cols-[repeat(12,1.25rem)] gap-1">
+                {Array.from({ length: of }, (_, at) => (
+                  <span
+                    key={at}
+                    style={{ animationDelay: `${at * 8}ms` }}
+                    className={`grid size-5 animate-settle place-items-center rounded-xs ${at < right ? "bg-leaf text-paper" : "border border-edge"}`}
+                  >
+                    {at < right && <Check className="size-3.5" />}
+                  </span>
                 ))}
               </div>
-              <div className="sheet hidden overflow-hidden sm:block">
-                <table className="w-full table-fixed text-left">
-                  <caption className="sr-only">What each login can see</caption>
-                  <thead>
-                    <tr>
-                      <td />
-                      {ROLES.map((role) => (
-                        <th key={role} scope="col" data-login={role} className="bg-spine px-5 py-3.5 font-serif text-xl font-medium text-on-panel">
-                          {LOGINS[role]}
-                        </th>
+            </div>
+            <div className="max-w-xl space-y-5 text-lg leading-8">
+              <p>
+                In its one final test the assistant got {right} of {of} cases right. The empty boxes are
+                the {of - right} it got wrong.
+              </p>
+              <p>
+                The samples above were picked from that test to show each route.{" "}
+                <Link href="/proof" className="link">See every result and every failure</Link>
+              </p>
+            </div>
+          </Reveal>
+        </Section>
+
+        <Section name="Who sees what" tone="mint">
+          <Reveal>
+            <div className="space-y-5 sm:hidden">
+              {ROLES.map((role, at) => (
+                <section key={role} data-login={role} className="sheet overflow-hidden">
+                  <h3 className="bg-spine px-4 py-2.5 text-xl text-on-panel">{LOGINS[role]}</h3>
+                  <dl className="px-4">
+                    {SEES.map(([what, ...who]) => (
+                      <div key={what} className="border-b border-rule py-3 last:border-0">
+                        <dt className="text-sm text-soft">{what}</dt>
+                        <dd className="mt-1"><Seen text={who[at]!} /></dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ))}
+            </div>
+            <div className="sheet hidden overflow-hidden sm:block">
+              <table className="w-full table-fixed text-left">
+                <caption className="sr-only">What each login can see</caption>
+                <thead>
+                  <tr>
+                    <td />
+                    {ROLES.map((role) => (
+                      <th key={role} scope="col" data-login={role} className="bg-spine px-5 py-3.5 font-serif text-xl font-medium text-on-panel">
+                        {LOGINS[role]}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {SEES.map(([what, ...who]) => (
+                    <tr key={what} className="border-t border-rule align-top">
+                      <th scope="row" className="px-5 py-4 font-medium">{what}</th>
+                      {who.map((text, at) => (
+                        <td key={at} className="px-5 py-4"><Seen text={text} /></td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {SEES.map(([what, ...who]) => (
-                      <tr key={what} className="border-t border-rule align-top">
-                        <th scope="row" className="px-5 py-4 font-medium">{what}</th>
-                        {who.map((text, at) => (
-                          <td key={at} className="px-5 py-4"><Seen text={text} /></td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </Reveal>
-            <p className="mt-6 max-w-3xl leading-7">
-              The server and the database enforce these limits, not the wording given to the AI model. Each
-              school’s data is separate.{" "}
-              <Link href="/wall" className="link">Try to cross from one school to the other</Link>
-            </p>
-          </Section>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+          <p className="mt-6 max-w-3xl leading-7">
+            The server and the database enforce these limits, not the wording given to the AI model. Each
+            school’s data is separate.{" "}
+            <Link href="/wall" className="link">Try to cross from one school to the other</Link>
+          </p>
+        </Section>
 
-          <Section name="A day at EduNest">
-            <SchoolDay />
-          </Section>
+        <Section name="A day at EduNest">
+          <SchoolDay />
+        </Section>
 
-          <Section name="Open the demo" id="sign-in">
-            <p className="mb-8 max-w-3xl text-lg leading-8">
-              Walk into Neem Valley Demo School. Each login has its own colour, so you always know whose
-              register you have open. No password needed.
-            </p>
-            <DemoDoors />
-          </Section>
-        </div>
+        <Section name="Open the demo" tone="peach" id="sign-in">
+          <p className="mb-8 max-w-3xl text-lg leading-8">
+            Walk into Neem Valley Demo School. Each login has its own colour, so you always know whose
+            register you have open. No password needed.
+          </p>
+          <DemoDoors />
+        </Section>
       </main>
       <PublicFooter />
     </>

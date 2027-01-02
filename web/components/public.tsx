@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { PublicNav } from "./public-nav";
+import { SchoolDrawing } from "./school-drawing";
 import { ThemeButton } from "./theme-button";
 import { Wordmark } from "./wordmark";
 
 /** The top of every page that needs no login. */
 export function PublicHeader() {
   return (
-    <header className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8">
+    <header className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8 lg:px-16">
       <Link href="/" aria-label="EduNest, front page" className="logo-hops flex min-h-11 items-center">
         <Wordmark plays />
       </Link>
@@ -16,26 +17,31 @@ export function PublicHeader() {
   );
 }
 
-/** A part of the page: its name is written in the margin, left of the red line. */
-export function Section({ name, id, children }: { name: string; id?: string; children: React.ReactNode }) {
+const TONES = { paper: "", sky: "bg-sky-wash", mint: "bg-mint-wash", peach: "bg-peach-wash" };
+
+/** A part of the page over its full width. The tones are the sky, the trees and the sun of the drawn school. */
+export function Section({ name, id, tone = "paper", children }: { name: string; id?: string; tone?: keyof typeof TONES; children: React.ReactNode }) {
   return (
-    <section id={id} className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[13rem_1fr]">
-      <h2 className="px-5 pt-14 text-2xl sm:px-8 lg:pt-20 lg:pr-6">{name}</h2>
-      <div className="min-w-0 px-5 pt-6 pb-4 sm:px-8 lg:border-l-2 lg:border-margin lg:pt-20 lg:pl-12">{children}</div>
+    <section id={id} className={TONES[tone]}>
+      <div className="mx-auto max-w-[90rem] px-5 py-14 sm:px-8 lg:px-16 lg:py-24">
+        <h2 className="text-4xl sm:text-5xl">{name}</h2>
+        <div className="mt-6 lg:mt-9">{children}</div>
+      </div>
     </section>
   );
 }
 
-/** The first lines of a public page, on ruled paper. */
+/** The first lines of a public page, under the sky of the school. */
 export function Opening({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
-    <div className="grid border-y border-rule lg:grid-cols-[13rem_1fr]">
-      <p className="hidden px-8 pt-16 font-mono text-xs leading-6 text-soft lg:block">{note}</p>
-      <div className="px-5 py-10 sm:px-8 lg:border-l-2 lg:border-margin lg:py-14 lg:pl-12">
-        <h1 className="ruled max-w-4xl text-[2.6rem] leading-[3rem] [--line:3rem] sm:text-[3.6rem] sm:leading-[4.2rem] sm:[--line:4.2rem]">
-          {title}
-        </h1>
-        <div className="mt-8 max-w-3xl text-lg leading-8">{children}</div>
+    <div className="school-sky relative overflow-hidden text-(--d-text)">
+      <div className="mx-auto max-w-[90rem] lg:min-h-[25rem]">
+        <div className="relative z-10 px-5 pt-10 sm:px-8 lg:w-[62%] lg:pt-16 lg:pb-16 lg:pl-16">
+          <p className="font-mono text-sm">{note}</p>
+          <h1 className="mt-3 max-w-3xl text-[2.6rem] leading-[1.1] sm:text-[3.6rem]">{title}</h1>
+          <div className="mt-5 max-w-2xl text-lg leading-8">{children}</div>
+        </div>
+        <SchoolDrawing className="h-56 w-full overflow-visible max-lg:mt-4 lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[24rem] lg:w-[38%] lg:max-w-[36rem]" />
       </div>
     </div>
   );
@@ -43,8 +49,8 @@ export function Opening({ title, note, children }: { title: string; note: string
 
 export function PublicFooter() {
   return (
-    <footer className="mt-20 bg-panel text-on-panel">
-      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-12 gap-y-5 px-5 py-10 sm:px-8">
+    <footer className="bg-panel text-on-panel">
+      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-12 gap-y-5 px-5 py-10 sm:px-8 lg:px-16">
         <Wordmark />
         <p className="max-w-2xl text-sm leading-6">
         All schools, people and notices here are invented. The risk model learned from UK university data
