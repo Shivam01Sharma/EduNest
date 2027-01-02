@@ -169,15 +169,15 @@ Code: `backend/app/agent` (LangGraph). Scores: `results/agent.json`. Design, res
 
 A well-kept school register made modern: calm, rich, professional.
 
-| Name | Light theme (warm) | Dark theme (blue) | Use |
+| Name | Light theme | Dark theme | Use |
 |---|---|---|---|
-| Paper | `#FFFAF3` | `#0E172B` | background |
-| Ink | `#2E2118` | `#F3EEE2` | text |
-| Main colour | `#B8481F` | `#2F5BD8` | main buttons, chosen items |
-| Marigold | `#F5A524` | `#F5A524` | the one accent: birds, bell, marks |
-| Leaf | `#1D7A50` | `#7CC3A1` | right, present |
-| Brick | `#B01F3C` | `#EE947D` | risk and failures |
-| Teacher, parent, admin | `#B0441C`, `#9A3B52`, `#74391F` | `#9DB5FF`, `#E09AD0`, `#B3C1E4` | active page, icons and charts of a login |
+| Paper | `#F7FAF9` | `#0F1B21` | background |
+| Ink | `#1C2F33` | `#EAF3F1` | text |
+| Study green | `#1F7562` | `#217A66` | main buttons, chosen items |
+| Light blue (`--marigold`) | `#6FC3E6` | `#6FC3E6` | the one accent: birds, bell, marks |
+| Leaf | `#1D7A50` | `#7CD0A8` | right, present |
+| Slate blue (`--brick`) | `#46588F` | `#AAB8F0` | risk and failures, always with a word or a sign |
+| Teacher, parent, admin | `#1B6F5C`, `#2A6590`, `#34515E` | `#86D8BD`, `#9BCDF0`, `#B5CCD6` | active page, icons and charts of a login |
 
 Fraunces for headings, Inter for text, IBM Plex Mono for numbers and stamps. Fine ruled lines, a
 red margin line, stamp-style citations, one soft bell motion. Light and dark themes; 375, 768 and
@@ -190,8 +190,8 @@ emoji icons, rows of identical cards, stock photos or fake testimonials.
   verticals and equal bays. It draws itself when Home or School login opens. It follows the hour: day in the
   light theme, evening in the dark one. The website around it carries the design, so the drawing stays simple.
 - **The story** on Home: a bird takes a question from the nest to the school, the windows light up, the answer
-  flies home and the bell rings. Four lines above the school change with it. The slogan is "Every answer comes home".
-- **Colours** are warm in the light theme (cream, terracotta, amber) and blue in the dark one.
+  flies home and the bell rings. Four lines above the school change with it. The slogan is "Where school and home share a nest."
+- **Colours** are study green, light blue and grey in both themes. No red and no orange (owner, 2027-01-02).
 - **Surfaces** are light: white sheets with soft shadows, very pale section tones, a light bar at the top of the
   public pages and a light side bar in the school. The colour of a login marks only its active page, icons
   and charts.
