@@ -29,7 +29,7 @@ export default async function WallPage() {
               Five fixed attacks, each from {open.wall.home.name} towards {open.wall.other.name}. None of
               them can change data, and you cannot type your own.
             </p>
-            <WallAttacks attacks={open.wall.attacks} />
+            <WallAttacks wall={open.wall} />
             <p className="mt-6 max-w-3xl leading-7 text-soft">
               Five stopped attacks do not prove that no other attack works. PostgreSQL also trusts the API
               to name the right school after login, so the wall is only as good as that step.
@@ -38,7 +38,7 @@ export default async function WallPage() {
         </>
       ) : (
         <Section name="Closed for now">
-          <div role="alert" className="max-w-2xl border-l-4 border-marigold bg-wash px-4 py-3 leading-7">
+          <div role="alert" className="max-w-2xl rounded-md border border-marigold bg-wash px-4 py-3 leading-7">
             The demo schools are not answering, or too many people are trying at once. Please load the page
             again in a minute.
           </div>

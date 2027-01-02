@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { WallAttack, WallResult } from "@/lib/types";
+import type { Wall, WallAttack, WallResult } from "@/lib/types";
 import { callWall } from "@/lib/wall";
 import { Check, Flag } from "./icons";
+import { Reveal } from "./motion";
+import { type Try, WallScene } from "./wall-scene";
 
 function Paper({ name, children }: { name: string; children: string }) {
   return (
@@ -18,7 +20,7 @@ function Paper({ name, children }: { name: string; children: string }) {
 
 function Result({ result }: { result: WallResult }) {
   return (
-    <div className="mt-5 animate-settle border border-rule bg-sheet p-5 sm:p-6">
+    <div className="sheet mt-5 animate-settle p-5 sm:p-6">
       <p
         className={`stamp inline-flex -rotate-1 items-center gap-2 px-3 py-1.5 text-sm font-medium uppercase ${result.blocked ? "text-leaf" : "text-brick"}`}
       >
@@ -40,24 +42,23 @@ function Result({ result }: { result: WallResult }) {
   );
 }
 
-function Line({ attack, number }: { attack: WallAttack; number: number }) {
-  const [result, setResult] = useState<WallResult | null>(null);
+function Line({ attack, number, tried, onTry }: { attack: WallAttack; number: number; tried: Try; onTry: (now: Try) => void }) {
   const [problem, setProblem] = useState<string | null>(null);
-  const [waiting, setWaiting] = useState(false);
+  const waiting = tried === "flying";
+  const result = tried && tried !== "flying" ? tried : null;
 
   async function run() {
-    setWaiting(true);
     setProblem(null);
+    onTry("flying");
     const { data, problem } = await callWall<WallResult>(`attacks/${attack.key}`, "POST");
-    setWaiting(false);
-    setResult(data ?? null);
+    onTry(data);
     setProblem(problem ?? null);
   }
 
   return (
-    <li className="border-b border-rule py-6">
-      <div className="grid gap-4 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-start">
-        <span aria-hidden="true" className="hidden pt-1.5 font-mono text-sm text-soft sm:block">{number}</span>
+    <li className="border-b border-rule py-7">
+      <div className="grid gap-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-start">
+        <span aria-hidden="true" className="hidden font-serif text-5xl leading-none text-soft sm:block">{number}</span>
         <div>
           <h3 className="text-2xl">{attack.title}</h3>
           <p className="mt-1 max-w-2xl leading-7 text-soft">{attack.idea}</p>
@@ -68,25 +69,38 @@ function Line({ attack, number }: { attack: WallAttack; number: number }) {
           onClick={run}
           disabled={waiting}
           aria-label={`${result ? "Run again" : "Run this attack"}: ${attack.title}`}
-          className="min-h-11 justify-self-start bg-panel px-5 font-medium text-on-panel ring-1 ring-edge transition-colors hover:bg-marigold hover:text-navy disabled:opacity-60"
+          className="button justify-self-start disabled:opacity-60"
         >
           {waiting ? "Running" : result ? "Run again" : "Run this attack"}
         </button>
       </div>
-      <div aria-live="polite" className="sm:pl-[3.5rem]">
-        {problem && <p className="mt-5 border-l-4 border-marigold bg-wash px-4 py-3">{problem}</p>}
+      <div aria-live="polite" className="sm:pl-[4.5rem]">
+        {problem && <p className="mt-5 rounded-md border border-marigold bg-wash px-4 py-3">{problem}</p>}
         {result && <Result result={result} />}
       </div>
     </li>
   );
 }
 
-export function WallAttacks({ attacks }: { attacks: WallAttack[] }) {
+/** The wall, and under it the attacks that can be sent against it. */
+export function WallAttacks({ wall }: { wall: Wall }) {
+  const [tries, setTries] = useState<Try[]>(() => wall.attacks.map(() => undefined));
   return (
-    <ol className="border-t border-ink">
-      {attacks.map((attack, at) => (
-        <Line key={attack.key} attack={attack} number={at + 1} />
-      ))}
-    </ol>
+    <>
+      <div className="z-10 [@media(min-width:64rem)_and_(min-height:50rem)]:sticky [@media(min-width:64rem)_and_(min-height:50rem)]:top-3">
+        <Reveal><WallScene home={wall.home} other={wall.other} tries={tries} /></Reveal>
+      </div>
+      <ol className="mt-4">
+        {wall.attacks.map((attack, at) => (
+          <Line
+            key={attack.key}
+            attack={attack}
+            number={at + 1}
+            tried={tries[at]}
+            onTry={(now) => setTries((all) => all.map((one, n) => (n === at ? now : one)))}
+          />
+        ))}
+      </ol>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import path from "node:path";
 import { Register } from "@/components/page";
-import { CaseRegister, Failures, Figures, Limits, NotMeasured, Receipt } from "@/components/proof";
+import { CaseRegister, FAILED, FailedMark, Failures, Figures, FrontPage, Limits, NotMeasured, Receipt } from "@/components/proof";
 import { Opening, Section } from "@/components/public";
 import { shortDate } from "@/lib/dates";
 import { type Files, NAMES, type Origin, readResult, type Share } from "@/lib/results";
@@ -113,10 +113,10 @@ function Notices({ file, judge }: { file: Files["rag"] | null; judge: Files["jud
       <Receipt file="rag" source={file.source} />
       {judge && <Receipt file="judge_check" source={judge.source} />}
       <h3 className="mt-12 mb-4 text-2xl">The {answers.failures.length} failures</h3>
-      <ol className="border-t border-ink">
+      <ol className="grid gap-5 xl:grid-cols-2">
         {answers.failures.map(({ id, question, expected, got }) => (
-          <li key={id} className="grid gap-x-6 gap-y-3 border-b border-rule py-5 sm:grid-cols-[3rem_minmax(0,1fr)]">
-            <span className="font-mono text-sm text-brick">{id}</span>
+          <li key={id} className={FAILED}>
+            <FailedMark id={id} />
             <div>
               <p className="font-serif text-xl leading-7">{question}</p>
               <p className="mt-2 leading-7"><span className="text-soft">It answered: </span>{got}</p>
@@ -231,6 +231,22 @@ export default async function ProofPage() {
   const read = <N extends keyof Files>(name: N) => readResult(folder, name);
   const agent = read("agent");
   const later = read("agent_weak_points");
+  const rag = read("rag");
+  const risk = read("risk_model");
+  const front = [
+    ...(agent?.test
+      ? [
+          { value: agent.test.task_success.right, end: `of ${agent.test.task_success.of}`, name: "Assistant cases right", note: `${agent.test.failures.length} went wrong. All of them are below.` },
+          { value: agent.test.data_leaks, name: "Data leaks in that test", note: "It does not prove that none can happen." },
+        ]
+      : []),
+    ...(rag
+      ? [{ value: rag.test.answers.correct.passed, end: `of ${rag.test.answers.correct.of}`, name: "Notice questions right", note: "Marked by code, not by an AI." }]
+      : []),
+    ...(risk
+      ? [{ value: risk.roc_auc, name: "ROC-AUC of the risk model", note: "0.5 is guessing, 1 is perfect. Lower than in validation." }]
+      : []),
+  ];
   return (
     <main id="main">
       <Opening title="What we measured, and where it went wrong." note="Read from the result files">
@@ -239,6 +255,11 @@ export default async function ProofPage() {
           the version of the code and what it does not show.
         </p>
       </Opening>
+      {front.length > 0 && (
+        <Section name="First page">
+          <FrontPage figures={front} />
+        </Section>
+      )}
       <Section name="The assistant">
         <Assistant file={agent} />
       </Section>
@@ -273,10 +294,10 @@ export default async function ProofPage() {
         />
       </Section>
       <Section name="Answers from notices">
-        <Notices file={read("rag")} judge={read("judge_check")} />
+        <Notices file={rag} judge={read("judge_check")} />
       </Section>
       <Section name="Risk model">
-        <Risk file={read("risk_model")} validation={read("risk_validation")} />
+        <Risk file={risk} validation={read("risk_validation")} />
       </Section>
       <Section name="Search model">
         <Search file={read("embeddings")} />

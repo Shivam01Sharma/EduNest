@@ -4,14 +4,17 @@ import { useRef, useState } from "react";
 import { shortDate } from "@/lib/dates";
 import type { School, Wall, WallAnswer, WallNotice } from "@/lib/types";
 import { callWall } from "@/lib/wall";
+import { Glider } from "./motion";
 
-function Side({ school, notice }: { school: School; notice: WallNotice | null }) {
+function Side({ school, notice, band }: { school: School; notice: WallNotice | null; band: string }) {
   return (
-    <article className="min-w-0 bg-sheet px-5 py-6 sm:px-7 sm:py-8">
-      <h3 className="text-2xl">{school.name}</h3>
-      <p className="text-soft">{school.city}</p>
+    <article className="min-w-0 bg-sheet">
+      <div data-cloth={band} className="bg-(--cloth) px-5 py-4 text-white sm:px-7">
+        <h3 className="text-2xl">{school.name}</h3>
+        <p>{school.city}</p>
+      </div>
       {notice ? (
-        <div className="mt-6 border-t border-rule pt-5">
+        <div className="px-5 py-6 sm:px-7">
           <p className="font-medium">{notice.title}</p>
           <p className="mt-1 font-mono text-xs text-soft">Published {shortDate(notice.published_on)}</p>
           <p className="mt-4 text-lg leading-8">
@@ -29,7 +32,7 @@ function Side({ school, notice }: { school: School; notice: WallNotice | null })
           </p>
         </div>
       ) : (
-        <p className="mt-6 border-t border-rule pt-5 text-soft">This school has no notice about it.</p>
+        <p className="px-5 py-6 text-soft sm:px-7">This school has no notice about it.</p>
       )}
     </article>
   );
@@ -58,11 +61,12 @@ export function WallQuestion({ wall, first }: { wall: Wall; first: WallAnswer | 
     <div>
       <fieldset>
         <legend className="pb-3 font-medium">Choose a question for both schools</legend>
-        <div className="border-t border-ink">
+        <div className="sheet relative overflow-hidden">
+          <Glider className="bg-royal" />
         {wall.questions.map(({ key, text }) => (
           <label
             key={key}
-            className="flex min-h-11 cursor-pointer items-center border-b border-rule px-3 py-2.5 hover:bg-wash has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-marigold"
+            className="relative flex min-h-11 cursor-pointer items-center border-b border-rule px-4 py-2.5 transition-colors last:border-0 hover:bg-wash has-checked:bg-royal has-checked:text-white in-data-glides:has-checked:bg-transparent has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-marigold"
           >
             <input
               type="radio"
@@ -83,11 +87,11 @@ export function WallQuestion({ wall, first }: { wall: Wall; first: WallAnswer | 
         <div
           data-testid="both-schools"
           aria-busy={waiting}
-          className={`grid border border-rule md:grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] ${waiting ? "opacity-60" : ""}`}
+          className={`sheet grid overflow-hidden md:grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] ${waiting ? "opacity-60" : ""}`}
         >
-          <Side school={wall.home} notice={answer.home} />
+          <Side school={wall.home} notice={answer.home} band="1" />
           <div aria-hidden="true" className="wall h-5 md:h-auto" />
-          <Side school={wall.other} notice={answer.other} />
+          <Side school={wall.other} notice={answer.other} band="2" />
         </div>
       )}
       <p className="mt-4 max-w-3xl leading-7 text-soft">
