@@ -22,7 +22,7 @@ async function Shelf({ classes }: { classes: ClassRow[] }) {
       {classes.length === 0 ? (
         <Empty art="register" title="No classes yet">The shelf is empty until the first class is entered.</Empty>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 border-b-[0.875rem] border-[#85591f] px-1 sm:gap-x-7 sm:px-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 border-b-[0.875rem] border-[#d8c19c] dark:border-[#5b4a33] px-1 sm:gap-x-7 sm:px-2 lg:grid-cols-4">
           {classes.map((one, at) => {
             const own = students.filter((student) => student.class_id === one.id).length;
             const subjects = new Set(assignments.flatMap((each) => (each.class_id === one.id ? [each.subject_id] : []))).size;
@@ -31,11 +31,11 @@ async function Shelf({ classes }: { classes: ClassRow[] }) {
                 <Link
                   href={`/classes?class=${className(one)}`}
                   data-cloth={at % 5}
-                  className="group relative flex min-h-64 flex-col rounded-t-sm rounded-tr-xl bg-(--cloth) pt-8 pr-3 pb-4 pl-8 sm:min-h-80 sm:pr-5 sm:pb-5 sm:pl-10 text-white shadow-[0_14px_28px_-16px_rgb(var(--shade)/0.9)] ring-1 ring-white/20 transition-transform duration-200 ease-page hover:-translate-y-2"
+                  className="group relative flex min-h-64 flex-col rounded-t-sm rounded-tr-xl border border-rule bg-sheet pt-8 pr-3 pb-4 pl-8 sm:min-h-80 sm:pr-5 sm:pb-5 sm:pl-10 shadow-[0_14px_28px_-18px_rgb(var(--shade)/0.5)] transition-transform duration-200 ease-page hover:-translate-y-2"
                 >
-                  <span aria-hidden="true" className="absolute inset-y-0 left-0 w-5 rounded-tl-sm border-r border-white/35 bg-navy/30" />
+                  <span aria-hidden="true" className="absolute inset-y-0 left-0 w-5 rounded-tl-sm bg-(--cloth)" />
                   <span aria-hidden="true" className="absolute -top-0 right-7 h-16 w-4 bg-marigold [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]" />
-                  <span className="mt-6 block rounded-sm bg-[#faf8f3] px-2.5 pt-2 pb-3 text-navy sm:px-4">
+                  <span className="mt-6 block rounded-sm bg-paper px-2.5 pt-2 pb-3 sm:px-4">
                     <span className="block font-mono text-xs">Class register</span>
                     <span className="block font-serif text-4xl font-medium sm:text-5xl">{className(one)}</span>
                   </span>

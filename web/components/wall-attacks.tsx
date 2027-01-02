@@ -87,7 +87,7 @@ export function WallAttacks({ wall }: { wall: Wall }) {
   const [tries, setTries] = useState<Try[]>(() => wall.attacks.map(() => undefined));
   return (
     <>
-      <div className="z-10 [@media(min-width:64rem)_and_(min-height:50rem)]:sticky [@media(min-width:64rem)_and_(min-height:50rem)]:top-3">
+      <div className="z-10 [@media(min-width:64rem)_and_(min-height:50rem)]:sticky [@media(min-width:64rem)_and_(min-height:50rem)]:top-20">
         <Reveal><WallScene home={wall.home} other={wall.other} tries={tries} /></Reveal>
       </div>
       <ol className="mt-4">

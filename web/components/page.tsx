@@ -25,7 +25,7 @@ export function Page({
 }) {
   return (
     <main id="main" className="min-w-0">
-      <div className="relative overflow-hidden border-b border-rule bg-accent-wash px-5 sm:px-10">
+      <div className="relative overflow-hidden bg-linear-to-b from-accent-wash to-paper px-5 sm:px-10">
         {art && <div aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 hidden xl:block">{art}</div>}
         <div className={`relative max-w-6xl pt-8 lg:pt-10 ${tabs ? "" : "pb-8"}`}>
           {top && <p className="mb-2 font-mono text-sm text-soft">{top}</p>}

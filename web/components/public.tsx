@@ -7,12 +7,14 @@ import { Wordmark } from "./wordmark";
 /** The top of every page that needs no login. */
 export function PublicHeader() {
   return (
-    <header className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8 lg:px-16">
+    <header className="z-30 border-b border-rule bg-sheet/85 backdrop-blur-md sm:sticky sm:top-0">
+      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-8 lg:px-16">
       <Link href="/" aria-label="EduNest, front page" className="logo-hops flex min-h-11 items-center">
         <Wordmark plays />
       </Link>
-      <ThemeButton className="hover:bg-wash sm:order-last" />
+      <ThemeButton className="hover:bg-sky-wash sm:order-last" />
       <PublicNav />
+      </div>
     </header>
   );
 }
@@ -41,7 +43,7 @@ export function Opening({ title, note, children }: { title: string; note: string
           <h1 className="mt-3 max-w-3xl text-[2.6rem] leading-[1.1] sm:text-[3.6rem]">{title}</h1>
           <div className="mt-5 max-w-2xl text-lg leading-8">{children}</div>
         </div>
-        <SchoolDrawing className="h-56 w-full overflow-visible max-lg:mt-4 lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[24rem] lg:w-[38%] lg:max-w-[36rem]" />
+        <SchoolDrawing className="h-56 w-full overflow-visible max-lg:mt-4 lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[22rem] lg:w-[40%] lg:max-w-[38rem]" />
       </div>
     </div>
   );

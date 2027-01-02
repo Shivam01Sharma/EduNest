@@ -56,10 +56,10 @@ export function SchoolDay() {
   const hour = HOURS[now]!;
   return (
     <div className="grid gap-x-14 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-      <div className="sticky top-0 z-10 -mx-5 self-start bg-paper px-5 pt-3 pb-4 sm:mx-0 sm:px-0 xl:top-16 xl:pt-0">
+      <div className="sticky top-0 z-10 sm:top-[4.25rem] -mx-5 self-start bg-paper px-5 pt-3 pb-4 sm:mx-0 sm:px-0 xl:top-24 xl:pt-0">
         <div data-hour={hour.hour} className="school-sky day-passes relative overflow-hidden rounded-2xl shadow-[0_26px_50px_-28px_rgb(var(--shade)/0.7)]">
-          <SchoolDrawing className="h-52 w-full sm:h-72 xl:h-[27rem]" />
-          <p className="absolute top-3 left-3 rounded-sm bg-[#faf8f3] px-3 py-1 font-mono text-sm font-medium text-navy">{hour.name}</p>
+          <SchoolDrawing className="h-52 w-full overflow-visible pt-8 sm:h-72 xl:h-[27rem]" />
+          <p className="absolute top-3 left-3 rounded-sm bg-[#ffffff] px-3 py-1 font-mono text-sm font-medium text-navy">{hour.name}</p>
         </div>
       </div>
       <ol ref={list}>

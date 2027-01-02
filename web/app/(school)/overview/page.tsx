@@ -43,7 +43,7 @@ export default async function Overview() {
       title={school.name}
       top={longDate(new Date())}
       intro={`${school.city}. ${counted(classes.length, "class", "classes")}, one page.`}
-      art={<SchoolDrawing view="60 20 640 480" fit="xMaxYMax meet" className="h-48 w-64" />}
+      art={<SchoolDrawing view="40 -10 680 462" className="h-48 w-80 [mask-image:linear-gradient(90deg,transparent,#000_25%,#000_75%,transparent)]" />}
     >
       <div className="space-y-10">
         <section aria-labelledby="in-school" className="sheet grid gap-px overflow-hidden bg-rule lg:grid-cols-[22rem_minmax(0,1fr)]">

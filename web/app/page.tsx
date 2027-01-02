@@ -39,23 +39,23 @@ export default function Landing() {
       <PublicHeader />
       <main id="main">
         <div className="school-sky day-starts relative overflow-hidden">
-          <div className="mx-auto max-w-[90rem] lg:min-h-[42rem]">
-            <div className="relative z-10 px-5 pt-10 sm:px-8 lg:w-[38%] lg:pt-24 lg:pl-16">
-              <h1 className="text-[2.6rem] leading-[1.1] text-(--d-text) sm:text-[3.9rem]">
+          <div className="mx-auto max-w-[90rem]">
+            <div className="relative z-10 px-5 pt-12 text-center sm:px-8 lg:pt-16">
+              <h1 className="text-[2.6rem] leading-[1.08] tracking-tight text-(--d-text) sm:text-[4rem] lg:text-[4.75rem]">
                 <span className="block animate-arrive">Ask the school. </span>
                 <span className="block animate-arrive [--wait:100ms]">
                   See <span className="marker">the line it came from.</span>
                 </span>
               </h1>
-              <p className="mt-8 flex animate-arrive flex-wrap gap-3 [--wait:200ms]">
+              <p className="mt-8 flex animate-arrive flex-wrap justify-center gap-3 [--wait:200ms]">
                 <a href="#sign-in" className="button min-h-12 px-6">
                   Open the demo school
                   <Arrow className="size-5" />
                 </a>
-                <a href="#answers" className="button-quiet min-h-12 bg-paper px-5 text-base">See how it answers</a>
+                <a href="#answers" className="button-quiet min-h-12 bg-sheet px-5 text-base">See how it answers</a>
               </p>
             </div>
-            <SchoolDrawing birds className="h-[24rem] w-full overflow-visible max-lg:mt-2 sm:h-[30rem] lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[41rem] lg:w-[61%] lg:max-w-[57rem]" />
+            <SchoolDrawing birds className="mt-4 h-[17rem] w-full overflow-visible sm:h-[24rem] lg:h-[26rem]" />
           </div>
           <StillButton className="right-4 bottom-4" />
         </div>
@@ -115,7 +115,7 @@ export default function Landing() {
             <div className="space-y-5 sm:hidden">
               {ROLES.map((role, at) => (
                 <section key={role} data-login={role} className="sheet overflow-hidden">
-                  <h3 className="bg-spine px-4 py-2.5 text-xl text-on-panel">{LOGINS[role]}</h3>
+                  <h3 className="bg-accent-wash px-4 py-2.5 text-xl text-accent">{LOGINS[role]}</h3>
                   <dl className="px-4">
                     {SEES.map(([what, ...who]) => (
                       <div key={what} className="border-b border-rule py-3 last:border-0">
@@ -134,7 +134,7 @@ export default function Landing() {
                   <tr>
                     <td />
                     {ROLES.map((role) => (
-                      <th key={role} scope="col" data-login={role} className="bg-spine px-5 py-3.5 font-serif text-xl font-medium text-on-panel">
+                      <th key={role} scope="col" data-login={role} className="bg-accent-wash px-5 py-3.5 font-serif text-xl font-medium text-accent">
                         {LOGINS[role]}
                       </th>
                     ))}
