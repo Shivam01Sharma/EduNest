@@ -2,10 +2,12 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { ask, enter, visitFrom } from "./help";
 
+/** Each list is one test. The admin has many pages, so they are two tests that run side by side. */
 const PAGES = {
   Visitor: ["/", "/features", "/login", "/wall", "/proof", "/no-such-page"],
-  Teacher: ["/early-bell", "/ask"],
-  "School admin": ["/overview", "/people", "/people?show=teachers", "/people?show=parents", "/classes", "/classes?class=9-A", "/notices", "/ask", "/early-bell"],
+  Teacher: ["/early-bell", "/classes", "/classes?class=9-A&view=subjects", "/new-password", "/ask"],
+  "School admin": ["/overview", "/people", "/people?show=staff", "/people?show=parents", "/people/import", "/notices", "/ask", "/early-bell"],
+  "School admin who builds": ["/classes", "/classes?show=subjects", "/classes?class=9-A", "/classes?class=9-A&view=subjects", "/classes?class=9-A&view=week", "/timetable", "/timetable?view=teachers", "/timetable?view=substitutes", "/settings", "/history", "/setup"],
   Parent: ["/children", "/notices", "/ask"],
 } as const;
 const WIDTHS = [375, 768, 1440];
@@ -23,9 +25,10 @@ async function inTheme(page: Page, theme: "light" | "dark") {
 
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-for (const [at, role] of (["Visitor", "Teacher", "School admin", "Parent"] as const).entries()) {
-  test(`every page of a ${role.toLowerCase()} fits and is accessible, light and dark`, async ({ page }) => {
-    test.setTimeout(180_000);
+for (const [at, who] of (Object.keys(PAGES) as (keyof typeof PAGES)[]).entries()) {
+  const role = who === "School admin who builds" ? "School admin" : who;
+  test(`every page of a ${who.toLowerCase()} fits and is accessible, light and dark`, async ({ page }) => {
+    test.setTimeout(240_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await visitFrom(page, `198.51.100.${at + 1}`);
     if (role !== "Visitor") {
@@ -34,7 +37,7 @@ for (const [at, role] of (["Visitor", "Teacher", "School admin", "Parent"] as co
       await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
       expect(await page.evaluate(() => scrollY)).toBe(0); // not where the button was
     }
-    for (const path of PAGES[role]) {
+    for (const path of PAGES[who]) {
       await page.goto(path);
       await expect(page.getByTestId("waiting")).toHaveCount(0); // the page itself, not its loading state
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

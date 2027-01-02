@@ -25,13 +25,14 @@ test("an admin looks around, uploads a notice, asks about it and deletes it", as
   await expect(page.getByRole("button", { name: "Naina Chauhan" })).toBeFocused();
   await find.fill("Nobody At All");
   await expect(page.getByText("Nobody here matches")).toBeVisible();
-  await page.getByRole("link", { name: /^Teachers/ }).click();
+  await page.getByRole("navigation", { name: "Kind of people" }).getByRole("link", { name: /^Staff/ }).click();
   await expect(page.getByRole("cell", { name: "English 9-A, English 9-B" })).toBeVisible();
 
   await page.getByRole("link", { name: "Classes", exact: true }).click();
   await page.getByRole("link", { name: /^Class register 10-B/ }).click();
-  await expect(page.getByRole("heading", { name: "Week of 10-B" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "Nikita Chauhan" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Pages of 10-B" }).getByRole("link", { name: "Timetable" }).click();
+  await expect(page.getByRole("heading", { name: "Week of 10-B" })).toBeVisible();
 
   await page.getByRole("link", { name: "Notices", exact: true }).click();
   await page.getByText("Add a notice").click();
