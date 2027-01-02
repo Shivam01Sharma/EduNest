@@ -109,7 +109,8 @@ export function Tabs({
 
 /** `node` replaces the words, for example with a button. `text` is still needed for the phone. */
 type Cell = { text: string; node?: React.ReactNode; mono?: boolean; look?: string };
-export type Line = { key: number | string; number?: number | string; cells: Cell[] };
+/** `look` marks a whole line, for example one that has just been added. */
+export type Line = { key: number | string; number?: number | string; look?: string; cells: Cell[] };
 
 /**
  * A page of the register. The number stands left of the red line. On a phone the other columns move
@@ -148,8 +149,8 @@ export function Register({
         </tr>
       </thead>
       <tbody>
-        {lines.map(({ key, number, cells }) => (
-          <tr key={key} className="border-b border-rule align-top">
+        {lines.map(({ key, number, look = "", cells }) => (
+          <tr key={key} className={`border-b border-rule align-top ${look}`}>
             {numbers && <td className={`py-3.5 text-soft ${margin}`}>{number}</td>}
             {cells.map((cell, at) => (
               <td

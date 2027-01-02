@@ -66,3 +66,8 @@ export function Bell({ className = "size-6", ring = false }: Props & { ring?: bo
 }
 export const Search = (p: Props) => <Icon {...p}><circle cx="9" cy="9" r="5.500" /><path d="m13 13 4 4" /></Icon>;
 export const Eye = (p: Props) => <Icon {...p}><path d="M2 10c2-3.500 4.700-5.300 8-5.300s6 1.800 8 5.300c-2 3.500-4.700 5.300-8 5.300S4 13.500 2 10Z" /><circle cx="10" cy="10" r="2.300" /></Icon>;
+export const Gear = (p: Props) => <Icon {...p}><path d="M3 6h7m4 0h3M3 14h3m4 0h7" /><circle cx="12" cy="6" r="2" /><circle cx="8" cy="14" r="2" /></Icon>;
+export const Plus = (p: Props) => <Icon {...p}><path d="M10 4v12M4 10h12" /></Icon>;
+export const Copy = (p: Props) => <Icon {...p}><path d="M7 7h9.500v9.500H7zM13 4.500V3.500H3.500V13h1" /></Icon>;
+export const Print = (p: Props) => <Icon {...p}><path d="M6 7V3h8v4M6 14H3V7h14v7h-3M6 11.500h8V17H6z" /></Icon>;
+export const Key = (p: Props) => <Icon {...p}><circle cx="6.500" cy="13.500" r="3.500" /><path d="m9 11 7.500-7.500M13 7l2.500 2.500" /></Icon>;

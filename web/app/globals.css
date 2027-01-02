@@ -461,6 +461,9 @@ dialog::backdrop {
 [data-cloth="2"] { --cloth: #4f6b78; }
 [data-cloth="3"] { --cloth: #3a7649; }
 [data-cloth="4"] { --cloth: #4c5f8a; }
+[data-cloth="5"] { --cloth: #0d6e77; }
+[data-cloth="6"] { --cloth: #5a6b3f; }
+[data-cloth="7"] { --cloth: #355c9a; }
 
 /* Squared paper of a lab notebook. */
 @utility squared {
@@ -700,3 +703,24 @@ dialog::backdrop {
 /* A short message that says what was done, then leaves. */
 .toast { animation: arrive 0.3s var(--ease-page) both, toast-leaves 0.3s ease-in 6s both; }
 @keyframes toast-leaves { to { opacity: 0; visibility: hidden; } }
+
+/* A new line of a list slides in and a changed one lights up, each once. */
+.row-new { animation: arrive 0.25s var(--ease-page) both, row-lit 1.6s ease-out both; }
+.row-lit { animation: row-lit 1.6s ease-out both; }
+@keyframes row-lit { from { background-color: var(--wash); } }
+
+/* A lesson that cannot stand here shakes its head, once. */
+.shakes { animation: shakes 0.35s ease-in-out both; }
+@keyframes shakes { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* The path of the setup guide: the line to the next step is drawn when a step is done. */
+.path-line { transform-origin: top; animation: grow 0.4s var(--ease-page) calc(var(--i) * 120ms + 200ms) both; }
+
+/* On paper only the ID slips are left. */
+@media print {
+  body:has(.id-slip) * { visibility: hidden; }
+  body:has(.id-slip) :is(.id-slip, .id-slip *) { visibility: visible; }
+  body:has(.id-slip) dialog { position: static; max-width: none; height: auto; overflow: visible; }
+  .id-slip { break-inside: avoid; }
+  .id-slip button, .no-print { display: none !important; }
+}
