@@ -54,13 +54,10 @@ export function AskDesk({
   const chat = useRef(chatId);
   const stop = useRef<AbortController | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLFormElement>(null);
   const working = turns.at(-1)?.state === "working";
 
   useEffect(() => () => stop.current?.abort(), []);
-  useEffect(() => {
-    if (turns.length > 0) end.current?.scrollIntoView({ block: "end" });
-  }, [turns]);
 
   function change(edit: (turn: Turn) => Partial<Turn>) {
     setTurns((all) => all.map((turn, at) => (at === all.length - 1 ? { ...turn, ...edit(turn) } : turn)));
@@ -86,6 +83,7 @@ export function AskDesk({
     const control = new AbortController();
     stop.current = control;
     setText("");
+    top.current?.scrollIntoView({ block: "start" }); // the newest answer lies right under the question
     setTurns((all) => [
       ...all.filter((turn) => turn.state !== "failed" || turn.question !== question),
       { ...blank, question, state: "working" },
@@ -137,73 +135,31 @@ export function AskDesk({
   }
 
   return (
-    <main id="main" className="flex min-h-[calc(100dvh-6.5rem)] min-w-0 flex-col lg:h-dvh lg:min-h-0">
-      <div className="flex-1 lg:overflow-y-auto">
-        <div className="flex min-h-full">
-          <div aria-hidden="true" className="w-4 shrink-0 border-r-2 border-margin sm:w-16 xl:w-28" />
-          <div className="w-full max-w-3xl min-w-0 px-4 py-8 sm:px-10 lg:py-12">
-            <div className="flex items-baseline justify-between gap-4">
-              <h1 className="text-4xl sm:text-5xl">Ask</h1>
-              {turns.length > 0 && (
-                <button
-                  type="button"
-                  onClick={startAgain}
-                  className="min-h-11 text-sm font-medium underline decoration-marigold decoration-2 underline-offset-4"
-                >
-                  New conversation
-                </button>
-              )}
-            </div>
-            {turns.length === 0 && (
-              <div className="mt-4">
-                <p className="text-lg leading-8">
-                  {role === "parent"
-                    ? "Ask about your children’s attendance, results and timetable, or anything in the school’s notices."
-                    : "Ask about your students’ records and risk signals, or anything in the school’s notices."}{" "}
-                  English and Hinglish both work.
-                </p>
-                <h2 className="mt-12 text-xl">Try one of these</h2>
-                <ul className="mt-3 border-t border-ink">
-                  {ideas.map((idea) => (
-                    <li key={idea} className="border-b border-rule">
-                      <button
-                        type="button"
-                        onClick={() => ask(idea)}
-                        className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left hover:bg-wash sm:px-3"
-                      >
-                        {idea}
-                        <Arrow className="size-5 transition-transform group-hover:translate-x-1" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <ol className="divide-y divide-rule">
-              {turns.map((turn, at) => (
-                <li key={at} className="py-8">
-                  <h2 className="text-2xl leading-9 sm:text-[1.75rem]">{turn.question}</h2>
-                  <Answer turn={turn} role={role} again={() => ask(turn.question)} />
-                </li>
-              ))}
-            </ol>
-            <div ref={end} />
+    <main id="main" className="min-h-dvh min-w-0 bg-accent-wash">
+      <div className="mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-10 lg:pt-12">
+        <div className="flex items-end justify-between gap-4">
+          <div className="pb-5">
+            <h1 className="text-4xl sm:text-5xl">Ask</h1>
+            <p className="mt-2 max-w-xl leading-7">
+              {role === "parent"
+                ? "Your children’s attendance, results and timetable, or anything in the school’s notices."
+                : "Your students’ records and risk signals, or anything in the school’s notices."}{" "}
+              English and Hinglish both work.
+            </p>
           </div>
+          <Lamp on={working} />
         </div>
-      </div>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          void ask(text);
-        }}
-        className="sticky bottom-0 flex border-t border-ink bg-sheet"
-      >
-        <div aria-hidden="true" className="w-4 shrink-0 border-r-2 border-margin sm:w-16 xl:w-28" />
-        <div className="w-full max-w-3xl px-4 py-3 sm:px-10">
+
+        <form
+          ref={top}
+          onSubmit={(event) => {
+            event.preventDefault();
+            void ask(text);
+          }}
+          className="sheet relative scroll-mt-4 p-4 sm:p-5"
+        >
           <div className="flex items-end gap-3">
-            <label htmlFor="question" className="sr-only">
-              Your question
-            </label>
+            <label htmlFor="question" className="sr-only">Your question</label>
             <textarea
               id="question"
               ref={box}
@@ -218,37 +174,70 @@ export function AskDesk({
                   void ask(text);
                 }
               }}
-              className="field-sizing-content max-h-40 min-h-12 flex-1 resize-none border-b-2 border-edge bg-transparent py-2.5 text-lg placeholder:text-soft focus:border-ink focus:shadow-none focus:outline-none"
+              className="field-sizing-content max-h-40 min-h-12 min-w-0 flex-1 resize-none border-b-2 border-edge bg-transparent py-2 font-serif text-xl placeholder:text-soft focus:border-accent focus:shadow-none focus:outline-none sm:text-2xl"
             />
             {working ? (
-              <button
-                type="button"
-                onClick={() => stop.current?.abort()}
-                className="h-12 border border-ink px-5 font-medium"
-              >
-                Stop
-              </button>
+              <button type="button" onClick={() => stop.current?.abort()} className="button-quiet min-h-12 px-5 text-base">Stop</button>
             ) : (
-              <button
-                type="submit"
-                disabled={!text.trim()}
-                className="h-12 bg-ink px-5 font-medium text-paper disabled:bg-rule disabled:text-soft"
-              >
-                Ask
-              </button>
+              <button type="submit" disabled={!text.trim()} className="button min-h-12 disabled:bg-rule disabled:text-soft disabled:shadow-none">Ask</button>
             )}
           </div>
-          <p className="mt-2 flex justify-between gap-4 text-xs text-soft">
+          <p className="mt-3 flex justify-between gap-4 text-xs text-soft">
             <span>AI can be wrong. Open the stamp or the record to check.</span>
-            {text.length > LIMIT - 100 && (
-              <span className="font-mono">
-                {text.length}/{LIMIT}
-              </span>
-            )}
+            {text.length > LIMIT - 100 && <span className="font-mono">{text.length}/{LIMIT}</span>}
           </p>
-        </div>
-      </form>
+        </form>
+
+        {turns.length === 0 ? (
+          <section aria-labelledby="ideas" className="mt-10">
+            <h2 id="ideas" className="text-2xl">Try one of these</h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {ideas.map((idea, at) => (
+                <li key={idea} style={{ "--i": at } as React.CSSProperties} className="animate-arrive">
+                  <button
+                    type="button"
+                    onClick={() => ask(idea)}
+                    className="group sheet flex size-full min-h-28 flex-col justify-between gap-4 border-l-4 border-l-accent p-4 text-left transition-[translate,box-shadow] duration-150 hover:-translate-y-0.5"
+                  >
+                    <span className="text-lg leading-7">{idea}</span>
+                    <Arrow className="size-5 self-end text-accent transition-transform group-hover:translate-x-1" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <>
+            <ol reversed className="mt-8 space-y-6">
+              {turns.map((turn, at) => ({ turn, at })).reverse().map(({ turn, at }) => (
+                <li key={at} className="sheet flex animate-arrive overflow-hidden">
+                  <div aria-hidden="true" className="w-4 shrink-0 border-r-2 border-margin sm:w-12" />
+                  <div className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
+                    <h2 className="text-2xl leading-9 sm:text-[1.75rem]">{turn.question}</h2>
+                    <Answer turn={turn} role={role} again={() => ask(turn.question)} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <button type="button" onClick={startAgain} className="button-quiet mt-6 bg-sheet">New conversation</button>
+          </>
+        )}
+      </div>
     </main>
+  );
+}
+
+/** The lamp on the desk. It shines while an answer is being prepared. */
+function Lamp({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 150 120" aria-hidden="true" className="w-28 shrink-0 max-sm:hidden sm:w-40" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M40 46 12 118h80L66 46Z" fill="var(--marigold)" stroke="none" className={`transition-opacity duration-300 ${on ? "opacity-45" : "opacity-15"}`} />
+      <path d="M28 50c2-18 12-28 26-30l20 20c-8 8-28 14-46 10Z" fill="var(--accent)" />
+      <path d="M64 30 98 14l14 42-8 52M84 118h40c0-7-8-10-20-10s-20 3-20 10Z" />
+      <path d="M84 118h40c0-7-8-10-20-10s-20 3-20 10Z" fill="var(--sheet)" />
+      <path d="M10 118V108c8-3 16-2 22 2 6-4 14-5 22-2v10Z" fill="var(--sheet)" />
+      <path d="M32 110v8" />
+    </svg>
   );
 }
 
@@ -272,13 +261,12 @@ function Answer({ turn, role, again }: { turn: Turn; role: Role; again: () => vo
         {state === "stopped" && <p className="mt-4 text-soft">You stopped this answer.</p>}
       </div>
       {state === "failed" && (
-        <div role="alert" className="mt-5 border-l-4 border-marigold bg-wash px-4 py-3">
+        <div role="alert" className="mt-5 rounded-md border border-marigold bg-wash px-4 py-3">
           <p>{turn.problem}</p>
           {turn.ended ? (
             // A full page load, so that nothing of the old session stays on the screen.
-            // eslint-disable-next-line @next/next/no-html-link-for-pages
-            <a href="/?ended=1#sign-in" className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
-              Sign in again
+            <a href="/login?ended=1" className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
+              Log in again
             </a>
           ) : (
             <button type="button" onClick={again} className="min-h-11 font-medium underline underline-offset-4">

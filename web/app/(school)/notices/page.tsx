@@ -22,14 +22,8 @@ export default async function Notices({ searchParams }: PageProps<"/notices">) {
   const places = Object.fromEntries(classes.map((one) => [one.id, className(one)]));
   if (!status) {
     return (
-      <Page title="Notices" intro="What the school has told you, newest first. Open a line to read it.">
-        <div className="mt-8 border-t border-ink">
-          {notices.length ? (
-            <NoticeBoard notices={notices} places={places} />
-          ) : (
-            <p className="py-10 text-soft">The school has not sent any notices yet.</p>
-          )}
-        </div>
+      <Page title="Notices" intro="What the school has told you. The newest sheet is the largest.">
+        <NoticeBoard notices={notices} places={places} />
       </Page>
     );
   }
@@ -40,30 +34,28 @@ export default async function Notices({ searchParams }: PageProps<"/notices">) {
   return (
     <Page
       title="Notices"
-      intro={`${counted(notices.length, "notice")}. The assistant answers from ${usable} of them and leaves out those that a newer one replaces.`}
+      intro={`The assistant answers from ${usable} of ${counted(notices.length, "notice")} and leaves out those that a newer one replaces.`}
+      tabs={
+        <Tabs
+          label="Readers"
+          tabs={[
+            { href: "/notices", name: "All", chosen: !chosen },
+            ...Object.entries(FILTERS).map(([key, name]) => ({ href: `/notices?for=${key}`, name, chosen: key === chosen })),
+          ]}
+        />
+      }
     >
-      <UploadNotice
-        classes={classes.map((one) => ({ id: one.id, name: className(one) }))}
-        current={notices
-          .filter((notice) => index[notice.id]?.replaced_by === null)
-          .map(({ id, title, audience, class_id }) => ({ id, title, audience, class_id }))}
-      />
-      <Tabs
-        label="Readers"
-        tabs={[
-          { href: "/notices", name: "All", chosen: !chosen },
-          ...Object.entries(FILTERS).map(([key, name]) => ({
-            href: `/notices?for=${key}`,
-            name,
-            chosen: key === chosen,
-          })),
-        ]}
-      />
-      {shown.length ? (
-        <NoticeBoard notices={shown} places={places} index={index} />
-      ) : (
-        <p className="border-b border-rule py-10 text-soft">No notices here yet. Add the first one above.</p>
-      )}
+      <div className="space-y-8">
+        <UploadNotice
+          classes={classes.map((one) => ({ id: one.id, name: className(one) }))}
+          current={notices
+            .filter((notice) => index[notice.id]?.replaced_by === null)
+            .map(({ id, title, audience, class_id }) => ({ id, title, audience, class_id }))}
+        />
+        <div key={chosen}>
+          <NoticeBoard notices={shown} places={places} index={index} />
+        </div>
+      </div>
     </Page>
   );
 }

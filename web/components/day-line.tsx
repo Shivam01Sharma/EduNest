@@ -62,6 +62,18 @@ export function DayLine({ slots, today }: { slots: Slot[]; today: number }) {
           <span className="block size-full rounded-md bg-accent" />
         </span>
         <ol>
+          {periods.slice(1).map((one, at) => {
+            const before = periods[at]!;
+            if (minuteOf(one.starts_at) === minuteOf(before.ends_at)) return null;
+            return (
+              <li key={`break ${one.period}`} style={place(before.ends_at, one.starts_at)} className={`${spot} p-0.5`}>
+                <span className="flex size-full items-center gap-4 overflow-hidden px-3 text-sm text-soft max-md:border-y max-md:border-dashed max-md:border-edge md:flex-col md:justify-center md:gap-1 md:border-x md:border-dashed md:border-edge md:px-0.5">
+                  <span className="font-mono text-xs max-md:w-10">{clock(before.ends_at)}</span>
+                  Break
+                </span>
+              </li>
+            );
+          })}
           {periods.map((one) => {
             const now = one === current;
             const over = live && !now && minuteOf(one.ends_at) <= minute;

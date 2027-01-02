@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Columns, Count, LineChart, Progress, Ring, Status } from "@/components/charts";
+import { Empty } from "@/components/empty";
 import { Bell as BellMark, Next } from "@/components/icons";
 import { Page, Tabs } from "@/components/page";
 import { SidePanel } from "@/components/side-panel";
 import { TrendBars } from "@/components/trend-bars";
 import { longDate } from "@/lib/dates";
-import { average, counted } from "@/lib/school";
+import { average, className, counted } from "@/lib/school";
 import { get, only } from "@/lib/server";
-import type { Bell, BellStudent, Trend } from "@/lib/types";
+import type { Bell, BellStudent, ClassRow, Trend } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Early Bell" };
 
@@ -127,7 +128,7 @@ function Line({ student, order }: { student: BellStudent; order: number }) {
 }
 
 /** The morning in figures: how many, where, and how their attendance has moved. */
-function Morning({ bell, shown, chosen }: { bell: Bell; shown: BellStudent[]; chosen?: string }) {
+function Morning({ bell, shown, chosen, scored }: { bell: Bell; shown: BellStudent[]; chosen?: string; scored: Map<string, number> }) {
   const falling = (key: "attendance" | "marks") => shown.filter((one) => one[key].direction === "falling").length;
   const figures = [
     { value: shown.filter((one) => one.absent_last_day).length, name: "absent on the last marked day" },
@@ -137,8 +138,9 @@ function Morning({ bell, shown, chosen }: { bell: Bell; shown: BellStudent[]; ch
   const classes = bell.classes.map((name) => ({
     name,
     count: bell.students.filter((one) => one.class_name === name).length,
+    of: scored.get(name) ?? 0,
   }));
-  const most = Math.max(...classes.map(({ count }) => count), 1);
+  const whole = chosen ? (scored.get(chosen) ?? 0) : bell.students_scored;
   return (
     <section aria-label="This morning in figures" className="sheet mb-8 grid gap-px overflow-hidden bg-rule lg:grid-cols-[1.15fr_1fr]">
       <div className="bg-sheet p-5 sm:p-6">
@@ -146,11 +148,11 @@ function Morning({ bell, shown, chosen }: { bell: Bell; shown: BellStudent[]; ch
           <Ring
             parts={[
               { value: shown.length, look: "stroke-brick" },
-              { value: (chosen ? bell.students.length : bell.students_scored) - shown.length, look: "stroke-rule" },
+              { value: whole - shown.length, look: "stroke-rule" },
             ]}
           >
             <span className="block text-4xl font-semibold"><Count value={shown.length} /></span>
-            <span className="text-xs text-soft">{chosen ? `of ${bell.students.length} flagged` : `of ${bell.students_scored} scored`}</span>
+            <span className="text-xs text-soft">of {whole} scored</span>
           </Ring>
           <ul className="space-y-3">
             {figures.map(({ value, name }) => (
@@ -162,15 +164,18 @@ function Morning({ bell, shown, chosen }: { bell: Bell; shown: BellStudent[]; ch
           </ul>
         </div>
         {!chosen && classes.length > 1 && (
-          <ul aria-label="Flagged in each class" className="mt-6 space-y-2.5 border-t border-rule pt-5">
-            {classes.map(({ name, count }, at) => (
-              <li key={name} className="grid grid-cols-[3rem_1fr_6rem] items-center gap-3 text-sm">
-                <span className="font-mono">{name}</span>
-                <Progress percent={(count / most) * 100} look="bg-brick" order={at} />
-                <span>{counted(count, "student")}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 border-t border-rule pt-5">
+            <h2 id="by-class" className="mb-3 font-sans text-sm font-medium tracking-normal">Flagged, of the students scored in each class</h2>
+            <ul aria-labelledby="by-class" className="space-y-2.5">
+              {classes.map(({ name, count, of }, at) => (
+                <li key={name} className="grid grid-cols-[3rem_1fr_4.5rem] items-center gap-3 text-sm">
+                  <span className="font-mono">{name}</span>
+                  <Progress percent={of ? (count / of) * 100 : 0} look="bg-brick" order={at} />
+                  <span>{count} of {of}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
       <div className="min-w-0 bg-sheet p-5 sm:p-6">
@@ -185,7 +190,11 @@ function Morning({ bell, shown, chosen }: { bell: Bell; shown: BellStudent[]; ch
 
 export default async function EarlyBell({ searchParams }: PageProps<"/early-bell">) {
   await only("teacher", "admin");
-  const [bell, { class: wanted }] = await Promise.all([get<Bell>("/early-bell"), searchParams]);
+  const [bell, classes, { class: wanted }] = await Promise.all([get<Bell>("/early-bell"), get<ClassRow[]>("/classes"), searchParams]);
+  // The list for a class has one entry for each student with a score. Only their number is used here.
+  const scored = new Map(
+    await Promise.all(classes.map(async (one) => [className(one), (await get<unknown[]>(`/classes/${one.id}/risk`)).length] as const)),
+  );
   const chosen = bell.classes.find((name) => name === wanted);
   const shown = bell.students.filter((student) => !chosen || student.class_name === chosen);
   return (
@@ -221,7 +230,7 @@ export default async function EarlyBell({ searchParams }: PageProps<"/early-bell
       <div key={chosen ?? "all"}>
         {shown.length > 0 ? (
           <>
-            <Morning bell={bell} shown={shown} chosen={chosen} />
+            <Morning bell={bell} shown={shown} chosen={chosen} scored={scored} />
             <ol className="sheet overflow-hidden">
               {shown.map((student, at) => (
                 <Line key={student.student_id} student={student} order={at} />
@@ -229,11 +238,11 @@ export default async function EarlyBell({ searchParams }: PageProps<"/early-bell
             </ol>
           </>
         ) : (
-          <p className="sheet p-6 leading-7 text-soft">
+          <Empty art="register" title={bell.students_scored === 0 ? "Nothing to score yet" : "A quiet morning"}>
             {bell.students_scored === 0
-              ? "No student here has a learning record yet, so there is nothing to score."
+              ? "No student here has a learning record yet."
               : "No student here is above the model’s limit. That is not a promise that everyone is fine."}
-          </p>
+          </Empty>
         )}
       </div>
       {bell.note && (

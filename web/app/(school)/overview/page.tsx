@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Count, Ring } from "@/components/charts";
+import { BellLine, Child, Paper, People } from "@/components/icons";
 import { Page, Register } from "@/components/page";
+import { SchoolDrawing } from "@/components/school-drawing";
+import { Tile } from "@/components/tile";
 import { longDate, shortDate } from "@/lib/dates";
-import { className, counted } from "@/lib/school";
+import { className, counted, readers } from "@/lib/school";
 import { get, getSchool, only } from "@/lib/server";
 import type { Bell, ClassRow, FullNotice, IndexStatus, Mark, Person, Student } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Overview" };
 
-const more = "inline-flex min-h-11 items-center font-medium underline decoration-marigold decoration-2 underline-offset-4";
+const KINDS = [
+  { key: "present", name: "Present", ring: "stroke-leaf", box: "bg-leaf" },
+  { key: "late", name: "Late", ring: "stroke-marigold", box: "bg-marigold" },
+  { key: "absent", name: "Absent", ring: "stroke-ink/45", box: "bg-ink/45" },
+] as const;
 
 export default async function Overview() {
   await only("admin");
@@ -27,69 +35,106 @@ export default async function Overview() {
   );
   const people = (role: string) => users.filter((user) => user.role === role).length;
   const searchable = index.filter((one) => one.parts > 0 && one.replaced_by === null).length;
-  const figures: [number, string][] = [
-    [students.length, "students"],
-    [people("teacher"), "teachers"],
-    [people("parent"), "parents"],
-    [classes.length, "classes"],
-  ];
+  const number = (of: Mark[], status: Mark["status"]) => of.filter((mark) => mark.status === status).length;
+  const all = marks.flat();
+  const came = all.length - number(all, "absent");
   return (
-    <Page title={school.name} intro={`${school.city}. Today is ${longDate(new Date())}.`}>
-      <dl className="mt-8 grid grid-cols-2 border-y border-ink sm:grid-cols-4">
-        {figures.map(([number, what]) => (
-          <div key={what} className="flex flex-col-reverse border-rule py-5 pl-5 odd:pl-0 even:border-l sm:border-l sm:pl-6 sm:odd:pl-6 sm:first:border-l-0 sm:first:pl-0">
-            <dt className="mt-1 text-soft">{what}</dt>
-            <dd className="font-mono text-4xl tracking-tight">{number}</dd>
+    <Page
+      title={school.name}
+      top={longDate(new Date())}
+      intro={`${school.city}. ${counted(classes.length, "class", "classes")}, one page.`}
+      art={<SchoolDrawing view="60 20 640 480" fit="xMaxYMax meet" className="h-48 w-64" />}
+    >
+      <div className="space-y-10">
+        <section aria-labelledby="in-school" className="sheet grid gap-px overflow-hidden bg-rule lg:grid-cols-[22rem_minmax(0,1fr)]">
+          <div className="bg-sheet p-5 sm:p-7">
+            <h2 id="in-school" className="text-2xl">{day ? "Who was in school" : "No attendance yet"}</h2>
+            {all.length > 0 && day ? (
+              <>
+                <p className="mt-1 text-soft">{longDate(day)}, the last day marked</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-5">
+                  <Ring parts={KINDS.map(({ key, ring }) => ({ value: number(all, key), look: ring }))}>
+                    <span className="block text-4xl font-semibold"><Count value={came} /></span>
+                    <span className="text-xs text-soft">of {all.length} came</span>
+                  </Ring>
+                  <ul className="space-y-2">
+                    {KINDS.map(({ key, name, box }) => (
+                      <li key={key} className="grid grid-cols-[1rem_4rem_auto] items-center gap-2">
+                        <span aria-hidden="true" className={`size-3 rounded-xs ${box}`} />
+                        {name}
+                        <span className="font-mono">{number(all, key)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <p className="mt-2 leading-7 text-soft">The ring fills when a teacher marks the first day.</p>
+            )}
           </div>
-        ))}
-      </dl>
+          <div className="min-w-0 bg-sheet px-5 py-4 sm:px-7">
+            <Register
+              caption="Attendance and flags of each class"
+              head={["Class", "Students", "Attendance", "Flagged"]}
+              empty="No classes have been entered yet."
+              lines={classes.map((one, at) => {
+                const name = className(one);
+                const own = marks[at] ?? [];
+                const words = own.length
+                  ? KINDS.map(({ key, name }) => `${number(own, key)} ${name.toLowerCase()}`).join(", ")
+                  : "Not marked";
+                return {
+                  key: one.id,
+                  cells: [
+                    { text: name, node: <Link href={`/classes?class=${name}`} className="link">{name}</Link> },
+                    { text: String(students.filter((student) => student.class_id === one.id).length), mono: true },
+                    {
+                      text: words,
+                      node: (
+                        <span className="block min-w-44">
+                          {own.length > 0 && (
+                            <span aria-hidden="true" className="mb-1.5 flex h-2.5 origin-left animate-widen gap-0.5 overflow-hidden rounded-full">
+                              {KINDS.map(({ key, box }) => <span key={key} className={box} style={{ width: `${(number(own, key) / own.length) * 100}%` }} />)}
+                            </span>
+                          )}
+                          <span className="text-sm">{words}</span>
+                        </span>
+                      ),
+                    },
+                    { text: String(bell.students.filter((student) => student.class_name === name).length), mono: true },
+                  ],
+                };
+              })}
+            />
+            <p className="py-3 text-sm text-soft">Flags are a model’s estimate from demo data, not a verdict.</p>
+          </div>
+        </section>
 
-      <h2 className="mt-14 text-2xl">Classes</h2>
-      <p className="mt-2 mb-4 max-w-2xl leading-7 text-soft">
-        {day ? `Attendance is from ${longDate(day)}, the last day marked.` : "No attendance has been marked yet."}{" "}
-        Flags are a model’s estimate from demo data, not a verdict.
-      </p>
-      <Register
-        caption="Attendance and flags of each class"
-        head={["Class", "Students", "Present", "Late", "Absent", "Flagged"]}
-        empty="No classes have been entered yet."
-        lines={classes.map((one, at) => {
-          const count = (status: string) =>
-            marks[at]?.length ? String(marks[at].filter((mark) => mark.status === status).length) : "Not marked";
-          const name = className(one);
-          return {
-            key: one.id,
-            cells: [
-              { text: name },
-              { text: String(students.filter((student) => student.class_id === one.id).length), mono: true },
-              ...["present", "late", "absent"].map((status) => ({ text: count(status), mono: true })),
-              { text: String(bell.students.filter((student) => student.class_name === name).length), mono: true },
-            ],
-          };
-        })}
-      />
-      <p className="mt-3 flex flex-wrap gap-x-8">
-        <Link href="/classes" className={more}>Open the classes</Link>
-        <Link href="/early-bell" className={more}>See who is flagged, and why</Link>
-      </p>
+        <nav aria-label="The school in numbers" className="sheet grid gap-px overflow-hidden bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          <Tile href="/people" Mark={Child} name="Students" note={`In ${counted(classes.length, "class", "classes")}`}><Count value={students.length} /></Tile>
+          <Tile href="/people?show=teachers" Mark={People} name="Teachers" note={`And ${counted(people("parent"), "parent")}`}><Count value={people("teacher")} /></Tile>
+          <Tile href="/early-bell" Mark={BellLine} name="Flagged" note={`Of ${bell.students_scored} students scored`}><Count value={bell.students.length} /></Tile>
+          <Tile href="/notices" Mark={Paper} name="Notices" note={`The assistant answers from ${searchable}`}><Count value={notices.length} /></Tile>
+        </nav>
 
-      <h2 className="mt-14 text-2xl">Latest notices</h2>
-      <p className="mt-2 mb-4 max-w-2xl leading-7 text-soft">
-        The assistant can answer from {searchable} of {counted(notices.length, "notice")}. The others were
-        replaced by newer ones or are not indexed.
-      </p>
-      <ul className="border-t border-rule">
-        {notices.slice(0, 4).map((notice) => (
-          <li key={notice.id} className="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-3">
-            <span className="font-medium">{notice.title}</span>
-            <span className="font-mono text-sm text-soft">{shortDate(notice.published_on)}</span>
-          </li>
-        ))}
-        {notices.length === 0 && <li className="border-b border-rule py-6 text-soft">No notices yet.</li>}
-      </ul>
-      <p className="mt-3">
-        <Link href="/notices" className={more}>Manage notices</Link>
-      </p>
+        <section aria-labelledby="latest">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="latest" className="text-3xl">Latest on the board</h2>
+            <Link href="/notices" className="link inline-flex min-h-11 items-center">Open the notice board</Link>
+          </div>
+          {notices.length === 0 && <p className="mt-3 text-soft">No notices yet.</p>}
+          <ul className="felt mt-3 grid gap-5 rounded-lg p-5 empty:hidden sm:grid-cols-3 sm:p-7">
+            {notices.slice(0, 3).map((notice) => (
+              <li key={notice.id} className="sheet relative rounded-sm p-5 pt-9 odd:-rotate-[0.6deg]">
+                <span aria-hidden="true" className="absolute top-3 left-1/2 size-4 -translate-x-1/2 rounded-full bg-marigold shadow-md ring-1 ring-navy/40" />
+                <p className="font-mono text-xs text-soft">{shortDate(notice.published_on)}</p>
+                <h3 className="mt-1 text-xl">{notice.title}</h3>
+                <p className="mt-3 text-sm text-soft">{readers(notice.audience, notice.class_id ? className(classes.find((one) => one.id === notice.class_id)!) : undefined)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </Page>
   );
 }

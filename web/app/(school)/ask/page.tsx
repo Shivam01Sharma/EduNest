@@ -10,16 +10,23 @@ async function suggestions(role: string): Promise<string[]> {
   if (role === "parent") {
     const child = (await get<Student[]>("/students"))[0]?.full_name;
     return [
-      ...(child ? [`Is ${child}'s attendance enough for the annual exams?`, `How did ${child} do in the Mid-Term?`] : []),
+      ...(child
+        ? [
+            `Is ${child}'s attendance enough for the annual exams?`,
+            `How did ${child} do in the Mid-Term?`,
+            `What is ${child}'s timetable on Monday?`,
+          ]
+        : []),
       "Winter break kab se kab tak hai?",
     ];
   }
   const first = (await get<ClassRow[]>("/classes"))[0];
   const place = first && `${first.grade}-${first.section}`;
-  return [
+  const shared = [
     ...(place ? [`How many students in ${place} are flagged for risk?`, `What is the timetable of ${place} on Monday?`] : []),
     "What attendance do students need for the annual exams?",
   ];
+  return [...shared, role === "admin" ? "When is the next parent-teacher meeting?" : "Winter break kab se kab tak hai?"];
 }
 
 async function savedChat(id: number): Promise<SavedMessage[] | null> {

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { AttendanceMonths } from "@/components/attendance-months";
 import { Columns, Count, LineChart, Progress, Ring, Spark } from "@/components/charts";
 import { DayLine } from "@/components/day-line";
-import { Calendar, Clock, Marks, Next } from "@/components/icons";
+import { Empty } from "@/components/empty";
+import { Calendar, Clock, Marks } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { Page, Register, Tabs } from "@/components/page";
+import { Tile } from "@/components/tile";
 import { Timetable } from "@/components/timetable";
 import { shortDate } from "@/lib/dates";
 import { average, className, counted, weekdayToday } from "@/lib/school";
@@ -29,31 +31,6 @@ const DAYS_BY = [
   { key: "absent", name: "Absent", letter: "A", ring: "stroke-marigold", box: "bg-marigold text-navy" },
 ] as const;
 
-/** A tile with one figure that leads to its part of the page. */
-function Tile({ href, Mark, name, note, children, trend }: {
-  href: string;
-  Mark: typeof Clock;
-  name: string;
-  note: string;
-  children: React.ReactNode;
-  trend?: React.ReactNode;
-}) {
-  return (
-    <a href={href} className="group flex flex-col bg-sheet p-5 transition-colors hover:bg-accent-wash focus-visible:z-10">
-      <span className="flex items-center gap-2 text-sm font-medium">
-        <Mark className="size-5 text-accent" />
-        {name}
-        <Next className="ml-auto size-4 text-soft transition-transform group-hover:translate-x-1" />
-      </span>
-      <span className="mt-3 flex items-end justify-between gap-4 pr-1">
-        <span className="text-4xl font-semibold tracking-tight">{children}</span>
-        {trend}
-      </span>
-      <span className="mt-2 text-sm text-soft">{note}</span>
-    </a>
-  );
-}
-
 export default async function Children({ searchParams }: PageProps<"/children">) {
   await only("parent");
   const [children, classes, { child: wanted }] = await Promise.all([
@@ -64,8 +41,8 @@ export default async function Children({ searchParams }: PageProps<"/children">)
   const child = children.find((one) => String(one.id) === wanted) ?? children[0];
   if (!child) {
     return (
-      <Page title="Children" intro="No child is linked to your account yet. Please ask the school office.">
-        {null}
+      <Page title="Children">
+        <Empty art="nest" title="No child is linked to your account yet">Please ask the school office to link your child.</Empty>
       </Page>
     );
   }
