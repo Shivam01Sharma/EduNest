@@ -14,7 +14,7 @@ Read `docs/SPEC.md` for product and technical details.
 | 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
 | 6 Web app | Done: all pages for teacher, parent and admin, The Wall and Proof |
 | P6 Design | Done: logo, drawn school, new design of every page, Features and School login. See `docs/PAGES.md` |
-| P7 Levels and classes | Not started |
+| P7 Levels and classes | Done: IDs with limits, CSV import, staff levels, classes, timetable with substitutes, settings, history. See `docs/SPEC.md` |
 | P8 Student login and homework | Not started |
 | P9 Teacher, head, principal | Not started |
 | P10 Parent, admin, notices, reports | Not started |
@@ -29,8 +29,8 @@ Read `docs/SPEC.md` for product and technical details.
 | P19 Online demo | Not started |
 | P20 README, interview notes, resume | Not started |
 
-All checks: 1,212 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
-13 unit and 39 browser tests (2027-01-02).
+All checks: 1,308 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-02), and in `web/`
+13 unit and 42 browser tests (2027-01-02).
 
 ## Commands
 
@@ -44,8 +44,11 @@ uv run python -m scripts.localdb start         # project database on port 55432 
 uv run python -m scripts.bootstrap             # roles and database (--recreate deletes the data)
 uv run python -m alembic upgrade head
 uv run python -m app.seed                      # demo data (--reset replaces it)
+uv run python -m app.seed_base                 # adds levels, departments, bell times to existing demo data
 uv run python -m uvicorn app.main:app --reload # http://localhost:8000/docs
 uv run python -m scripts.check                 # backend and ml: lint, format, drift, all tests
+uv run python -m scripts.check people levels   # only lint, format and these test files
+uv run python -m scripts.keep_check restore    # database for the 16 waiting AI cases, see docs/ASSISTANT.md
 ```
 
 Risk model, from `ml/`. The saved model is in Git, so these are needed only to rebuild it.
@@ -97,12 +100,14 @@ The browser tests use `scripts.web_testapi`: the real API on database `edunest_w
 model. They also start the site without result files, on port 3011. If port 3010 is in use, set `WEB_PORT`. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
 
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
-Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
+Demo logins: `admin`, `principal`, `viceprincipal`, `head1`..`head3`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
 `lotus-lake.example` or `banyan-hill.example`. Password: `DEMO_PASSWORD` in `.env`.
 
 ## Folders
 
 - `backend/app` API: `scope.py` role limits, `db.py` school setting, `security.py` login, `seed.py`
+- `backend/app/routers`: `people.py` IDs and import, `building.py` classes and settings, `timetable.py`;
+  `changes.py` history and clear conflicts; `seed_base.py` the demo school's levels
 - `backend/app/risk.py` scores and reasons
 - `ml/risk` features, training, test; `ml/artifacts` saved models; `data/` download script;
   `results/` measured results
@@ -155,6 +160,7 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   `5730998991a2b7349c4253ed7881f339bd43d005949b655edc616cca8caf21dd`.
 - Also works: Next.js 16.5.3 with Turbopack, Tailwind 4.3.5, Playwright 1.66.1 with the installed Edge.
   TypeScript stays at 5.9 and ESLint at 9, which the Next.js lint rules support.
+- Also works: pillow 13.0.0, which redraws school logos.
 - Also works: onnxruntime 1.32.0, onnx 1.24.0. Training the search model needs too much memory here.
 - Missing: Docker and WSL.
 - `docker-compose.yml` has not been run yet, because Docker is not installed.

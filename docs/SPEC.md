@@ -8,13 +8,22 @@ data is fully separate. Status and commands are in `CLAUDE.md`.
 
 | Role | Can see | Can change | Never sees |
 |---|---|---|---|
-| Admin | Everything in own school | Notices, attendance, results | Other schools |
+| Admin | Everything in own school | IDs, levels, classes, subjects, departments, timetable, settings, notices, attendance, results | Other schools |
+| Principal, vice principal (a level of a teacher login) | The whole school: classes, attendance, results, risk, all people | Nothing through the level | IDs cannot be changed; other schools |
+| Head of department | Class lists, timetables and results of the department's subjects, in every class that has them | Nothing through the department | Risk and attendance, unless also a teacher of the class |
+| Class teacher | Own class: students, attendance, all results, risk | Attendance | Other classes |
+| Subject teacher | Classes they teach: students, attendance, risk, and results of their own subject only | Attendance; results of the subject they teach there | Other subjects' results, other classes |
+| Substitute, for one lesson | List and timetable of that class, on that day only | Attendance of that day | Everything else of the class |
 | Teacher | Own classes: students, attendance, results, timetable. Notices for all or teachers | Attendance of own classes; results of the subject they teach there | Other classes, other schools |
 | Parent | Own children: attendance, results, class timetable. Notices for all or parents | Nothing | Other children, any risk score or hint of one |
 
-Risk (Phase 2 onward): admins, and teachers for their own classes only.
+Risk: admins, principals, vice principals, and teachers for their own classes only. Never a head through the
+department alone, and never a substitute.
 
-Out of scope: super admin, student and counselor logins, fees and payments, library, badges,
+Head, class teacher and subject teacher are not stored as levels. They follow from `departments.head_id`,
+`classes.class_teacher_id` and `teacher_assignments`, so a change of these changes the access at the next request.
+
+Student login comes in P8 and the super admin in P11. Out of scope: counselor logins, fees and payments, library, badges,
 mood check-ins, safety reports, chat between people.
 
 ## Data model
@@ -23,12 +32,17 @@ Every table except `schools` has `id` and `school_id`.
 
 | Table | Main columns |
 |---|---|
-| `schools` | name, slug, city, is_demo |
-| `users` | email (unique, lowercase), password_hash, full_name, role, is_active |
+| `schools` | name, slug, city, is_demo, code (for login names), next_login_no, staff_limit, student_limit, academic_year, week_days, logo_version |
+| `users` | login_name (unique), email (may be empty; unique, lowercase), password_hash, full_name, role, level (principal, vice_principal), is_active, must_change_password, is_fixed (one-click demo accounts) |
 | `user_sessions` | user, token_hash (SHA-256), created_at, expires_at |
-| `classes` | grade, section, academic_year |
-| `subjects` | code, name |
-| `students` | class, admission_no, roll_no, full_name |
+| `classes` | grade, section, academic_year, class_teacher |
+| `subjects` | code, name, department |
+| `departments` | name, head |
+| `school_periods` | period, starts_at, ends_at |
+| `school_logos` | the logo as a small PNG |
+| `substitutions` | day, period, class, subject, absent teacher, substitute |
+| `changes` | who, when, kind, what: the history. The API can only add lines |
+| `students` | class, admission_no, roll_no, full_name, login_name, is_active |
 | `parent_links` | parent, student |
 | `teacher_assignments` | teacher, class, subject |
 | `attendance` | student, day, status: present, absent, late. One row per student and day |
@@ -51,7 +65,7 @@ Every table except `schools` has `id` and `school_id`.
    policy to the table owner too.
 4. **Foreign keys** use `(school_id, id)`, so a row cannot point at another school's row.
 5. **Database roles:** `edunest_app` (API) owns nothing, cannot bypass RLS and can write only
-   sessions, attendance, results, notices, notice parts and chats. `edunest_owner` runs migrations and the seed. The
+   the tables and columns it needs (migration 0006 lists them). It cannot change a school's ID limits. `edunest_owner` runs migrations and the seed. The
    superuser only creates roles and databases.
 
 Login happens before the school is known. An extra read-only policy shows one user by exact email
@@ -64,8 +78,31 @@ not against someone who can run any SQL as the API role. So there is no free-for
 
 Argon2id hashes. Random 256-bit session token in an httpOnly, SameSite=Lax cookie, `Secure` when
 `COOKIE_SECURE=true`. Only the token's hash is stored. Sessions end after 12 hours or at logout.
-Deactivating a user works at once. Login rate limiting is part of P18. In Phase 6 the website
-must reach the API through its own domain so that the cookie stays same-site.
+Deactivating a user works at once. The website reaches the API through its own domain, so the cookie stays
+same-site.
+
+- Login name or email, and a password. Login names are made from the school code ("neem-0142") and never reused.
+- Only an admin creates IDs. The random starting password is shown once and is stored only as a hash. Until it is
+  changed, every other address answers 403.
+- After 8 wrong tries for one name from one address, 40 for one name or 60 from one address in 15 minutes, login
+  answers 429 (`app/limits.py`, in memory, per API process). Right logins are not counted.
+
+## People, limits and timetable
+
+- **ID limits:** active admins and teachers count as staff, active students as students. A trigger on each table
+  counts again with the school row locked, so two adds at the same time cannot pass the limit. Parents have no limit.
+- **Nobody is deleted.** An ID is switched off and can come back. The API role has no right to delete people,
+  classes or subjects.
+- The last active admin, the own account and the one-click demo accounts cannot be switched off. Nobody can give
+  the super admin role.
+- **CSV import:** students, teachers or parents, up to 200 lines. First a preview with one reason per wrong line,
+  then all lines are saved in one transaction, or none.
+- **Timetable:** one teacher for each subject in a class. The API explains a clash; PostgreSQL's unique rules on
+  class and teacher refuse it as well. A substitute gets access for that class and day only.
+- **Logo:** PNG, JPEG or WebP up to 1 MB. The API opens the picture and draws a new PNG of at most 256 px, so
+  nothing else in the file survives. SVG is refused.
+- **History:** every change of an admin adds one line, without passwords, emails or other private text.
+- A school has one school year. A new year moves all classes to it; moving students up a grade is not built.
 
 ## API
 
@@ -74,7 +111,16 @@ Interactive docs: `/docs`.
 
 | Method and path | Who |
 |---|---|
-| POST `/auth/login`, POST `/auth/logout`, GET `/auth/me` | everyone |
+| POST `/auth/login`, POST `/auth/logout`, GET `/auth/me`, POST `/auth/password` | everyone |
+| GET `/id-limits`, POST `/people`, `/people/import`, PATCH `/users/{id}`, `/students/{id}` | admin |
+| POST `/users/{id}/password`, PUT `/users/{id}/active`, `/users/{id}/children`, `/students/{id}/active` | admin |
+| GET `/people/students` (also switched off) | admin, principal, vice principal |
+| GET `/setup`, `/history`; PUT `/school/settings`; POST, DELETE `/school/logo` | admin |
+| GET `/school/logo` | all roles |
+| GET `/school/settings`, `/departments`, `/classes/{id}/teachers` | admin, teacher |
+| POST, PATCH `/classes`, `/subjects`, `/departments`; PUT `/classes/{id}/subjects/{id}` | admin |
+| GET `/timetable`, `/substitutions` | admin, principal, vice principal |
+| PUT, DELETE `/classes/{id}/timetable/{weekday}/{period}`; POST, DELETE `/substitutions` | admin |
 | GET `/school`, `/subjects` | all roles |
 | GET `/classes`, `/classes/{id}/timetable` | all roles, own scope |
 | GET `/classes/{id}/students` | admin, teacher |
@@ -92,7 +138,7 @@ Interactive docs: `/docs`.
 | GET `/wall`, GET `/wall/questions/{key}`, POST `/wall/attacks/{key}` (fixed lists only) | everyone, limited |
 | GET, DELETE `/chats`, `/chats/{id}` | each user, own chats only |
 | GET `/teacher-assignments` | admin, teacher (own) |
-| GET `/users`, `/parent-links` | admin |
+| GET `/users`, `/parent-links` | admin, principal, vice principal |
 
 ## Demo data
 
@@ -205,10 +251,10 @@ emoji icons, rows of identical cards, stock photos or fake testimonials.
 Code: `web/` (Next.js). All pages are listed in `docs/PAGES.md`.
 
 - Pages read the API on the server with the session cookie. The browser itself may call only
-  `/api/wall/...`, `/api/assistant`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
-- Login: `/login` takes an email and a password through a server action, which passes the API's session
-  cookie on. A wrong email and a wrong password get the same answer. Demo login: the browser sends a role,
-  and the server adds the password. Limits on login attempts do not exist yet; they belong to P18.
+  `/api/wall/...`, `/api/assistant`, `/api/school/logo`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
+- Login: `/login` takes a login name or an email, and a password, through a server action, which passes the API's session
+  cookie on. A wrong name and a wrong password get the same answer. Demo login: the browser sends a role,
+  and the server adds the password. The visitor's address goes with it for the login limit.
 - The landing sample holds four answers from the assistant's test run, copied unchanged by
   `scripts.web_sample`, which checks each quote against its notice.
 - Early Bell trends: attendance compares the last three school weeks with the three before, marks
