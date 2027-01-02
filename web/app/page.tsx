@@ -48,11 +48,11 @@ export default function Landing() {
         <div className="school-sky day-starts relative overflow-hidden">
           <div className="mx-auto max-w-[90rem]">
             <div className="relative z-10 px-5 pt-10 text-center sm:px-8 lg:pt-12">
-              <h1 className="text-[3rem] leading-[1.02] tracking-tight text-(--d-text) sm:text-[4.75rem] lg:text-[5.75rem]">
+              <h1 className="text-[2.75rem] leading-[1.05] tracking-tight text-balance text-(--d-text) sm:text-[4.25rem] lg:text-[5rem]">
                 <Tagline lines />
               </h1>
               {/* What the birds are doing in the picture, and what EduNest does (globals.css, "The story"). */}
-              <ol className="says mt-9 font-serif text-xl leading-8 text-balance text-link sm:mt-11 sm:text-3xl sm:leading-10">
+              <ol className="says mt-9 font-serif text-xl leading-8 text-balance text-(--d-text) sm:mt-11 sm:text-2xl">
                 {STORY.map((line, at) => <li key={line} style={{ "--i": at } as React.CSSProperties}>{line}</li>)}
               </ol>
               <p className="mt-6 flex animate-arrive flex-wrap justify-center gap-3 [--wait:200ms]">
@@ -63,7 +63,7 @@ export default function Landing() {
                 <a href="#answers" className="button-quiet min-h-12 bg-sheet px-5 text-base">See how it answers</a>
               </p>
             </div>
-            <SchoolDrawing birds className="mt-3 h-[17rem] w-full overflow-visible sm:h-[24rem] lg:h-[25rem]" />
+            <SchoolDrawing birds view="-110 -10 980 470" className="mt-3 h-[17rem] w-full overflow-visible sm:h-[24rem] lg:h-[25rem]" />
           </div>
           <StillButton className="right-4 bottom-4" />
         </div>

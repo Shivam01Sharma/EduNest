@@ -54,7 +54,7 @@ function Bird() {
 /** The big tree where the birds live: one bird sits in the nest while the other two fly. */
 function NestTree() {
   return (
-    <g>
+    <g transform="translate(-74 0)">
       <Line at={4} fill={WALL} d="M-62 348C-98 344-106 300-76 284-88 248-46 222-18 240 2 214 48 226 50 258 78 270 76 318 46 328 38 352 4 356-10 344-26 358-50 358-62 348Z" />
       <Line at={5} strokeWidth="1.300" opacity="0.5" d="M-70 306q9-9 18 0M-46 272q9-9 18 0M-44 328q9-9 18 0M28 312q9-9 18 0M-2 262q7-7 14 0" />
       <Line at={4} fill={TINT} d="M-26 440c8-28 9-56 5-88l-21-27M8 440c-7-26-9-50-6-78l28-38M-21 352c6 8 15 9 23 0M-26 440q17-8 34 0" />
@@ -139,7 +139,7 @@ export function SchoolDrawing({ className = "", view = "0 -10 760 470", fit = "x
       </g>
       {birds && <Flock side="back" />}
 
-      <Tree x={-122} y={360} r={42} at={6} />
+      <Tree x={-212} y={364} r={40} at={6} />
       <NestTree />
       <Tree x={738} y={340} r={52} at={6} />
       <Tree x={812} y={366} r={38} at={7} />

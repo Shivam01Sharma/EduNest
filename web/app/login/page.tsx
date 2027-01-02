@@ -20,8 +20,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
           <Symbol plays className="size-12 sm:size-20 lg:size-24" />
           <span className="font-serif text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">EduNest</span>
         </Link>
-        <p className="relative z-10 mt-2 px-10 font-serif text-4xl xl:text-5xl max-lg:hidden"><Tagline /></p>
-        <SchoolDrawing birds view="-60 -10 800 470" className="absolute bottom-0 w-full overflow-visible max-lg:left-[24%] max-lg:h-[86%] lg:inset-x-0 lg:h-[56%]" />
+        <p className="relative z-10 mt-2 max-w-xl px-10 font-serif text-4xl leading-tight text-balance xl:text-[2.75rem] max-lg:hidden"><Tagline /></p>
+        <SchoolDrawing birds view="-120 -10 890 470" className="absolute bottom-0 w-full overflow-visible max-lg:left-[24%] max-lg:h-[86%] lg:inset-x-0 lg:h-[56%]" />
         <StillButton className="bottom-3 left-3" />
       </header>
       <main id="main" className="flex flex-col px-5 pb-10 sm:px-12 xl:px-20">
