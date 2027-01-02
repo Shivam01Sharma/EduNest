@@ -30,7 +30,7 @@ Read `docs/SPEC.md` for product and technical details.
 | P20 README, interview notes, resume | Not started |
 
 All checks: 1,212 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
-13 unit and 37 browser tests (2027-01-02).
+13 unit and 38 browser tests (2027-01-02).
 
 ## Commands
 

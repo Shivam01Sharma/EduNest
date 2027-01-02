@@ -48,7 +48,9 @@ A parent's pages never hold a risk score or a hint of one. `parent.spec.ts` and 
 | Charts | `charts.tsx` | `Count`, `LineChart`, `Columns`, `Ring`, `Progress`, `Spark`, `Status` |
 | Movement | `motion.tsx`: `Reveal`, `Glider` | A part arrives when it is reached; the mark behind a choice slides |
 | Logo | `wordmark.tsx`: `Symbol`, `Wordmark` | `plays` shows its animation once in a visit |
-| The drawn school | `school-drawing.tsx` | `view` cuts out a part. `data-hour` on a parent sets morning, lesson, homework or evening |
+| The drawn school | `school-drawing.tsx` | `view` cuts out a part. `data-hour` on a parent sets morning, lesson, homework or evening. `birds` adds the flock |
+| Stop the birds | `still-button.tsx`: `StillButton` | Needed on every picture with `birds` |
+| Page part, page top | `public.tsx`: `Section`, `Opening` | `tone`: `paper`, `sky`, `mint` or `peach`. `Opening` has the school beside the title |
 | Icons | `icons.tsx` | One style, 20 by 20 |
 
 Looks in `web/app/globals.css`: `sheet`, `button`, `button-quiet`, `link`, `field`, `marker`, `stamp`, `ruled`,

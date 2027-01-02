@@ -185,10 +185,13 @@ red margin line, stamp-style citations, one soft bell motion. Light and dark the
 emoji icons, rows of identical cards, stock photos or fake testimonials.
 
 - **Logo:** a nest, an open book and a small bird. On the first page of a visit the nest draws itself,
-  the book settles and the bird flies home, in 0.9 seconds.
-- **The drawn school** (`school-drawing.tsx`) is our own SVG: ink lines, flat colours, a slight hand-drawn
-  shake. It follows the hour: morning in the light theme, before sunrise in the dark one.
-- **Movement** starts from real events, lasts at most 1 second and can be read through. With reduced motion
+  the book settles and the bird flies home, in 0.9 seconds. Pointed at, the bird flies a round.
+- **The drawn school** (`school-drawing.tsx`) is our own SVG: true verticals, equal bays, a clock tower, arches
+  and bright flat colours on a layered sky. It is first drawn as an architect's plan, then stands in colour. It
+  follows the hour: morning in the light theme, dusk in the dark one. The sky, tree and sun colours are also
+  the tones of the page sections.
+- **Movement** starts from real events, takes at most 2 seconds and can be read through. Only the birds, clouds and
+  flag on Home and School login go on, and a button there stops them. With reduced motion
   the end state is shown at once.
 - Every page, its API addresses, its shared parts and its empty state: `docs/PAGES.md`.
 

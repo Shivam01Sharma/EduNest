@@ -60,6 +60,22 @@ test("the school day changes its hour as the reader scrolls", async ({ page }) =
   }
 });
 
+test("the birds circle the school until they are stopped", async ({ page }) => {
+  const states = () => page.evaluate(() =>
+    [...new Set(document.getAnimations().filter((one) => /^(fly-|drift|wave)/.test((one as CSSAnimation).animationName)).map((one) => one.playState))]);
+  for (const path of ["/", "/login"]) {
+    await page.goto(path);
+    expect(await states()).toEqual(["running"]);
+    await page.getByRole("button", { name: "Stop the birds" }).click();
+    await expect.poll(states).toEqual(["paused"]);
+    await page.getByRole("button", { name: "Let the birds fly" }).click();
+    await expect.poll(states).toEqual(["running"]);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(states).toEqual([]);
+  await expect(page.getByRole("button", { name: /the birds/ })).toHaveCount(0);
+});
+
 test("on a weekend the line shows the next school day", async ({ page }) => {
   await page.clock.install({ time: new Date("2027-01-02T10:00:00+05:30") });
   await enter(page, "Parent");
