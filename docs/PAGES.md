@@ -1,0 +1,58 @@
+# Pages of the website
+
+Read this before you change or add a page. Code: `web/app` (pages) and `web/components` (shared parts).
+API addresses are written without `/api`. "Server" means that the page reads them on the server with the
+session cookie. "Browser" means that the browser calls them through `web/app/api`.
+
+## Public pages
+
+| Page | Address | Main point | API | Own parts | If there is nothing |
+|---|---|---|---|---|---|
+| Home | `/` | The drawn school at the start of a day, one sentence, two buttons | None. Saved answers from `web/content/samples.json` | `school-drawing`, `sample`, `three-routes`, `school-day`, `demo-doors` | Not possible: the content is fixed |
+| Features | `/features` (`#teacher`, `#parent`, `#admin`) | One part for each login that works, in its colour, with a real piece of the product | None. The same saved answers | `route-ribbon`, `source-stamp`, `record-card`, `side-panel` | Not possible: the content is fixed |
+| School login | `/login` (`?ended=1` after a session has ended) | The school gate beside a simple form | Server action: POST `/auth/login` | `login-form`, `form` (Field), `demo-doors`, `school-drawing` | Errors: under the field, or above the form if the login is refused or the API is silent |
+| The Wall | `/wall` | Two schools, a wall, and the server's real replies | Server: GET `/wall`, `/wall/questions/{key}`. Browser: the same questions, POST `/wall/attacks/{key}` | `wall-question`, `wall-attacks`, `wall-scene` | "The demo schools are not answering" |
+| Proof | `/proof` | Four large numbers, then every result and failure | None. Reads `results/*.json` or `RESULTS_DIR` | `proof` (FrontPage, CaseRegister, Failures, Figures, Receipt, Limits) | "Not measured yet" for each missing file, and no first page |
+
+## School pages
+
+All need a login. Without one they go to `/login?ended=1`. For a login that may not open the page,
+it is "There is no such page", and the API refuses as well.
+
+| Page | Address | Who | Main point | API | Own parts | If there is nothing |
+|---|---|---|---|---|---|---|
+| Overview | `/overview` | Admin | How many students came on the last marked day | Server: `/school`, `/classes`, `/students`, `/users`, `/notices`, `/notices/index`, `/early-bell`, `/classes/{id}/attendance` | `charts` (Ring, Count), `tile`, `school-drawing` | "No attendance yet", "No notices yet" |
+| People | `/people` (`?show=students`, `teachers`, `parents`) | Admin | The list with search, class filter and a side panel for each person | Server: `/users`, `/students`, `/classes`, `/parent-links`, `/teacher-assignments`, `/subjects` | `people-list`, `form` (SearchField, Choice), `side-panel` | "Nobody has been entered yet" or "Nobody here matches" |
+| Classes | `/classes`, one class: `?class=9-A` | Admin | A shelf of class registers. One opens as a book | Shelf: `/classes`, `/students`, `/teacher-assignments`. Book: also `/classes/{id}/students`, `/classes/{id}/timetable`, `/classes/{id}/attendance`, `/users?role=teacher`, `/subjects`, `/attendance/last-day` | `timetable`, `page` (Register) | "No classes yet" |
+| Notices | `/notices` (admin: `?for=all`, `parents`, `teachers`) | Admin, parent | The board, with the newest sheet largest | Server: `/notices`, `/classes`, and for the admin `/notices/index`. Browser: POST `/notices/upload`, DELETE `/notices/{id}` | `notice-board`, `upload-notice`, `side-panel`, `form` (Toast) | "An empty board" or "No notice says that" |
+| Ask | `/ask` (`?q=` fills in a question, `?chat=` opens an old one) | All | The question on top, the newest answer right under it | Server: `/students` or `/classes` for the examples, `/chats/{id}`. Browser: POST `/assistant`, GET `/notices/{id}` | `ask-desk`, `route-ribbon`, `source-stamp`, `record-card` | Four example questions for this login |
+| Early Bell | `/early-bell` (`?class=9-A`) | Teacher, admin | The students to check on today, strongest first | Server: `/early-bell`, `/classes`, `/classes/{id}/risk` (only the number of scored students) | `charts`, `trend-bars`, `side-panel` | "A quiet morning" or "Nothing to score yet" |
+| Children | `/children` (`?child=`) | Parent | One child's attendance, results and day | Server: `/students`, `/classes`, `/subjects`, `/students/{id}/attendance`, `/students/{id}/results`, `/classes/{id}/timetable` | `tile`, `charts`, `day-line`, `attendance-months`, `timetable` | "No child is linked to your account yet" |
+
+A parent's pages never hold a risk score or a hint of one. `parent.spec.ts` and the API test
+`test_parent_privacy.py` check this.
+
+## Shared parts
+
+| Part | File in `web/components` | Use |
+|---|---|---|
+| Header of a school page | `page.tsx`: `Page` | `title`, `intro`, `top` (a line above), `mark`, `art` (a drawing on the right), `tabs` |
+| Tabs, table | `page.tsx`: `Tabs`, `Register` | Tabs are links. On a phone the other columns move under the first. A cell can hold a `node` |
+| Loading | `page.tsx`: `Waiting` | `shape`: `lines`, `glance`, `books` or `board`, like the page that comes |
+| Empty | `empty.tsx`: `Empty` | `art`: `nest`, `board` or `register`, a title, and what to do next |
+| Number tile | `tile.tsx`: `Tile` | A figure that is a link to where it comes from |
+| Form field | `form.tsx`: `Field` | Label, hint and error, joined for screen readers |
+| Search and filter | `form.tsx`: `SearchField`, `Choice` | They act while the person types |
+| Short message | `form.tsx`: `Toast` | Says that something was done, for 6 seconds |
+| Side panel | `side-panel.tsx`: `SidePanel`, `Panel` | With its own button, or opened by other code |
+| Charts | `charts.tsx` | `Count`, `LineChart`, `Columns`, `Ring`, `Progress`, `Spark`, `Status` |
+| Movement | `motion.tsx`: `Reveal`, `Glider` | A part arrives when it is reached; the mark behind a choice slides |
+| Logo | `wordmark.tsx`: `Symbol`, `Wordmark` | `plays` shows its animation once in a visit |
+| The drawn school | `school-drawing.tsx` | `view` cuts out a part. `data-hour` on a parent sets morning, lesson, homework or evening |
+| Icons | `icons.tsx` | One style, 20 by 20 |
+
+Looks in `web/app/globals.css`: `sheet`, `button`, `button-quiet`, `link`, `field`, `marker`, `stamp`, `ruled`,
+`squared`, `felt`, `count`, `tick`. Colours for a login: `data-login`. Cloth of a class book: `data-cloth`.
+
+Logo files: `web/public/brand` (symbol, with name, on dark, one colour), `web/app/icon.svg` (browser; nest and
+book only, because the bird is too small there), `apple-icon.png` (phone) and `opengraph-image.png` (shared links).

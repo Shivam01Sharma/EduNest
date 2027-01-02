@@ -12,11 +12,25 @@ Read `docs/SPEC.md` for product and technical details.
 | 3 RAG | Done: 96 of 100 test questions correct; Ragas faithfulness 0.9649 on a sample of 40. See `results/rag.json` |
 | 4 Fine-tuning | Done: the fine-tuned model lost (test MRR 0.8284, original 0.8621), so the original stays. See `docs/SEARCH_MODEL.md` |
 | 5 Agent | Done: 55 of 60 test cases right, route 60 of 60, 0 data leaks, 0 permission violations. Five failures and s04 are known and not fixed. See `docs/ASSISTANT.md` |
-| 6 Web app | Done: Landing, Ask, Early Bell, Admin and Parent pages, The Wall and Proof. See `docs/SPEC.md` |
-| 7 to 9 | Not started |
+| 6 Web app | Done: all pages for teacher, parent and admin, The Wall and Proof |
+| P6 Design | Done: logo, drawn school, new design of every page, Features and School login. See `docs/PAGES.md` |
+| P7 Levels and classes | Not started |
+| P8 Student login and homework | Not started |
+| P9 Teacher, head, principal | Not started |
+| P10 Parent, admin, notices, reports | Not started |
+| P11 Applications, super admin, plans | Not started |
+| P12 Live classes | Not started |
+| P13 Library, quizzes, exam hall | Not started |
+| P14 Campus and school life | Not started |
+| P15 Messages, leave, admissions | Not started |
+| P16 Final polish | Not started |
+| P17 AI checks, full testing | Not started |
+| P18 Docker, CI, monitoring, security | Not started |
+| P19 Online demo | Not started |
+| P20 README, interview notes, resume | Not started |
 
 All checks: 1,212 tests pass on PostgreSQL 16 (`python -m scripts.check`, 2027-01-01), and in `web/`
-11 unit and 26 browser tests.
+13 unit and 37 browser tests (2027-01-02).
 
 ## Commands
 
@@ -80,7 +94,7 @@ npm run build ; npm run e2e                    # browser tests in Edge; they sta
 ```
 
 The browser tests use `scripts.web_testapi`: the real API on database `edunest_web_test`, with a fake
-model. They also start the site without result files, on port 3011. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
+model. They also start the site without result files, on port 3011. If port 3010 is in use, set `WEB_PORT`. `python -m scripts.web_sample` (from `backend/`) rebuilds the landing page's saved answers.
 
 With Docker, `docker compose up -d` replaces `scripts.localdb start`.
 Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.example`,
@@ -94,7 +108,7 @@ Demo logins: `admin`, `teacher1`..`teacher12`, `parent1`.. at `neem-valley.examp
   `results/` measured results
 - `backend/migrations`, `backend/scripts`, `backend/tests`
 - `ml/search` search benchmark, fine-tuning, export; `evals/search` its questions; `models/` (not in Git)
-- `docs/` specification, data credits, model card, search model result, assistant result
+- `docs/` specification, `PAGES.md` (every page, its API and shared parts), data credits, model card, search model result, assistant result
 - `backend/app/rag` notice search and answers; `backend/scripts/evaluate_rag.py` evaluation
 - `backend/app/agent` LangGraph assistant; `backend/app/services.py` reads shared with the API;
   `backend/scripts/agent_*.py` its cases and marking

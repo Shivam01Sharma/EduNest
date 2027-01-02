@@ -64,7 +64,7 @@ not against someone who can run any SQL as the API role. So there is no free-for
 
 Argon2id hashes. Random 256-bit session token in an httpOnly, SameSite=Lax cookie, `Secure` when
 `COOKIE_SECURE=true`. Only the token's hash is stored. Sessions end after 12 hours or at logout.
-Deactivating a user works at once. Login rate limiting is part of Phase 7. In Phase 6 the website
+Deactivating a user works at once. Login rate limiting is part of P18. In Phase 6 the website
 must reach the API through its own domain so that the cookie stays same-site.
 
 ## API
@@ -173,30 +173,39 @@ A well-kept school register made modern: calm, rich, professional.
 |---|---|---|
 | Ink navy | `#14213D` | text, main areas |
 | Paper | `#FAF8F3` | background |
+| Royal blue | `#2F5BD8` | main buttons, links, teacher |
 | Marigold | `#E9A23B` | attention |
 | Leaf | `#2F7D5B` | good |
-| Brick | `#B5452F` | risk |
+| Brick | `#B5452F` | risk and failures |
+| Accents | `#0B7375`, `#8A4F7D`, `#85591F` | student, parent, super admin |
 
 Fraunces for headings, Inter for text, IBM Plex Mono for numbers and stamps. Fine ruled lines, a
 red margin line, stamp-style citations, one soft bell motion. Light and dark themes; 375, 768 and
 1440 px; keyboard use; good contrast; reduced motion respected. No purple gradients, glass cards,
 emoji icons, rows of identical cards, stock photos or fake testimonials.
 
-Pages: Landing, Ask, Early Bell (teacher), Admin, Parent, The Wall, Proof.
+- **Logo:** a nest, an open book and a small bird. On the first page of a visit the nest draws itself,
+  the book settles and the bird flies home, in 0.9 seconds.
+- **The drawn school** (`school-drawing.tsx`) is our own SVG: ink lines, flat colours, a slight hand-drawn
+  shake. It follows the hour: morning in the light theme, before sunrise in the dark one.
+- **Movement** starts from real events, lasts at most 1 second and can be read through. With reduced motion
+  the end state is shown at once.
+- Every page, its API addresses, its shared parts and its empty state: `docs/PAGES.md`.
 
 ## Website
 
-Code: `web/` (Next.js). Built so far: Landing, Ask, Early Bell, Overview, People,
-Classes, Notices (admin and parent), Children (parent), The Wall and Proof (both public).
+Code: `web/` (Next.js). All pages are listed in `docs/PAGES.md`.
 
 - Pages read the API on the server with the session cookie. The browser itself may call only
   `/api/wall/...`, `/api/assistant`, `/api/notices/{id}` (read, delete) and `/api/notices/upload`, through `web/app/api`, which also checks the origin.
-- Demo login: the browser sends a role, and the server adds the password.
+- Login: `/login` takes an email and a password through a server action, which passes the API's session
+  cookie on. A wrong email and a wrong password get the same answer. Demo login: the browser sends a role,
+  and the server adds the password. Limits on login attempts do not exist yet; they belong to P18.
 - The landing sample holds four answers from the assistant's test run, copied unchanged by
   `scripts.web_sample`, which checks each quote against its notice.
 - Early Bell trends: attendance compares the last three school weeks with the three before, marks
   the last two exams. A change under 5 points is "steady". The risk score itself has no trend,
-  because scores are not stored.
+  because scores are not stored. The class bars show flagged students of all scored students in that class.
 - The ribbon has no Risk stop for parents. `test_parent_privacy.py` calls every GET route and the
   assistant as a parent and finds no risk information; a browser test checks the pages too.
 - **The Wall** (`backend/app/routers/wall.py`): one fixed question runs the real notice search in two
@@ -206,7 +215,7 @@ Classes, Notices (admin and parent), Children (parent), The Wall and Proof (both
   one write is always rolled back. An attack that is not stopped is reported as such, without its data.
 - The Wall allows 40 requests a minute for one visitor and 300 for all (`app/limits.py`, in memory,
   per API process). The visitor's address comes from `X-Forwarded-For`, which a caller can invent
-  unless a trusted proxy sets it; the limit for all still holds. Set the proxy up in Phase 8.
+  unless a trusted proxy sets it; the limit for all still holds. Set the proxy up in P19.
 - **Proof** (`web/lib/results.ts`) reads `results/*.json` on every visit, or the folder in `RESULTS_DIR`.
   A missing file or part shows "Not measured yet"; a damaged file is an error. 55 of 60 is the main
   score; later checks stand apart. A failed case about risk is not quoted, because the page is public.
@@ -225,6 +234,18 @@ Classes, Notices (admin and parent), Children (parent), The Wall and Proof (both
 | 4 | Embedding fine-tuning | Before and after compared honestly |
 | 5 | Agent | 60 cases scored, 0 data leaks |
 | 6 | Web app | All role journeys tested, design approved |
-| 7 | MLOps and security | Clean start with one command, CI ready, review fixed |
-| 8 | Deployment | Live checks pass, costs known, shutdown steps written |
-| 9 | Final proof | Every published number matches a result file |
+| P6 | Logo, full design, public website | Logo and design approved by the owner |
+| P7 | IDs, limits, staff levels, classes, timetable | No level can do more than its rules allow |
+| P8 | Student login and homework | Homework goes from teacher to student to parent |
+| P9 | Teacher, head and principal | Each level tested |
+| P10 | Parent and admin's live view, notices, reports | No risk information reaches a parent |
+| P11 | Applications, super admin, plans | Two new schools cannot reach each other |
+| P12 | Live classes and bell | Only the right class can join |
+| P13 | Library, material, quizzes, exam hall | No file or answer leaks |
+| P14 | Campus, assembly, houses, clubs, ID cards | Campus approved by the owner |
+| P15 | Messages, meetings, leave, help desk, admissions | No student can write to a student |
+| P16 | Final polish | Every page looked at in both themes |
+| P17 | AI checks and full testing | All tests pass, 0 data leaks |
+| P18 | Docker, GitHub Actions, monitoring, security | CI passes, review fixed |
+| P19 | Online demo | Live checks pass, costs known, shutdown steps written |
+| P20 | README, interview notes, resume | Every published number matches a result file |
