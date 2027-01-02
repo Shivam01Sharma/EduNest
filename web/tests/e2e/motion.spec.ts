@@ -62,7 +62,7 @@ test("the school day changes its hour as the reader scrolls", async ({ page }) =
 
 test("the birds circle the school until they are stopped", async ({ page }) => {
   const states = () => page.evaluate(() =>
-    [...new Set(document.getAnimations().filter((one) => /^(fly-|drift|wave)/.test((one as CSSAnimation).animationName)).map((one) => one.playState))]);
+    [...new Set(document.getAnimations().filter((one) => /^(fly-|drift|wave|nest-(hop|wing)|courier|story-)/.test((one as CSSAnimation).animationName)).map((one) => one.playState))]);
   for (const path of ["/", "/login"]) {
     await page.goto(path);
     expect(await states()).toEqual(["running"]);
@@ -74,6 +74,32 @@ test("the birds circle the school until they are stopped", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(states).toEqual([]);
   await expect(page.getByRole("button", { name: /the birds/ })).toHaveCount(0);
+});
+
+test("the words above the school change with its story", async ({ page }) => {
+  await page.goto("/");
+  const lines = page.locator(".says li");
+  const at = async (time: number) => {
+    await page.evaluate((now) => {
+      for (const one of document.getAnimations()) {
+        if (/^(story-|courier)/.test((one as CSSAnimation).animationName)) { one.pause(); one.currentTime = now; }
+      }
+    }, time);
+    return page.evaluate(() => {
+      const seen = (name: string) => Number(getComputedStyle(document.querySelector(name)!).opacity) > 0.3;
+      return {
+        line: [...document.querySelectorAll(".says li")].findIndex((one) => getComputedStyle(one).opacity === "1"),
+        question: seen(".carries-question"), reads: seen(".reads"), answer: seen(".carries-answer"),
+      };
+    });
+  };
+  await expect(lines).toHaveCount(4);
+  expect(await at(3000)).toEqual({ line: 0, question: true, reads: false, answer: false });
+  expect(await at(7000)).toEqual({ line: 1, question: false, reads: true, answer: false });
+  expect(await at(11000)).toEqual({ line: 2, question: false, reads: false, answer: true });
+  expect((await at(15500)).line).toBe(3);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const line of await lines.all()) await expect(line).toHaveCSS("opacity", "1");
 });
 
 test("on a weekend the line shows the next school day", async ({ page }) => {
