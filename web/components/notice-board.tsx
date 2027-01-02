@@ -58,7 +58,7 @@ export function NoticeBoard({
           {wanted ? "Try a shorter word, or look under another group of readers." : index ? "Add the first notice above." : "The school has not sent any notices yet."}
         </Empty>
       ) : (
-        <ul className="felt grid grid-flow-dense gap-5 rounded-lg border-[0.625rem] border-[#d8c19c] p-4 sm:grid-cols-2 sm:p-7 lg:grid-cols-3">
+        <ul className="felt grid grid-flow-dense gap-5 rounded-lg border-[0.625rem] border-[#c5d5d9] dark:border-[#35505a] p-4 sm:grid-cols-2 sm:p-7 lg:grid-cols-3">
           {shown.map((notice, at) => {
             const status = index?.[notice.id];
             const old = newer.has(notice.id);

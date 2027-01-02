@@ -22,7 +22,7 @@ async function Shelf({ classes }: { classes: ClassRow[] }) {
       {classes.length === 0 ? (
         <Empty art="register" title="No classes yet">The shelf is empty until the first class is entered.</Empty>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 border-b-[0.875rem] border-[#d8c19c] dark:border-[#5b4a33] px-1 sm:gap-x-7 sm:px-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 border-b-[0.875rem] border-[#c5d5d9] dark:border-[#35505a] px-1 sm:gap-x-7 sm:px-2 lg:grid-cols-4">
           {classes.map((one, at) => {
             const own = students.filter((student) => student.class_id === one.id).length;
             const subjects = new Set(assignments.flatMap((each) => (each.class_id === one.id ? [each.subject_id] : []))).size;

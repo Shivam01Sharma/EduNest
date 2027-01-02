@@ -8,15 +8,15 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex" });
 
 export const metadata: Metadata = {
-  title: { default: "EduNest: every answer comes home", template: "%s · EduNest" },
+  title: { default: "EduNest: where school and home share a nest", template: "%s · EduNest" },
   description:
     "An assistant that answers from a school's own notices and records, and shows teachers which students to check on.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFEFB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E172B" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F1B21" },
   ],
 };
 

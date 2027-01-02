@@ -4,58 +4,58 @@
 
 :root {
   color-scheme: light;
-  --paper: #fffaf3;
-  --sheet: #fffefb;
-  --ink: #2e2118;
-  --soft: #69564a;
-  --rule: #efe3d2;
-  --edge: #96826d;
-  --margin: #e09a7c;
-  --panel: #3b2318;
-  --on-panel: #fff6ea;
-  --marigold: #f5a524;
-  --wash: #ffe8c2;
+  --paper: #f7faf9;
+  --sheet: #ffffff;
+  --ink: #1c2f33;
+  --soft: #50646a;
+  --rule: #dfe8e8;
+  --edge: #78898d;
+  --margin: #9cc9d9;
+  --panel: #173d38;
+  --on-panel: #f1f8f6;
+  --marigold: #6fc3e6;
+  --wash: #dcf0fa;
   --leaf: #1d7a50;
-  --brick: #b01f3c;
+  --brick: #46588f;
   --on-brick: #ffffff;
-  --brick-wash: #fdeaec;
-  --leaf-wash: #e9f3e4;
-  --notice: #7a4b06;
-  --royal: #b8481f;
-  --royal-deep: #973814;
-  --link: #b0441c;
-  --cover: #3b2318;
-  --sky-wash: #fff3e3;
-  --mint-wash: #fdf0e8;
-  --peach-wash: #fff6dc;
-  --shade: 84 48 20;
+  --brick-wash: #e9edf8;
+  --leaf-wash: #e4f4ec;
+  --notice: #1f5f80;
+  --royal: #1f7562;
+  --royal-deep: #175a4b;
+  --link: #1b6f5c;
+  --cover: #173d38;
+  --sky-wash: #edf6fb;
+  --mint-wash: #edf7f2;
+  --peach-wash: #f0f4f5;
+  --shade: 20 50 55;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --royal: #2f5bd8;
-  --royal-deep: #2449b4;
-  --paper: #0e172b;
-  --sheet: #17233f;
-  --ink: #f3eee2;
-  --soft: #b4bbcc;
-  --rule: #2c3a5c;
-  --edge: #7e89a6;
-  --margin: #8f4a40;
-  --panel: #0a1122;
-  --on-panel: #f3eee2;
-  --wash: #5a431a;
-  --leaf: #7cc3a1;
-  --brick: #ee947d;
-  --on-brick: #0e172b;
-  --brick-wash: #43282f;
-  --leaf-wash: #1c3b3d;
-  --notice: #f0b65c;
-  --link: #9db5ff;
-  --cover: #1a294d;
-  --sky-wash: #14244a;
-  --mint-wash: #123036;
-  --peach-wash: #2c2440;
+  --royal: #217a66;
+  --royal-deep: #1a6252;
+  --paper: #0f1b21;
+  --sheet: #16272e;
+  --ink: #eaf3f1;
+  --soft: #aebfc2;
+  --rule: #28404a;
+  --edge: #7a939a;
+  --margin: #3f7486;
+  --panel: #0a1418;
+  --on-panel: #eaf3f1;
+  --wash: #1d4457;
+  --leaf: #7cd0a8;
+  --brick: #aab8f0;
+  --on-brick: #0f1b21;
+  --brick-wash: #26304a;
+  --leaf-wash: #183a33;
+  --notice: #9bd4ee;
+  --link: #86d8bd;
+  --cover: #173d38;
+  --sky-wash: #13262f;
+  --mint-wash: #122a28;
+  --peach-wash: #18262c;
   --shade: 0 0 0;
 }
 
@@ -65,55 +65,55 @@
  */
 :root,
 [data-login="admin"] {
-  --accent: #74391f;
-  --accent-wash: #fbeadb;
-  --spine: #74391f;
+  --accent: #34515e;
+  --accent-wash: #e7eff2;
+  --spine: #34515e;
 }
 [data-login="student"] {
-  --accent: #806010;
-  --accent-wash: #fbf0cf;
-  --spine: #806010;
+  --accent: #0d6e77;
+  --accent-wash: #def2f3;
+  --spine: #0d6e77;
 }
 [data-login="teacher"] {
-  --accent: #b0441c;
-  --accent-wash: #ffeadb;
-  --spine: #b0441c;
+  --accent: #1b6f5c;
+  --accent-wash: #e1f3ec;
+  --spine: #1b6f5c;
 }
 [data-login="parent"] {
-  --accent: #9a3b52;
-  --accent-wash: #fce9e6;
-  --spine: #9a3b52;
+  --accent: #2a6590;
+  --accent-wash: #e3f1fa;
+  --spine: #2a6590;
 }
 [data-login="super_admin"] {
-  --accent: #6a5a1a;
-  --accent-wash: #f5efd6;
-  --spine: #6a5a1a;
+  --accent: #4a5a6a;
+  --accent-wash: #eaeef2;
+  --spine: #4a5a6a;
 }
 [data-theme="dark"],
 [data-theme="dark"] [data-login="admin"] {
-  --accent: #b3c1e4;
-  --accent-wash: #26345a;
-  --spine: #0a1122;
+  --accent: #b5ccd6;
+  --accent-wash: #20363f;
+  --spine: #35525f;
 }
 [data-theme="dark"] [data-login="student"] {
-  --accent: #5cc4c3;
-  --accent-wash: #12363f;
-  --spine: #0c4f52;
+  --accent: #74d3d3;
+  --accent-wash: #143a3d;
+  --spine: #17686e;
 }
 [data-theme="dark"] [data-login="teacher"] {
-  --accent: #9db5ff;
-  --accent-wash: #1e3160;
-  --spine: #2546a6;
+  --accent: #86d8bd;
+  --accent-wash: #17392f;
+  --spine: #1f6b59;
 }
 [data-theme="dark"] [data-login="parent"] {
-  --accent: #e09ad0;
-  --accent-wash: #3b2a4b;
-  --spine: #63385a;
+  --accent: #9bcdf0;
+  --accent-wash: #1a3547;
+  --spine: #2b6690;
 }
 [data-theme="dark"] [data-login="super_admin"] {
-  --accent: #dcb478;
-  --accent-wash: #3a2f2c;
-  --spine: #5f4016;
+  --accent: #c0cbd6;
+  --accent-wash: #28333d;
+  --spine: #4a5a6a;
 }
 
 /* A whole number that can be animated, so figures count up without any script. */
@@ -456,16 +456,11 @@ dialog::backdrop {
 }
 
 /* The cloth of a class book. White text passes 4.5:1 on each of them in both themes. */
-[data-cloth="0"] { --cloth: #b8481f; }
-[data-cloth="1"] { --cloth: #8a5a10; }
-[data-cloth="2"] { --cloth: #9a3b52; }
-[data-cloth="3"] { --cloth: #6d4030; }
-[data-cloth="4"] { --cloth: #6a5a1a; }
-[data-theme="dark"] [data-cloth="0"] { --cloth: #2f5bd8; }
-[data-theme="dark"] [data-cloth="1"] { --cloth: #0b7375; }
-[data-theme="dark"] [data-cloth="2"] { --cloth: #96397f; }
-[data-theme="dark"] [data-cloth="3"] { --cloth: #85591f; }
-[data-theme="dark"] [data-cloth="4"] { --cloth: #26345a; }
+[data-cloth="0"] { --cloth: #1f7562; }
+[data-cloth="1"] { --cloth: #2a6590; }
+[data-cloth="2"] { --cloth: #4f6b78; }
+[data-cloth="3"] { --cloth: #3a7649; }
+[data-cloth="4"] { --cloth: #4c5f8a; }
 
 /* Squared paper of a lab notebook. */
 @utility squared {
@@ -498,42 +493,42 @@ dialog::backdrop {
 }
 
 /*
- * The drawn school. Its colours are warm in the light theme and blue in the dark one, and follow the
+ * The drawn school. Green lines, light blue and grey in both themes. The colours follow the
  * hour: morning and evening. `data-hour` sets another hour for one picture.
  */
 :root,
 [data-hour="morning"] {
-  --d-sky: #ffe6c9; --d-low: #fffaf3; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #fff1e0;
-  --d-window: #ffdcae; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+  --d-sky: #d8edf8; --d-low: #f7faf9; --d-line: #1f6f66; --d-fill: #ffffff; --d-tint: #e8f5f1;
+  --d-window: #cfe8f6; --d-sun: 1; --d-moon: 0; --d-text: #1c2f33;
 }
 [data-hour="lesson"] {
-  --d-sky: #ffefc4; --d-low: #fffbf1; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #fff5dc;
-  --d-window: #ffe6a6; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+  --d-sky: #cdeeea; --d-low: #f5fbfa; --d-line: #1f6f66; --d-fill: #ffffff; --d-tint: #e3f5f0;
+  --d-window: #c3e6f5; --d-sun: 1; --d-moon: 0; --d-text: #1c2f33;
 }
 [data-hour="homework"] {
-  --d-sky: #ffd3b5; --d-low: #fff3e6; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #ffeada;
-  --d-window: #ffcf9c; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+  --d-sky: #d9e3e8; --d-low: #f4f7f8; --d-line: #2b6277; --d-fill: #ffffff; --d-tint: #ecf2f5;
+  --d-window: #d3e3ea; --d-sun: 1; --d-moon: 0; --d-text: #1c2f33;
 }
 [data-hour="evening"] {
-  --d-sky: #5a2a3a; --d-low: #9a4f38; --d-line: #ffdcb0; --d-fill: #63303a; --d-tint: #743c40;
-  --d-window: #ffc96b; --d-sun: 0; --d-moon: 1; --d-text: #fff6ea;
+  --d-sky: #1d3f4d; --d-low: #3a6a70; --d-line: #cdeee4; --d-fill: #24505a; --d-tint: #2b5b64;
+  --d-window: #a9dcf3; --d-sun: 0; --d-moon: 1; --d-text: #f1f8f6;
 }
 [data-theme="dark"],
 [data-theme="dark"] [data-hour="evening"] {
-  --d-sky: #1b2a57; --d-low: #0e172b; --d-line: #a9beff; --d-fill: #142044; --d-tint: #1b2b5a;
-  --d-window: #33478a; --d-sun: 0; --d-moon: 1; --d-text: #f3eee2;
+  --d-sky: #18363f; --d-low: #0f1b21; --d-line: #93dcc4; --d-fill: #152a31; --d-tint: #1b373d;
+  --d-window: #34616f; --d-sun: 0; --d-moon: 1; --d-text: #eaf3f1;
 }
 [data-theme="dark"] [data-hour="morning"] {
-  --d-sky: #33508f; --d-low: #1b2a57; --d-line: #c5d3ff; --d-fill: #1d2e60; --d-tint: #263a74;
-  --d-window: #4a65b0; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
+  --d-sky: #2b5a66; --d-low: #173038; --d-line: #bcebdc; --d-fill: #1e3d45; --d-tint: #274c53;
+  --d-window: #4d8394; --d-sun: 1; --d-moon: 0; --d-text: #f1f8f6;
 }
 [data-theme="dark"] [data-hour="lesson"] {
-  --d-sky: #3d62ad; --d-low: #233a73; --d-line: #d3deff; --d-fill: #22376f; --d-tint: #2c4584;
-  --d-window: #5876c4; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
+  --d-sky: #2c665f; --d-low: #173732; --d-line: #bcebdc; --d-fill: #1f443f; --d-tint: #29544d;
+  --d-window: #4f8f9c; --d-sun: 1; --d-moon: 0; --d-text: #f1f8f6;
 }
 [data-theme="dark"] [data-hour="homework"] {
-  --d-sky: #4a3f7c; --d-low: #27295a; --d-line: #d2ccff; --d-fill: #282a5c; --d-tint: #34346c;
-  --d-window: #6a60a8; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
+  --d-sky: #3a4f5b; --d-low: #1b2a32; --d-line: #bcdcec; --d-fill: #22353f; --d-tint: #2c424d;
+  --d-window: #567384; --d-sun: 1; --d-moon: 0; --d-text: #f1f8f6;
 }
 
 .school-sky {
@@ -595,13 +590,13 @@ dialog::backdrop {
 .day-starts .says li { animation: story-says 16s linear calc(1s + var(--i) * 4s) infinite both; }
 [data-still="yes"] :is(.courier, .courier-turn, .carries-question, .carries-answer, .reads, .rings, .tower-bell, .says li) { animation-play-state: paused; }
 @keyframes courier {
-  0%, 100% { transform: translate(78px, 206px); }
-  9% { transform: translate(170px, 96px); }
+  0%, 100% { transform: translate(4px, 206px); }
+  9% { transform: translate(130px, 96px); }
   22%, 50% { transform: translate(286px, 250px); }
   36% { transform: translate(286px, 242px); }
-  60% { transform: translate(190px, 110px); }
-  73% { transform: translate(78px, 206px); }
-  86% { transform: translate(78px, 200px); }
+  60% { transform: translate(150px, 110px); }
+  73% { transform: translate(4px, 206px); }
+  86% { transform: translate(4px, 200px); }
 }
 @keyframes courier-turn { 0% { transform: none; } 49% { transform: scaleX(-1); } 97% { transform: none; } }
 @keyframes story-question { 0% { opacity: 0; } 2%, 21% { opacity: 1; } 24%, 100% { opacity: 0; } }
@@ -620,12 +615,12 @@ dialog::backdrop {
   .says li { opacity: 1; }
 }
 
-/* The word that comes home (tagline.tsx). */
-.home-word {
+/* The word in the nest (tagline.tsx). */
+.nest-word {
   position: relative;
   display: inline-block;
   margin-inline: 0.1em;
-  color: var(--home, var(--link));
+  color: var(--nest, var(--link));
   font-family: var(--font-lettering), var(--font-serif);
   font-size: 1.22em;
   font-style: italic;
@@ -633,8 +628,8 @@ dialog::backdrop {
   line-height: 0.9;
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
-.home-word svg { position: absolute; bottom: -0.3em; left: -6%; width: 112%; overflow: visible; }
-.day-starts .home-word svg path[pathLength] { animation: nest-drawn 0.6s ease-out 0.5s backwards; }
+.nest-word svg { position: absolute; bottom: -0.3em; left: -6%; width: 112%; overflow: visible; }
+.day-starts .nest-word svg path[pathLength] { animation: nest-drawn 0.6s ease-out 0.5s backwards; }
 .day-starts .perched { animation: perch 0.7s var(--ease-page) 0.9s backwards; }
 @keyframes nest-drawn { from { stroke-dasharray: 1; stroke-dashoffset: 1; } 99% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 @keyframes perch { from { opacity: 0; transform: translate(70px, -60px) rotate(-12deg); } 70% { opacity: 1; transform: translate(4px, -10px); } }
