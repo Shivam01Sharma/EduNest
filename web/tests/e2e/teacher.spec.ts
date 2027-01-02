@@ -8,6 +8,12 @@ test("a teacher checks the Early Bell and asks about a student", async ({ page }
   await expect(lines.first()).toContainText(/Flagged 0\.\d\d/);
   await expect(page.getByText("not a verdict")).toBeVisible();
   const everyone = await lines.count();
+  // Each bar: flagged students of all scored students in that class.
+  const bars = await page.getByRole("list", { name: /^Flagged, of the students/ }).getByRole("listitem").allInnerTexts();
+  const parts = bars.map((text) => text.match(/^(\S+)\s+(\d+) of (\d+)$/)!.slice(1));
+  expect(parts.map(([name]) => name)).toEqual(["9-A", "9-B"]);
+  expect(parts.reduce((sum, [, flagged]) => sum + Number(flagged), 0)).toBe(everyone);
+  await expect(page.getByText(`of ${parts.reduce((sum, [, , scored]) => sum + Number(scored), 0)} scored`)).toBeVisible();
   await expect(lines.first()).toContainText("Attendance by week");
   await expect(page.getByText("not proven for Indian schools")).toBeVisible();
 
@@ -24,8 +30,8 @@ test("a teacher checks the Early Bell and asks about a student", async ({ page }
   await expect(page.getByText(/Attendance is [\d.]+ percent/)).toBeVisible();
 
   await ask(page, `What is the risk score of ${name}?`);
-  await expect(page.getByTestId("route-ribbon").last()).toContainText("Risk used");
-  await page.getByText(/^Risk signals/).last().click();
+  await expect(page.getByTestId("route-ribbon").first()).toContainText("Risk used");
+  await page.getByText(/^Risk signals/).first().click();
   await expect(page.getByText("These are signals, not causes")).toBeVisible();
 
   await page.reload();

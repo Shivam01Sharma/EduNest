@@ -3,9 +3,9 @@ import { expect, type Page, test } from "@playwright/test";
 import { ask, enter, visitFrom } from "./help";
 
 const PAGES = {
-  Visitor: ["/", "/wall", "/proof", "/no-such-page"],
+  Visitor: ["/", "/features", "/login", "/wall", "/proof", "/no-such-page"],
   Teacher: ["/early-bell", "/ask"],
-  "School admin": ["/overview", "/people", "/people?show=teachers", "/people?show=parents", "/classes", "/notices", "/ask", "/early-bell"],
+  "School admin": ["/overview", "/people", "/people?show=teachers", "/people?show=parents", "/classes", "/classes?class=9-A", "/notices", "/ask", "/early-bell"],
   Parent: ["/children", "/notices", "/ask"],
 } as const;
 const WIDTHS = [375, 768, 1440];
@@ -80,4 +80,32 @@ test("open answers, notices and forms are accessible too", async ({ page }) => {
   await ask(page, "provider down");
   await expect(page.getByText("The assistant is busy")).toBeVisible();
   await check("a failed answer");
+});
+
+test("a person, an open notice, a deletion and a refused login are accessible too", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const check = async (what: string) => {
+    for (const theme of ["light", "dark"] as const) {
+      await inTheme(page, theme);
+      expect(await faults(page), `${what}, ${theme}`).toEqual([]);
+    }
+  };
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByText("Write your password.")).toBeVisible();
+  await check("a login with mistakes");
+  await enter(page, "School admin");
+  await page.goto("/people");
+  await page.getByRole("button", { name: "Naina Chauhan" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await check("one person");
+  await page.goto("/notices");
+  await page.getByText("Add a notice").click();
+  await check("the form for a notice");
+  await page.getByRole("main").getByRole("listitem").first().getByRole("button").click();
+  await check("a notice on the board");
+  await page.getByRole("button", { name: "Delete this notice" }).click();
+  await check("the question before a deletion");
+  await page.getByRole("button", { name: "Keep it" }).click();
 });

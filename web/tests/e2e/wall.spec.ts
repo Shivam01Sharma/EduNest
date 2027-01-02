@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import type { WallAnswer } from "../../lib/types";
-import { visitFrom } from "./help";
+import { SITE, visitFrom } from "./help";
 
-const ORIGIN = { origin: "http://localhost:3010" };
+const ORIGIN = { origin: SITE };
 
 test("both schools answer the same question from their own notice", async ({ page }) => {
   await visitFrom(page, "198.51.100.10");

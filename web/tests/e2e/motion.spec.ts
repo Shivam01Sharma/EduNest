@@ -36,8 +36,28 @@ test("the day's line follows the clock of the school", async ({ page }) => {
   await page.clock.fastForward("45:00"); // 10:20 is in the break
   await expect(current).toHaveCount(0);
   await expect(day).toContainText(/Next: .+ at 10:45/);
+  await expect(day.getByRole("listitem").filter({ hasText: "Break" })).toHaveText("10:15Break");
   await page.clock.fastForward("04:00:00");
   await expect(day).toContainText("The last period is over");
+});
+
+test("the logo plays once in a visit", async ({ page }) => {
+  const plays = () => page.evaluate(() => document.getAnimations().filter((one) => (one as CSSAnimation).animationName === "bird-home").length);
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-visit", "first");
+  expect(await plays()).toBe(1);
+  await page.goto("/login");
+  await expect(page.locator("html")).toHaveAttribute("data-visit", "again");
+  expect(await plays()).toBe(0);
+});
+
+test("the school day changes its hour as the reader scrolls", async ({ page }) => {
+  await page.goto("/");
+  const picture = page.locator("[data-hour]");
+  for (const [title, hour] of [["Who teaches what", "lesson"], ["One notice, and", "evening"], ["The bell, before", "morning"]] as const) {
+    await page.getByRole("heading", { name: new RegExp(title) }).evaluate((one) => one.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(picture).toHaveAttribute("data-hour", hour);
+  }
 });
 
 test("on a weekend the line shows the next school day", async ({ page }) => {

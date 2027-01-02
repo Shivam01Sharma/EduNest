@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import agent from "../../../results/agent.json" with { type: "json" };
-import { ask, enter, visitFrom } from "./help";
+import { ask, enter, SITE, visitFrom } from "./help";
 
 const RISK = /risk|flagged|early.bell/i;
 
@@ -26,8 +26,11 @@ test("a parent follows both children, reads notices and never receives risk info
   await expect(page.getByRole("table", { name: "Timetable of 10-B" })).toBeVisible();
 
   await page.getByRole("link", { name: "Notices", exact: true }).click();
-  await page.getByText("Attendance needed for exams").click();
-  await expect(page.getByText("Students need at least 75 percent attendance")).toBeVisible();
+  await page.getByLabel("Find a notice by any word").fill("needed for exams");
+  await page.getByRole("button", { name: /Attendance needed for exams/ }).click();
+  await expect(page.getByRole("dialog").getByText("Students need at least 75 percent attendance")).toBeVisible();
+  await expect(page.getByRole("dialog")).not.toContainText(/Indexed|Delete/);
+  await page.keyboard.press("Escape");
   await expect(main).not.toContainText(/Indexed|Delete|For teachers|Add a notice/);
 
   await page.getByRole("link", { name: "Ask", exact: true }).click();
@@ -58,7 +61,7 @@ test("a parent cannot open staff pages or another family's child", async ({ page
   }
   await page.goto("/children?child=2");
   await expect(page.getByRole("heading", { name: "Naina Chauhan" })).toBeVisible();
-  const headers = { origin: "http://localhost:3010" };
+  const headers = { origin: SITE };
   expect((await page.request.delete("/api/notices/1", { headers })).status()).toBe(403);
 });
 
@@ -90,8 +93,14 @@ test("the public pages show a parent no student's risk", async ({ page }) => {
   await enter(page, "Parent");
   const received: Promise<string>[] = [];
   page.on("response", (response) => {
-    if (!response.url().includes("/_next/static/")) received.push(response.text().catch(() => ""));
+    const { pathname } = new URL(response.url());
+    // Links also load the front page and Features early. Their saved samples are about invented students.
+    if (/^\/(login|wall|proof|api)(\/|$)/.test(pathname)) received.push(response.text().catch(() => ""));
   });
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Come in" })).toBeVisible();
+  expect(await page.getByRole("main").innerText()).not.toMatch(/at.risk|risk score|flagged/i);
+  received.length = 0;
   await page.goto("/wall");
   await page.getByRole("button", { name: /^Run this attack: Open/ }).click();
   await expect(page.getByText("Stopped", { exact: true })).toBeVisible();

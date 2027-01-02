@@ -12,17 +12,24 @@ test("an admin looks around, uploads a notice, asks about it and deletes it", as
   await expect(page.getByRole("row", { name: /^9-A 31/ })).toBeVisible();
 
   await page.getByRole("link", { name: "People", exact: true }).click();
-  await page.getByLabel(/Find by name/).fill("Naina Chauhan");
-  await page.getByRole("button", { name: "Find" }).click();
+  const find = page.getByLabel(/Find by name/);
+  await page.getByLabel("Class", { exact: true }).selectOption("10-B");
+  await expect(page.getByText("30 of 120")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Naina Chauhan" })).toHaveCount(0);
+  await page.getByLabel("Class", { exact: true }).selectOption("");
+  await find.fill("Naina Chauhan");
   await expect(page.getByRole("cell", { name: "D10001" })).toBeVisible();
-  await page.getByLabel(/Find by name/).fill("Nobody At All");
-  await page.getByRole("button", { name: "Find" }).click();
+  await page.getByRole("button", { name: "Naina Chauhan" }).press("Enter");
+  await expect(page.getByRole("dialog")).toContainText("parent1@neem-valley.example");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Naina Chauhan" })).toBeFocused();
+  await find.fill("Nobody At All");
   await expect(page.getByText("Nobody here matches")).toBeVisible();
-  await page.getByRole("link", { name: "Teachers" }).click();
+  await page.getByRole("link", { name: /^Teachers/ }).click();
   await expect(page.getByRole("cell", { name: "English 9-A, English 9-B" })).toBeVisible();
 
   await page.getByRole("link", { name: "Classes", exact: true }).click();
-  await page.getByRole("link", { name: "10-B", exact: true }).click();
+  await page.getByRole("link", { name: /^Class register 10-B/ }).click();
   await expect(page.getByRole("heading", { name: "Week of 10-B" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "Nikita Chauhan" })).toBeVisible();
 
@@ -49,11 +56,14 @@ test("an admin looks around, uploads a notice, asks about it and deletes it", as
   await page.keyboard.press("Escape");
 
   await page.getByRole("link", { name: "Notices", exact: true }).click();
-  await line.getByText(TITLE).click();
-  await line.getByRole("button", { name: "Delete this notice" }).click();
+  await page.getByLabel("Find a notice by any word").fill("quokka");
+  await line.getByRole("button").click();
+  await page.getByRole("button", { name: "Delete this notice" }).click();
   await page.getByRole("button", { name: "Keep it" }).click();
-  await expect(line).toBeVisible();
-  await line.getByRole("button", { name: "Delete this notice" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByRole("dialog").getByText(SENTENCE)).toBeVisible();
+  await page.getByRole("button", { name: "Delete this notice" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByText(`“${TITLE}” is deleted.`)).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(line).toHaveCount(0);
 });
