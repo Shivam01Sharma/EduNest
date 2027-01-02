@@ -68,6 +68,7 @@ class ClassOut(Out):
     section: str
     academic_year: str
     class_teacher_id: int | None
+    class_teacher: str | None = None
 
 
 class SubjectOut(Out):

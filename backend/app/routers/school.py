@@ -70,8 +70,18 @@ def list_subjects(user: CurrentUser, db: Db):
 
 @router.get("/classes", response_model=list[ClassOut])
 def list_classes(user: CurrentUser, db: Db):
-    query = scope.classes(user).order_by(SchoolClass.grade, SchoolClass.section)
-    return db.scalars(query).all()
+    query = (
+        scope.classes(user)
+        .outerjoin(
+            User, (User.id == SchoolClass.class_teacher_id) & (User.school_id == user.school_id)
+        )
+        .add_columns(User.full_name)
+        .order_by(SchoolClass.grade, SchoolClass.section)
+    )
+    return [
+        ClassOut.model_validate(row).model_copy(update={"class_teacher": name})
+        for row, name in db.execute(query)
+    ]
 
 
 @router.get("/classes/{class_id}/students", response_model=list[StudentOut])
