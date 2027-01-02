@@ -172,12 +172,12 @@ A well-kept school register made modern: calm, rich, professional.
 | Token | Colour | Use |
 |---|---|---|
 | Ink navy | `#14213D` | text, main areas |
-| Paper | `#FAF8F3` | background |
+| Paper | `#FCFCFD` | background |
 | Royal blue | `#2F5BD8` | main buttons, links, teacher |
-| Marigold | `#E9A23B` | attention |
+| Marigold | `#F5A524` | attention |
 | Leaf | `#2F7D5B` | good |
 | Brick | `#B5452F` | risk and failures |
-| Accents | `#0B7375`, `#8A4F7D`, `#85591F` | student, parent, super admin |
+| Accents | `#0B7375`, `#96397F`, `#85591F` | student, parent, super admin |
 
 Fraunces for headings, Inter for text, IBM Plex Mono for numbers and stamps. Fine ruled lines, a
 red margin line, stamp-style citations, one soft bell motion. Light and dark themes; 375, 768 and
@@ -186,10 +186,12 @@ emoji icons, rows of identical cards, stock photos or fake testimonials.
 
 - **Logo:** a nest, an open book and a small bird. On the first page of a visit the nest draws itself,
   the book settles and the bird flies home, in 0.9 seconds. Pointed at, the bird flies a round.
-- **The drawn school** (`school-drawing.tsx`) is our own SVG: true verticals, equal bays, a clock tower, arches
-  and bright flat colours on a layered sky. It is first drawn as an architect's plan, then stands in colour. It
-  follows the hour: morning in the light theme, dusk in the dark one. The sky, tree and sun colours are also
-  the tones of the page sections.
+- **The drawn school** (`school-drawing.tsx`) is our own SVG in lines: one line colour, one accent, true
+  verticals and equal bays. It draws itself when Home or School login opens. It follows the hour: day in the
+  light theme, evening in the dark one. The website around it carries the design, so the drawing stays simple.
+- **Surfaces** are light: white sheets with soft shadows, very pale section tones, a light bar at the top of the
+  public pages and a light side bar in the school. The colour of a login marks only its active page, icons
+  and charts.
 - **Movement** starts from real events, takes at most 2 seconds and can be read through. Only the birds, clouds and
   flag on Home and School login go on, and a button there stops them. With reduced motion
   the end state is shown at once.
