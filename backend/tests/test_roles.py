@@ -63,7 +63,7 @@ def test_admin_sees_the_whole_school(client_for, value, school_ids):
 
 def test_admin_can_filter_users_and_never_sees_hashes(client_for):
     response = client_for("admin").get("/api/users", params={"role": "teacher"})
-    assert len(response.json()) == 12
+    assert len(response.json()) == 17  # 12, principal, vice principal and 3 heads
     assert "hash" not in response.text
     assert "argon2" not in response.text
 

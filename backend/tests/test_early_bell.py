@@ -39,11 +39,15 @@ def test_numbers_match_the_records(client_for, truth):
         last_week = row["attendance"]["points"][-1]["percent"]
         assert last_week == pytest.approx(100 * attended / len(days), abs=0.06)
         assert row["absent_last_day"] == (days[last_day] == "absent")
+        # Class teacher of 9-A: every subject. Only the teacher of English in 9-B.
         query = (
-            "SELECT avg(100 * marks / max_marks) FROM exam_results WHERE student_id = %s "
+            "SELECT avg(100 * marks / max_marks) FROM exam_results r "
+            "JOIN subjects s ON s.id = r.subject_id "
+            "WHERE student_id = %s AND (%s OR s.code = 'ENG') "
             "GROUP BY exam_name ORDER BY min(exam_date)"
         )
-        exams = [float(r[0]) for r in truth.execute(query, (row["student_id"],))]
+        everything = row["class_name"] == "9-A"
+        exams = [float(r[0]) for r in truth.execute(query, (row["student_id"], everything))]
         assert [p["percent"] for p in row["marks"]["points"]] == pytest.approx(exams, abs=0.06)
 
 

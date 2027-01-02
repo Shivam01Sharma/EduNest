@@ -21,7 +21,13 @@ def fingerprint(truth):
 def test_seed_needs_reset_to_replace_data_and_is_repeatable(owner_engine, truth):
     before = fingerprint(truth)
     empty = {table for table, content in before.items() if content is None}
-    assert empty <= {"chats", "chat_messages"}  # filled only by using the app
+    assert empty <= {
+        "chats",
+        "chat_messages",
+        "changes",
+        "school_logos",
+        "substitutions",
+    }  # filled only by using the app
     with pytest.raises(SystemExit, match="--reset"):
         seed(owner_engine, PASSWORD, embedder=WordEmbeddings())
     seed(owner_engine, PASSWORD, reset=True, embedder=WordEmbeddings())

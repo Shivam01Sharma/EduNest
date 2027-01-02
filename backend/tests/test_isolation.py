@@ -16,7 +16,7 @@ from app.models import Base, SchoolClass, Student, User
 from tests.conftest import A, B
 
 OWNED = sorted(set(Base.metadata.tables) - {"schools"})
-WRITABLE = ["attendance", "exam_results", "notices"]
+WRITABLE = ["attendance", "exam_results", "notices", "timetable_slots"]
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -32,6 +32,17 @@ def rows_exist(client_for, truth, school_ids):
                SELECT school_id, id, 'Q', '{}', 'answer', 'A' FROM chat""",
             (f"admin@{school}.example",),
         )
+        for query in (
+            """INSERT INTO changes (school_id, user_id, kind, what)
+               SELECT school_id, id, 'people', 'W' FROM users WHERE school_id = %(s)s LIMIT 1""",
+            "INSERT INTO school_logos (school_id, png) VALUES (%(s)s, 'x')",
+            """INSERT INTO substitutions
+                 (school_id, day, period, class_id, subject_id, absent_id, substitute_id)
+               SELECT school_id, '2026-12-14', period, class_id, subject_id, teacher_id,
+                      (SELECT min(id) FROM users WHERE school_id = %(s)s)
+               FROM timetable_slots WHERE school_id = %(s)s LIMIT 1""",
+        ):
+            truth.execute(query, {"s": school_ids[school]})
 
 
 @pytest.fixture
@@ -156,7 +167,17 @@ def test_own_row_cannot_point_at_the_other_schools_student(app_db, value, school
 
 
 @pytest.mark.parametrize(
-    "table", ["schools", "users", "students", "parent_links", "risk_records", "notice_chunks"]
+    "table",
+    [
+        "schools",
+        "users",
+        "students",
+        "classes",
+        "subjects",
+        "changes",
+        "risk_records",
+        "notice_chunks",
+    ],
 )
 def test_api_role_has_no_write_permission_where_it_needs_none(app_db, table):
     with pytest.raises(ProgrammingError, match="permission denied"):

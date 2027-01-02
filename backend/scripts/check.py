@@ -1,6 +1,7 @@
 """Run every check for backend/ and ml/: lint, format, migration drift and all tests.
 
     python -m scripts.check
+    python -m scripts.check people levels     only lint and these test files
 
 Test files run at the same time, each on its own copy of a
 freshly built PostgreSQL database.
@@ -57,6 +58,11 @@ def main() -> None:
         )
         for path in sorted((BACKEND / "tests").glob("test_*.py"))
     ]
+    if chosen := set(sys.argv[1:]):
+        static, ml = static[:2], []
+        tests = [job for job in tests if job[0].removeprefix("test_").removesuffix(".py") in chosen]
+        if len(tests) != len(chosen):
+            sys.exit("There is no such test file")
     with ThreadPoolExecutor(max_workers=4) as pool:
         first = [pool.submit(run, *job) for job in [*static, *ml]]
         build(TEMPLATE)

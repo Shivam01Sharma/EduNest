@@ -19,7 +19,17 @@ STAFF = {
     "/api/classes/{class_id}/attendance",
     "/api/classes/{class_id}/risk",
     "/api/students/{student_id}/risk",
+    "/api/classes/{class_id}/teachers",
+    "/api/departments",
+    "/api/history",
+    "/api/id-limits",
+    "/api/people/students",
+    "/api/school/settings",
+    "/api/setup",
+    "/api/substitutions",
+    "/api/timetable",
 }
+MISSING = {"/api/chats/{chat_id}", "/api/school/logo"}  # no such chat, and no logo yet
 HIDDEN = {"risk", "score", "flagged", "signals", "reasons", "model_version", "direction"}
 
 
@@ -52,7 +62,9 @@ def test_no_route_gives_a_parent_risk_information(client_for):
             assert response.status_code == 403, path
             assert response.json() == {"detail": "Your role cannot do this"}
             continue
-        assert response.status_code == (404 if "chat_id" in path else 200), path
+        assert response.status_code == (404 if path in MISSING else 200), path
+        if path in MISSING:
+            continue
         assert not keys(response.json()) & HIDDEN, path
         assert "risk" not in response.text.lower(), path
 

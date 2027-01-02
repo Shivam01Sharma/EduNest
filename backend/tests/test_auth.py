@@ -1,4 +1,5 @@
 import hashlib
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -23,7 +24,9 @@ def test_login_returns_identity_and_safe_cookie(client):
     response = log_in(client)
     assert response.status_code == 200
     assert response.json()["role"] == "parent"
-    assert "password" not in response.text
+    assert response.json()["must_change_password"] is False
+    assert PASSWORD not in response.text
+    assert "hash" not in response.text
     cookie = response.headers["set-cookie"].lower()
     assert "httponly" in cookie
     assert "samesite=lax" in cookie
@@ -110,12 +113,11 @@ def test_every_endpoint_except_the_public_ones_needs_a_login(client):
     for path, methods in app.openapi()["paths"].items():
         if path in PUBLIC:
             continue
-        url = path.replace("{class_id}", "1").replace("{student_id}", "1")
-        url = url.replace("{notice_id}", "1")
+        url = re.sub(r"{\w+}", "1", path)
         for method in methods:
             assert client.request(method, url).status_code == 401, f"{method} {path}"
             checked += 1
-    assert checked >= 18
+    assert checked >= 50
 
 
 def test_health(client):
