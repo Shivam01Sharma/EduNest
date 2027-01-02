@@ -51,11 +51,48 @@ function Bird() {
   );
 }
 
+/** The big tree where the birds live: one bird sits in the nest while the other two fly. */
+function NestTree() {
+  return (
+    <g>
+      <Line at={4} fill={WALL} d="M-62 348C-98 344-106 300-76 284-88 248-46 222-18 240 2 214 48 226 50 258 78 270 76 318 46 328 38 352 4 356-10 344-26 358-50 358-62 348Z" />
+      <Line at={5} strokeWidth="1.300" opacity="0.5" d="M-70 306q9-9 18 0M-46 272q9-9 18 0M-44 328q9-9 18 0M28 312q9-9 18 0M-2 262q7-7 14 0" />
+      <Line at={4} fill={TINT} d="M-26 440c8-28 9-56 5-88l-21-27M8 440c-7-26-9-50-6-78l28-38M-21 352c6 8 15 9 23 0M-26 440q17-8 34 0" />
+      <Line at={5} d="M-6 350v-40M2 362 30 322M34 318 22 288M24 326 50 292" />
+      <g className="nest-bird">
+        <path d="M14 262c6 1 10 0 14-4 3-6 8-9 14-9 6 0 11 3.500 12.500 9l8 3-8 3.500C52 276 44 284 33 284 22 284 15 275 14 262Z" fill="var(--d-line)" stroke="none" />
+        <path className="nest-wing" d="M22 266c8-3 16-1 21 5-6 6-16 5-21-5Z" fill={ACCENT} stroke="none" />
+        <circle cx="46" cy="257" r="1.700" fill={WALL} stroke="none" />
+      </g>
+      <path d="M0 276c4 22 18 31 36 31s32-9 36-31c-20 8-52 8-72 0Z" fill={WALL} stroke={ACCENT} strokeWidth="2.600" />
+      <path d="M4 284c18 9 46 9 64 0M10 293c15 7 37 7 52 0M0 276l-8-4M72 276l8-5M8 288l-7 3M64 289l8 3M22 302l20-20M34 306l20-21M14 296l14-14" stroke={ACCENT} strokeWidth="1.700" />
+    </g>
+  );
+}
+
 const FLOCK = [
-  { x: 380, y: 128, rx: 300, ry: 62, time: 15, from: 2, size: 0.95 },
-  { x: 390, y: 96, rx: 215, ry: 44, time: 12, from: 8.5, size: 0.62 },
-  { x: 372, y: 158, rx: 365, ry: 50, time: 19, from: 15, size: 0.74 },
+  { x: 400, y: 92, rx: 250, ry: 46, time: 13, from: 9.5, size: 0.9 },
 ];
+
+/** The second bird takes a question from the nest to the school and brings the answer home. */
+function Courier() {
+  return (
+    <g className="courier">
+      <g className="courier-turn">
+        <g transform="scale(1.200)"><Bird /></g>
+        <g className="carries-answer">
+          <path d="M-2 14h26v32H-2z" fill={WALL} strokeWidth="1.800" />
+          <path d="M4 22h14M4 29h14" strokeWidth="1.500" />
+          <path d="M4 37h10" stroke={ACCENT} strokeWidth="4" />
+        </g>
+      </g>
+      <g className="carries-question">
+        <path d="M12-58h34a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9H30l-9 9v-9h-9a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9Z" fill={WALL} strokeWidth="1.800" />
+        <path d="M23.500-46c1-7 12-6.500 11 .5-.6 3.500-5 3.500-5 7.500M29.500-33v.1" strokeWidth="2.800" />
+      </g>
+    </g>
+  );
+}
 
 /** Each bird circles the tower: in front of it to the right, behind it to the left (globals.css). */
 function Flock({ side }: { side: "front" | "back" }) {
@@ -74,7 +111,8 @@ function Flock({ side }: { side: "front" | "back" }) {
 
 /**
  * Our school as a line drawing: one line colour, one accent, true verticals and equal bays. The colours
- * come from the hour (globals.css). `view` cuts out a part. `birds` lets the flock circle the tower; a
+ * come from the hour (globals.css). `view` cuts out a part. One bird lives in the nest. `birds` adds the other two: one circles the
+ * tower, one carries questions and answers; a
  * page that uses it needs the StillButton. It is a picture only, so it is hidden from readers.
  */
 export function SchoolDrawing({ className = "", view = "0 -10 760 470", fit = "xMidYMax meet", birds = false }: { className?: string; view?: string; fit?: string; birds?: boolean }) {
@@ -101,8 +139,8 @@ export function SchoolDrawing({ className = "", view = "0 -10 760 470", fit = "x
       </g>
       {birds && <Flock side="back" />}
 
-      <Tree x={-44} y={362} r={40} at={6} />
-      <Tree x={26} y={334} r={54} at={5} />
+      <Tree x={-122} y={360} r={42} at={6} />
+      <NestTree />
       <Tree x={738} y={340} r={52} at={6} />
       <Tree x={812} y={366} r={38} at={7} />
 
@@ -129,6 +167,10 @@ export function SchoolDrawing({ className = "", view = "0 -10 760 470", fit = "x
           <Line at={5 + bay} strokeWidth="1.200" d={`M${x} 214v52M${x - 16} 232h32M${x - 20} 272h40`} />
         </g>
       ))}
+      {[159.5, 210, 260.5, 330, 380, 430, 499, 549.5, 600].map((x, at) => (
+        <path key={x} className="reads" style={{ "--i": at } as React.CSSProperties} d={at > 2 && at < 6 ? `M${x - 16} 266v-36a16 16 0 0 1 32 0v36z` : `M${x - 14} 256h28v52h-28z`} fill={ACCENT} stroke="none" />
+      ))}
+      <path className="rings" d="M352 78q-8 12 0 24M342 72q-13 18 0 36M408 78q8 12 0 24M418 72q13 18 0 36" stroke={ACCENT} strokeWidth="2.400" />
       <Line at={5} fill={WALL} d="M312 286h136v26H312z" strokeWidth="1.500" />
       <text x="380" y="305" textAnchor="middle" stroke="none" fill="var(--d-line)" fontFamily="var(--font-fraunces)" fontWeight="600" fontSize="17" letterSpacing="0.500">EduNest</text>
 
@@ -144,6 +186,7 @@ export function SchoolDrawing({ className = "", view = "0 -10 760 470", fit = "x
       <Line at={7} fill={WALL} d="M270 412h16v40h-16zM474 412h16v40h-16zM266 412h24M470 412h24" />
       <path d="M278 399a5 5 0 1 0 .1 0M482 399a5 5 0 1 0 .1 0" fill={ACCENT} strokeWidth="1.400" />
       {birds && <Flock side="front" />}
+      {birds && <Courier />}
     </svg>
   );
 }
