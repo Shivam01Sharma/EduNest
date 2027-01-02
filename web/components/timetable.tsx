@@ -1,8 +1,5 @@
-import { weekdayToday } from "@/lib/school";
+import { clock, DAYS, weekdayToday } from "@/lib/school";
 import type { Slot } from "@/lib/types";
-
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const clock = (time: string) => `${Number(time.slice(0, 2)) % 12 || 12}:${time.slice(3, 5)}`;
 
 export function Timetable({ slots, name }: { slots: Slot[]; name: string }) {
   if (slots.length === 0) return <p className="py-8 text-soft">No timetable has been entered for {name}.</p>;
@@ -21,7 +18,7 @@ export function Timetable({ slots, name }: { slots: Slot[]; name: string }) {
           <tr className="border-b border-ink">
             <th scope="col" className="w-20 border-r-2 border-margin py-3 text-sm font-normal text-soft">Time</th>
             {days.map((day) => (
-              <th key={day} scope="col" className={`py-3 pl-3 font-medium ${day === today ? "bg-wash" : ""}`}>
+              <th key={day} scope="col" className={`py-3 pl-3 font-medium ${day === today ? "rounded-t-md bg-accent-wash" : ""}`}>
                 {DAYS[day - 1]}
                 {day === today && <span className="block text-xs font-normal">Today</span>}
               </th>
@@ -37,7 +34,7 @@ export function Timetable({ slots, name }: { slots: Slot[]; name: string }) {
               {days.map((day) => {
                 const slot = at(day, period);
                 return (
-                  <td key={day} className={`py-3 pr-2 pl-3 text-sm ${day === today ? "bg-wash dark:bg-sheet" : ""}`}>
+                  <td key={day} className={`py-3 pr-2 pl-3 text-sm ${day === today ? "bg-accent-wash" : ""}`}>
                     <span className="block font-medium">{slot?.subject_name ?? "Free"}</span>
                     <span className="block text-soft">{slot?.teacher_name}</span>
                   </td>
@@ -52,7 +49,7 @@ export function Timetable({ slots, name }: { slots: Slot[]; name: string }) {
           <details key={day} open={day === (days.includes(today) ? today : days[0])} className="border-b border-rule">
             <summary className="min-h-12 py-3 font-medium marker:text-edge">
               {DAYS[day - 1]}
-              {day === today && <span className="ml-2 bg-wash px-2 py-0.5 text-xs">Today</span>}
+              {day === today && <span className="ml-2 rounded-full bg-accent-wash px-2.5 py-0.5 text-xs">Today</span>}
             </summary>
             <ol className="pb-4">
               {slots

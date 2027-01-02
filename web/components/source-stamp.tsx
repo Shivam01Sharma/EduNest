@@ -14,7 +14,7 @@ export function SourceStamp({ source, notice }: { source: Source; notice?: Notic
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="stamp -rotate-1 px-3 py-2 text-left text-ink transition-transform hover:rotate-0 hover:bg-wash"
+        className="stamp animate-press -rotate-1 px-3 py-2 text-left text-link transition-[rotate,background-color] hover:rotate-0 hover:bg-wash"
       >
         <span className="block text-[0.6875rem] tracking-wider uppercase">
           Notice · {shortDate(source.published_on)}
@@ -71,7 +71,7 @@ function NoticeSheet({
       onClose={onClose}
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
       aria-label={`Notice: ${source.title}`}
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-xl animate-settle bg-sheet text-ink shadow-2xl"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-xl animate-slide bg-sheet text-ink shadow-2xl"
     >
       <div className="flex min-h-full">
         <div aria-hidden="true" className="w-8 shrink-0 border-r-2 border-margin sm:w-16" />

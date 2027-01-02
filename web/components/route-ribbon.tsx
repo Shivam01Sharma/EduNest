@@ -21,16 +21,20 @@ export function RouteRibbon({
     <div className="relative" data-testid="route-ribbon">
       <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-edge" />
       <ol aria-label="Route taken" className="relative flex flex-wrap gap-2 font-mono text-xs">
-        {stops.map((stop) => {
+        {stops.map((stop, at) => {
           const taken = routes.includes(stop);
           const look = !taken
-            ? "border border-dashed border-edge bg-paper text-soft"
+            ? "border border-dashed border-edge bg-sheet text-soft"
             : stop === "risk"
               ? "ribbon-end bg-brick pr-5 font-medium text-on-brick"
-              : "ribbon-end bg-ink pr-5 font-medium text-paper";
+              : "ribbon-end bg-royal pr-5 font-medium text-white";
           return (
-            <li key={stop} className={`flex h-7 items-center gap-1.5 px-2.5 ${look}`}>
-              {taken && <Check className="size-3.5" />}
+            <li
+              key={stop}
+              style={{ "--i": at } as React.CSSProperties}
+              className={`flex h-7 items-center gap-1.5 px-2.5 ${taken ? "animate-unroll" : ""} ${look}`}
+            >
+              {taken && <Check className="tick size-3.5" />}
               {NAMES[stop]}
               {" "}
               <span className="sr-only">{taken ? "used" : waiting ? "not chosen yet" : "not used"}</span>

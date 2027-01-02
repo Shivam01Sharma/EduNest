@@ -1,21 +1,41 @@
 import Link from "next/link";
+import { Glider } from "./motion";
 
-/** The frame of an ordinary page: a title, one line about it, and the contents. */
+/**
+ * The frame of a school page: a band in the colour of this login with the title and one line about
+ * it, then the contents. `top` is a short line above the title, `mark` stands beside it and `tabs`
+ * close the band.
+ */
 export function Page({
   title,
   intro,
+  top,
+  mark,
+  tabs,
   children,
 }: {
   title: string;
   intro?: React.ReactNode;
+  top?: React.ReactNode;
+  mark?: React.ReactNode;
+  tabs?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <main id="main" className="min-w-0 px-5 py-8 sm:px-10 lg:py-12">
-      <div className="max-w-6xl">
-        <h1 className="text-4xl sm:text-5xl">{title}</h1>
-        {intro && <div className="mt-4 max-w-2xl text-lg leading-8">{intro}</div>}
-        {children}
+    <main id="main" className="min-w-0">
+      <div className="border-b border-rule bg-accent-wash px-5 sm:px-10">
+        <div className={`max-w-6xl pt-8 lg:pt-10 ${tabs ? "" : "pb-8"}`}>
+          {top && <p className="mb-2 font-mono text-sm text-soft">{top}</p>}
+          <div className="flex items-center gap-4">
+            <h1 className="text-4xl sm:text-5xl">{title}</h1>
+            {mark}
+          </div>
+          {intro && <div className="mt-3 max-w-2xl text-lg leading-8">{intro}</div>}
+          {tabs}
+        </div>
+      </div>
+      <div className="animate-arrive px-5 pt-8 pb-16 sm:px-10">
+        <div className="max-w-6xl">{children}</div>
       </div>
     </main>
   );
@@ -24,10 +44,10 @@ export function Page({
 export function Waiting({ title, doing }: { title: string; doing: string }) {
   return (
     <Page title={title} intro={<p role="status" data-testid="waiting" className="text-soft">{doing}</p>}>
-      <div aria-hidden="true" className="mt-10 border-t border-ink">
+      <div aria-hidden="true" className="sheet px-5">
         {[1, 2, 3, 4, 5].map((line) => (
-          <div key={line} className="flex h-14 items-center border-b border-rule">
-            <div className="h-4 w-56 max-w-1/2 bg-rule" />
+          <div key={line} className="flex h-14 items-center border-b border-rule last:border-0">
+            <div className="h-4 w-56 max-w-1/2 rounded bg-rule" />
           </div>
         ))}
       </div>
@@ -44,14 +64,15 @@ export function Tabs({
   tabs: { href: string; name: string; chosen: boolean }[];
 }) {
   return (
-    <nav aria-label={label} className="mt-8 flex flex-wrap gap-x-1 border-b border-ink">
+    <nav aria-label={label} className="relative mt-6 flex flex-wrap gap-x-1 max-sm:pb-4">
+      <Glider className="rounded-md bg-accent sm:rounded-b-none" />
       {tabs.map(({ href, name, chosen }) => (
         <Link
           key={href}
           href={href}
           scroll={false}
           aria-current={chosen ? "true" : undefined}
-          className="flex min-h-11 items-center px-4 font-medium text-soft hover:text-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper"
+          className="relative flex min-h-11 items-center rounded-md px-4 sm:rounded-b-none font-medium transition-colors hover:bg-accent/10 aria-[current=true]:bg-accent aria-[current=true]:text-sheet in-data-glides:aria-[current=true]:bg-transparent"
         >
           {name}
         </Link>

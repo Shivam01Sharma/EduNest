@@ -17,3 +17,31 @@ export function weekdayToday(now = new Date()): number {
   const name = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "Asia/Kolkata" }).format(now);
   return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(name) + 1;
 }
+
+/** Minutes since midnight, where the schools are. */
+export function minuteToday(now = new Date()): number {
+  const [hour, minute] = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "Asia/Kolkata",
+  })
+    .format(now)
+    .split(":");
+  return Number(hour) * 60 + Number(minute);
+}
+
+/** "13:05:00" is minute 785 of the day. */
+export const minuteOf = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+
+/** "13:05:00" becomes "1:05". */
+export const clock = (time: string) => `${Number(time.slice(0, 2)) % 12 || 12}:${time.slice(3, 5)}`;
+
+export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+/** The average of the known values, to one decimal place, or null if there are none. */
+export function average(values: (number | null)[]): number | null {
+  const known = values.filter((value) => value !== null);
+  if (known.length === 0) return null;
+  return Math.round((known.reduce((sum, value) => sum + value, 0) / known.length) * 10) / 10;
+}

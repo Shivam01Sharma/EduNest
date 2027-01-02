@@ -6,7 +6,7 @@ import { Wordmark } from "./wordmark";
 /** The top of every page that needs no login. */
 export function PublicHeader() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8">
+    <header className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8">
       <Link href="/" aria-label="EduNest, front page" className="flex min-h-11 items-center">
         <Wordmark />
       </Link>
@@ -43,8 +43,8 @@ export function Opening({ title, note, children }: { title: string; note: string
 
 export function PublicFooter() {
   return (
-    <footer className="mt-16 border-t border-rule px-5 py-8 text-sm leading-6 text-soft sm:px-8 lg:pl-[16rem]">
-      <p className="max-w-3xl">
+    <footer className="mt-20 bg-panel text-on-panel">
+      <p className="mx-auto max-w-[90rem] px-5 py-10 text-sm leading-6 sm:px-8 lg:pl-[16rem] lg:pr-[24rem]">
         All schools, people and notices here are invented. The risk model learned from UK university data
         and is not proven for Indian schools.
       </p>

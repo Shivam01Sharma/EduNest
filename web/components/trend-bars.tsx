@@ -1,14 +1,28 @@
 import type { Trend } from "@/lib/types";
+import { Spark } from "./charts";
 import { Falling, Rising, Steady } from "./icons";
 
+/** Falling is a reason to look, so it has the colour of attention. Brick is kept for the risk score. */
 const WORDS = {
-  falling: { Mark: Falling, look: "text-brick", word: "Down" },
+  falling: { Mark: Falling, look: "text-notice", word: "Down" },
   rising: { Mark: Rising, look: "text-leaf", word: "Up" },
   steady: { Mark: Steady, look: "text-soft", word: "Steady" },
 };
 
-/** One bar for each week or exam, from 0 to 100 percent. The words say the same as the bars. */
-export function TrendBars({ name, trend, compared, unit = "" }: { name: string; trend: Trend; compared: string; unit?: string }) {
+/** The weeks or exams of one student in small, from 0 to 100 percent. The words say the same. */
+export function TrendBars({
+  name,
+  trend,
+  compared,
+  unit = "",
+  line = false,
+}: {
+  name: string;
+  trend: Trend;
+  compared: string;
+  unit?: string;
+  line?: boolean;
+}) {
   const { points, direction, change } = trend;
   const last = points.at(-1);
   const found = direction && WORDS[direction];
@@ -24,7 +38,8 @@ export function TrendBars({ name, trend, compared, unit = "" }: { name: string; 
     <div>
       <p className="text-xs text-soft">{name}</p>
       <div className="mt-2 flex items-end gap-4">
-        <ul className="flex h-10 items-end gap-0.5">
+        {line && <Spark points={points.map(({ label, percent }) => ({ label, value: percent }))} />}
+        <ul className={line ? "sr-only" : "flex h-10 items-end gap-0.5"}>
           {points.map(({ label, percent }, at) => (
             <li
               key={label}
@@ -33,8 +48,8 @@ export function TrendBars({ name, trend, compared, unit = "" }: { name: string; 
             >
               <span
                 aria-hidden="true"
-                style={{ height: `${percent ?? 0}%` }}
-                className={`w-full rounded-t-[3px] ${at === points.length - 1 ? "bg-ink" : "bg-edge"}`}
+                style={{ height: `${percent ?? 0}%`, "--i": at } as React.CSSProperties}
+                className={`w-full origin-bottom animate-grow rounded-t-[3px] ${at === points.length - 1 ? "bg-accent" : "bg-accent/45"}`}
               />
               <span className="sr-only">
                 {label}: {percent === null ? "no record" : `${percent}%`}
