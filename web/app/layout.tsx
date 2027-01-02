@@ -21,7 +21,12 @@ export const viewport: Viewport = {
 
 // Runs before the page is drawn, so the wrong theme never flashes.
 const theme = `try{var t=localStorage.getItem("theme")}catch(e){}
-document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
+var d=document.documentElement;d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+// The logo plays once in a visit.
+try{var v=sessionStorage.getItem("visited")}catch(e){v=1}
+d.dataset.visit=v?"again":"first";
+try{sessionStorage.setItem("visited","1")}catch(e){}
+setTimeout(function(){d.dataset.visit="again"},2500)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
