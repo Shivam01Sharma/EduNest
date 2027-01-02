@@ -10,7 +10,7 @@ from pydantic import (
     model_validator,
 )
 
-from app.models import AttendanceStatus, Audience, Role
+from app.models import AttendanceStatus, Audience, Level, Role
 
 
 class Out(BaseModel):
@@ -26,7 +26,7 @@ def text(limit: int):
 
 
 class LoginIn(In):
-    email: str = Field(max_length=254)
+    email: str = Field(max_length=254, description="An email, or a login name like neem-0142")
     password: str = Field(max_length=200)
 
 
@@ -35,7 +35,11 @@ class MeOut(Out):
     school_id: int
     role: Role
     full_name: str
-    email: str
+    email: str | None
+    level: Level | None
+    login_name: str
+    must_change_password: bool
+    is_fixed: bool
 
 
 class SchoolOut(Out):
@@ -43,14 +47,19 @@ class SchoolOut(Out):
     name: str
     city: str
     is_demo: bool
+    logo_version: int
 
 
 class UserOut(Out):
     id: int
     full_name: str
-    email: str
+    email: str | None
+    login_name: str
     role: Role
+    level: Level | None
     is_active: bool
+    must_change_password: bool
+    is_fixed: bool
 
 
 class ClassOut(Out):
@@ -58,12 +67,14 @@ class ClassOut(Out):
     grade: int
     section: str
     academic_year: str
+    class_teacher_id: int | None
 
 
 class SubjectOut(Out):
     id: int
     code: str
     name: str
+    department_id: int | None
 
 
 class StudentOut(Out):

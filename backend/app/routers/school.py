@@ -26,7 +26,7 @@ from app.schemas import (
     SubjectOut,
     UserOut,
 )
-from app.security import AdminUser, CurrentUser, Db, StaffUser
+from app.security import CurrentUser, Db, LeaderUser, StaffUser
 
 router = APIRouter(tags=["school"])
 
@@ -37,13 +37,13 @@ def get_school(user: CurrentUser, db: Db):
 
 
 @router.get("/users", response_model=list[UserOut])
-def list_users(user: AdminUser, db: Db, role: Annotated[Role | None, Query()] = None):
+def list_users(user: LeaderUser, db: Db, role: Annotated[Role | None, Query()] = None):
     query = select(User).where(User.school_id == user.school_id).order_by(User.id)
     return db.scalars(query.where(User.role == role) if role else query).all()
 
 
 @router.get("/parent-links", response_model=list[ParentLinkOut])
-def list_parent_links(user: AdminUser, db: Db):
+def list_parent_links(user: LeaderUser, db: Db):
     return db.scalars(
         select(ParentLink).where(ParentLink.school_id == user.school_id).order_by(ParentLink.id)
     ).all()
@@ -56,7 +56,7 @@ def list_assignments(user: StaffUser, db: Db):
         .where(TeacherAssignment.school_id == user.school_id)
         .order_by(TeacherAssignment.id)
     )
-    if user.role is Role.teacher:
+    if not user.leads:
         query = query.where(TeacherAssignment.teacher_id == user.user_id)
     return db.scalars(query).all()
 
