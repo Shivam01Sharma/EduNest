@@ -59,7 +59,7 @@ export function Bell({ className = "size-6", ring = false }: Props & { ring?: bo
     >
       <path d="M14.5 2h3v8h-3z" fill="currentColor" />
       <path d="M16 8c-5 0-7.5 3.600-8 9l-.6 5.500c-.1 1-.7 1.700-1.900 2.500h21c-1.200-.8-1.800-1.500-1.900-2.500L24 17c-.5-5.400-3-9-8-9Z" fill="var(--marigold)" />
-      <path d="M7.700 20.500h16.600" stroke="#14213D" strokeWidth="1.300" />
+      <path d="M7.700 20.500h16.600" stroke="currentColor" strokeWidth="1.300" />
       <circle cx="16" cy="27.500" r="2.500" fill="currentColor" />
     </svg>
   );

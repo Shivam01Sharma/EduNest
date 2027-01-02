@@ -3,18 +3,19 @@ import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-fraunces" });
+const lettering = Fraunces({ subsets: ["latin"], style: "italic", axes: ["SOFT", "WONK", "opsz"], variable: "--font-lettering" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex" });
 
 export const metadata: Metadata = {
-  title: { default: "EduNest: ask the school, see the source", template: "%s · EduNest" },
+  title: { default: "EduNest: every answer comes home", template: "%s · EduNest" },
   description:
     "An assistant that answers from a school's own notices and records, and shows teachers which students to check on.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F3" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFEFB" },
     { media: "(prefers-color-scheme: dark)", color: "#0E172B" },
   ],
 };
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${inter.variable} ${plex.variable}`}
+      className={`${fraunces.variable} ${lettering.variable} ${inter.variable} ${plex.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: theme }} />

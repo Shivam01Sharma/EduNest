@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PublicNav } from "./public-nav";
 import { SchoolDrawing } from "./school-drawing";
+import { Tagline } from "./tagline";
 import { ThemeButton } from "./theme-button";
 import { Wordmark } from "./wordmark";
 
@@ -51,9 +52,12 @@ export function Opening({ title, note, children }: { title: string; note: string
 
 export function PublicFooter() {
   return (
-    <footer className="bg-panel text-on-panel">
+    <footer className="[--home:#ffc65c] bg-panel text-on-panel">
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-12 gap-y-5 px-5 py-10 sm:px-8 lg:px-16">
-        <Wordmark />
+        <div>
+          <Wordmark />
+          <p className="mt-3 pb-3 font-serif text-2xl"><Tagline /></p>
+        </div>
         <p className="max-w-2xl text-sm leading-6">
         All schools, people and notices here are invented. The risk model learned from UK university data
         and is not proven for Indian schools.

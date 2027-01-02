@@ -4,35 +4,37 @@
 
 :root {
   color-scheme: light;
-  --paper: #fcfcfd;
-  --sheet: #ffffff;
-  --ink: #14213d;
-  --soft: #4d5670;
-  --rule: #e2e6ef;
-  --edge: #7f889d;
-  --margin: #d9958a;
-  --panel: #14213d;
-  --on-panel: #faf8f3;
+  --paper: #fffaf3;
+  --sheet: #fffefb;
+  --ink: #2e2118;
+  --soft: #69564a;
+  --rule: #efe3d2;
+  --edge: #96826d;
+  --margin: #e09a7c;
+  --panel: #3b2318;
+  --on-panel: #fff6ea;
   --marigold: #f5a524;
-  --wash: #fbe6bf;
+  --wash: #ffe8c2;
   --leaf: #1d7a50;
-  --brick: #b5452f;
+  --brick: #b01f3c;
   --on-brick: #ffffff;
-  --brick-wash: #fbe9e4;
-  --leaf-wash: #e2f1e8;
+  --brick-wash: #fdeaec;
+  --leaf-wash: #e9f3e4;
   --notice: #7a4b06;
-  --royal: #2f5bd8;
-  --royal-deep: #2449b4;
-  --link: #2f5bd8;
-  --cover: #14213d;
-  --sky-wash: #f1f6ff;
-  --mint-wash: #f2faf5;
-  --peach-wash: #fff7ec;
-  --shade: 20 33 61;
+  --royal: #b8481f;
+  --royal-deep: #973814;
+  --link: #b0441c;
+  --cover: #3b2318;
+  --sky-wash: #fff3e3;
+  --mint-wash: #fdf0e8;
+  --peach-wash: #fff6dc;
+  --shade: 84 48 20;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --royal: #2f5bd8;
+  --royal-deep: #2449b4;
   --paper: #0e172b;
   --sheet: #17233f;
   --ink: #f3eee2;
@@ -63,29 +65,29 @@
  */
 :root,
 [data-login="admin"] {
-  --accent: #22337a;
-  --accent-wash: #e7ebfc;
-  --spine: #22337a;
+  --accent: #74391f;
+  --accent-wash: #fbeadb;
+  --spine: #74391f;
 }
 [data-login="student"] {
-  --accent: #0b7375;
-  --accent-wash: #e0f1ef;
-  --spine: #0b7375;
+  --accent: #806010;
+  --accent-wash: #fbf0cf;
+  --spine: #806010;
 }
 [data-login="teacher"] {
-  --accent: #2f5bd8;
-  --accent-wash: #e3ecff;
-  --spine: #2f5bd8;
+  --accent: #b0441c;
+  --accent-wash: #ffeadb;
+  --spine: #b0441c;
 }
 [data-login="parent"] {
-  --accent: #96397f;
-  --accent-wash: #fbe8f5;
-  --spine: #96397f;
+  --accent: #9a3b52;
+  --accent-wash: #fce9e6;
+  --spine: #9a3b52;
 }
 [data-login="super_admin"] {
-  --accent: #85591f;
-  --accent-wash: #f7ecdb;
-  --spine: #85591f;
+  --accent: #6a5a1a;
+  --accent-wash: #f5efd6;
+  --spine: #6a5a1a;
 }
 [data-theme="dark"],
 [data-theme="dark"] [data-login="admin"] {
@@ -265,7 +267,7 @@
     box-shadow 0.15s;
   &:hover {
     background: var(--royal-deep);
-    box-shadow: 0 10px 22px -8px rgb(47 91 216 / 0.55);
+    box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--royal) 55%, transparent);
   }
   &:active {
     transform: translateY(1px) scale(0.985);
@@ -454,11 +456,16 @@ dialog::backdrop {
 }
 
 /* The cloth of a class book. White text passes 4.5:1 on each of them in both themes. */
-[data-cloth="0"] { --cloth: #2f5bd8; }
-[data-cloth="1"] { --cloth: #0b7375; }
-[data-cloth="2"] { --cloth: #96397f; }
-[data-cloth="3"] { --cloth: #85591f; }
-[data-cloth="4"] { --cloth: #26345a; }
+[data-cloth="0"] { --cloth: #b8481f; }
+[data-cloth="1"] { --cloth: #8a5a10; }
+[data-cloth="2"] { --cloth: #9a3b52; }
+[data-cloth="3"] { --cloth: #6d4030; }
+[data-cloth="4"] { --cloth: #6a5a1a; }
+[data-theme="dark"] [data-cloth="0"] { --cloth: #2f5bd8; }
+[data-theme="dark"] [data-cloth="1"] { --cloth: #0b7375; }
+[data-theme="dark"] [data-cloth="2"] { --cloth: #96397f; }
+[data-theme="dark"] [data-cloth="3"] { --cloth: #85591f; }
+[data-theme="dark"] [data-cloth="4"] { --cloth: #26345a; }
 
 /* Squared paper of a lab notebook. */
 @utility squared {
@@ -491,32 +498,48 @@ dialog::backdrop {
 }
 
 /*
- * The drawn school. Its colours follow the hour: morning in the light theme and the hour before
- * sunrise in the dark one. `data-hour` sets another hour for one picture.
+ * The drawn school. Its colours are warm in the light theme and blue in the dark one, and follow the
+ * hour: morning and evening. `data-hour` sets another hour for one picture.
  */
 :root,
-[data-theme] [data-hour="morning"] {
-  --d-sky: #e4efff; --d-low: #ffffff; --d-line: #2f5bd8; --d-fill: #ffffff; --d-tint: #edf3ff;
-  --d-window: #dbe8ff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+[data-hour="morning"] {
+  --d-sky: #ffe6c9; --d-low: #fffaf3; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #fff1e0;
+  --d-window: #ffdcae; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+}
+[data-hour="lesson"] {
+  --d-sky: #ffefc4; --d-low: #fffbf1; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #fff5dc;
+  --d-window: #ffe6a6; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+}
+[data-hour="homework"] {
+  --d-sky: #ffd3b5; --d-low: #fff3e6; --d-line: #a8431c; --d-fill: #fffefb; --d-tint: #ffeada;
+  --d-window: #ffcf9c; --d-sun: 1; --d-moon: 0; --d-text: #2e2118;
+}
+[data-hour="evening"] {
+  --d-sky: #5a2a3a; --d-low: #9a4f38; --d-line: #ffdcb0; --d-fill: #63303a; --d-tint: #743c40;
+  --d-window: #ffc96b; --d-sun: 0; --d-moon: 1; --d-text: #fff6ea;
 }
 [data-theme="dark"],
-[data-theme] [data-hour="evening"] {
+[data-theme="dark"] [data-hour="evening"] {
   --d-sky: #1b2a57; --d-low: #0e172b; --d-line: #a9beff; --d-fill: #142044; --d-tint: #1b2b5a;
   --d-window: #33478a; --d-sun: 0; --d-moon: 1; --d-text: #f3eee2;
 }
-[data-theme] [data-hour="lesson"] {
-  --d-sky: #d3e8ff; --d-low: #f4faff; --d-line: #2f5bd8; --d-fill: #ffffff; --d-tint: #e6f0ff;
-  --d-window: #c9e0ff; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+[data-theme="dark"] [data-hour="morning"] {
+  --d-sky: #33508f; --d-low: #1b2a57; --d-line: #c5d3ff; --d-fill: #1d2e60; --d-tint: #263a74;
+  --d-window: #4a65b0; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
 }
-[data-theme] [data-hour="homework"] {
-  --d-sky: #ffe6cb; --d-low: #fffaf3; --d-line: #2f5bd8; --d-fill: #ffffff; --d-tint: #fff3e2;
-  --d-window: #ffe2b5; --d-sun: 1; --d-moon: 0; --d-text: #14213d;
+[data-theme="dark"] [data-hour="lesson"] {
+  --d-sky: #3d62ad; --d-low: #233a73; --d-line: #d3deff; --d-fill: #22376f; --d-tint: #2c4584;
+  --d-window: #5876c4; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
+}
+[data-theme="dark"] [data-hour="homework"] {
+  --d-sky: #4a3f7c; --d-low: #27295a; --d-line: #d2ccff; --d-fill: #282a5c; --d-tint: #34346c;
+  --d-window: #6a60a8; --d-sun: 1; --d-moon: 0; --d-text: #f3eee2;
 }
 
 .school-sky {
   background:
-    linear-gradient(rgb(47 91 216 / 0.045) 1px, transparent 1px) 0 0 / 100% 32px,
-    linear-gradient(90deg, rgb(47 91 216 / 0.045) 1px, transparent 1px) 50% 0 / 32px 100%,
+    linear-gradient(color-mix(in srgb, var(--d-line) 6%, transparent) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, color-mix(in srgb, var(--d-line) 6%, transparent) 1px, transparent 1px) 50% 0 / 32px 100%,
     linear-gradient(var(--d-sky), var(--d-low) 92%);
 }
 .school-drawing .tower-bell { transform-origin: 380px 72px; }
@@ -539,6 +562,83 @@ dialog::backdrop {
 @keyframes fly-back { 0% { visibility: hidden; } 50%, 100% { visibility: visible; } }
 @keyframes flap { 50% { transform: scaleY(-0.55); } }
 
+/* The bird in the nest looks up now and then and lifts its wing. */
+.nest-bird, .nest-wing { transform-box: fill-box; transform-origin: 50% 100%; }
+.day-starts .nest-bird { animation: nest-hop 5s ease-in-out infinite; }
+.day-starts .nest-wing { transform-origin: 10% 50%; animation: nest-wing 5s ease-in-out infinite; }
+[data-still="yes"] :is(.nest-bird, .nest-wing) { animation-play-state: paused; }
+@keyframes nest-hop {
+  0%, 52%, 80%, 100% { transform: none; }
+  58% { transform: translateY(-9px) rotate(-7deg); }
+  64% { transform: translateY(0) rotate(4deg); }
+  70% { transform: translateY(-5px) rotate(-4deg); }
+}
+@keyframes nest-wing { 0%, 52%, 76%, 100% { transform: none; } 56%, 64%, 72% { transform: rotate(-48deg); } 60%, 68% { transform: rotate(8deg); } }
+
+/*
+ * The story, 16 seconds long, in four equal parts: a question flies to the school, the windows light up while
+ * it is looked up, the answer flies home, the bell rings. The words above the school change with it.
+ */
+.courier { transform: translate(200px, 130px); }
+.carries-question, .carries-answer, .reads, .rings { opacity: 0; }
+.says { display: grid; min-height: 4rem; }
+@media (min-width: 40rem) { .says { min-height: 2.5rem; } }
+.says li { grid-area: 1 / 1; opacity: 0; }
+.says li:nth-child(3) { opacity: 1; }
+.day-starts .courier { animation: courier 16s ease-in-out 1s infinite both; }
+.day-starts .courier-turn { animation: courier-turn 16s step-end 1s infinite both; }
+.day-starts .courier .wing { transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.36s ease-in-out infinite; }
+.day-starts .carries-question { animation: story-question 16s linear 1s infinite both; }
+.day-starts .carries-answer { animation: story-answer 16s linear 1s infinite both; }
+.day-starts .reads { animation: story-reads 16s linear calc(1s + var(--i) * 90ms) infinite both; }
+.day-starts .rings { animation: story-rings 16s linear 1s infinite both; }
+.day-starts .says li { animation: story-says 16s linear calc(1s + var(--i) * 4s) infinite both; }
+[data-still="yes"] :is(.courier, .courier-turn, .carries-question, .carries-answer, .reads, .rings, .tower-bell, .says li) { animation-play-state: paused; }
+@keyframes courier {
+  0%, 100% { transform: translate(78px, 206px); }
+  9% { transform: translate(170px, 96px); }
+  22%, 50% { transform: translate(286px, 250px); }
+  36% { transform: translate(286px, 242px); }
+  60% { transform: translate(190px, 110px); }
+  73% { transform: translate(78px, 206px); }
+  86% { transform: translate(78px, 200px); }
+}
+@keyframes courier-turn { 0% { transform: none; } 49% { transform: scaleX(-1); } 97% { transform: none; } }
+@keyframes story-question { 0% { opacity: 0; } 2%, 21% { opacity: 1; } 24%, 100% { opacity: 0; } }
+@keyframes story-answer { 0%, 46% { opacity: 0; } 49%, 80% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes story-reads { 0%, 25% { opacity: 0; } 28%, 42% { opacity: 0.6; } 47%, 100% { opacity: 0; } }
+@keyframes story-rings { 0%, 75% { opacity: 0; } 77% { opacity: 1; } 80% { opacity: 0.25; } 83% { opacity: 1; } 86% { opacity: 0.25; } 89% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes story-bell { 0%, 75%, 94%, 100% { transform: none; } 78%, 84%, 90% { transform: rotate(16deg); } 81%, 87% { transform: rotate(-16deg); } }
+@keyframes story-says {
+  0% { opacity: 0; transform: translateY(0.5rem); }
+  2.500%, 22.500% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; transform: translateY(-0.5rem); }
+}
+/* Without movement all four lines are there at once. */
+@media (prefers-reduced-motion: reduce) {
+  .says { display: block; }
+  .says li { opacity: 1; }
+}
+
+/* The word that comes home (tagline.tsx). */
+.home-word {
+  position: relative;
+  display: inline-block;
+  margin-inline: 0.1em;
+  color: var(--home, var(--link));
+  font-family: var(--font-lettering), var(--font-serif);
+  font-size: 1.22em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 0.9;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.home-word svg { position: absolute; bottom: -0.3em; left: -6%; width: 112%; overflow: visible; }
+.day-starts .home-word svg path[pathLength] { animation: nest-drawn 0.6s ease-out 0.5s backwards; }
+.day-starts .perched { animation: perch 0.7s var(--ease-page) 0.9s backwards; }
+@keyframes nest-drawn { from { stroke-dasharray: 1; stroke-dashoffset: 1; } 99% { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes perch { from { opacity: 0; transform: translate(70px, -60px) rotate(-12deg); } 70% { opacity: 1; transform: translate(4px, -10px); } }
+
 /* Clouds drift and the flag moves where the StillButton can stop them. */
 .day-starts .cloud { animation: drift 16s ease-in-out infinite alternate; }
 .day-starts .cloud:nth-child(even) { animation-duration: 23s; animation-direction: alternate-reverse; }
@@ -558,7 +658,7 @@ dialog::backdrop {
 
 /* The start of the day, played once: the school draws itself, line by line, and the bell rings. */
 .day-starts .draws { animation: school-drawn 0.9s ease-out calc(var(--i) * 70ms) backwards; }
-.day-starts .tower-bell { animation: ring 0.9s ease-out 0.9s backwards; }
+.day-starts .tower-bell { animation: story-bell 16s ease-in-out 1s infinite; }
 .day-starts :is(.sun, .moon) { animation: sun-up 0.9s ease-out 0.3s backwards; }
 
 /* The day on the front page: the same school, another hour. */

@@ -7,9 +7,10 @@ const BRICKS = Array.from({ length: ROWS }, (_, row) =>
   (row % 2 ? [[440, 20], [462, 38], [502, 38], [542, 18]] : [[440, 38], [480, 38], [520, 40]]).map(([x, width]) => ({ x: x!, width: width!, y: 242 - row * 16 })),
 ).flat();
 
-function House({ x, roof }: { x: number; roof: string }) {
+function House({ x, cloth }: { x: number; cloth: number }) {
+  const roof = "var(--cloth)";
   return (
-    <g transform={`translate(${x} 0)`} stroke={roof} fill="var(--d-fill)">
+    <g data-cloth={cloth} transform={`translate(${x} 0)`} stroke={roof} fill="var(--d-fill)">
       <path d="M-110 150h220v108h-220z" />
       <path d="M-122 150-100 122h200l22 28z" fill={roof} fillOpacity="0.14" />
       <path d="M-34 126h68v132h-68z" />
@@ -29,8 +30,8 @@ export function WallScene({ home, other, tries }: { home: School; other: School;
     <div className="school-sky relative overflow-hidden rounded-2xl shadow-[0_26px_50px_-28px_rgb(var(--shade)/0.7)]">
       <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className="school-drawing block h-52 w-full sm:h-72 lg:h-[20.5rem]" stroke="var(--d-line)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         <path d="M-600 240c240-70 460-20 820-16s280-30 420-4 320 10 960 0" fill="none" opacity="0.25" />
-        <House x={230} roof="#0b7375" />
-        <House x={770} roof="#96397f" />
+        <House x={230} cloth={1} />
+        <House x={770} cloth={2} />
         <path d="M-600 258h2200" />
         {BRICKS.map(({ x, y, width }, at) => (
           <rect key={`${x} ${y}`} x={x} y={y} width={width} height="14" rx="1.500" className="brick" style={{ "--i": at } as React.CSSProperties} fill={at % 5 === 2 ? "var(--brick-wash)" : "var(--d-fill)"} stroke="var(--brick)" strokeWidth="1.500" />
@@ -43,14 +44,14 @@ export function WallScene({ home, other, tries }: { home: School; other: School;
           return (
             <g key={at}>
               <g style={{ transform: `translate(${x}px, ${y}px)` }} className={`transition-[transform,opacity] duration-500 ease-page ${one === "flying" || (done && !done.blocked) ? "opacity-100" : "opacity-0"}`}>
-                <path d="M26 0-8-12-1 0l-7 12Z" fill="#faf8f3" />
+                <path d="M26 0-8-12-1 0l-7 12Z" fill="var(--sheet)" />
                 <path d="M26 0H-1" />
               </g>
               {done?.blocked && (
                 <g className="animate-settle">
-                  <path d={`M440 ${y}l12-9-3 9 11-2-9 6 6 9-10-5-6 7Z`} fill="#faf8f3" strokeWidth="1.500" />
-                  <rect x="352" y={y - 14} width="80" height="28" rx="3" fill="#faf8f3" />
-                  <text x="392" y={y + 6.500} textAnchor="middle" stroke="none" fill="#14213d" fontSize="17" fontWeight="500" fontFamily="var(--font-plex)">
+                  <path d={`M440 ${y}l12-9-3 9 11-2-9 6 6 9-10-5-6 7Z`} fill="var(--sheet)" strokeWidth="1.500" />
+                  <rect x="352" y={y - 14} width="80" height="28" rx="3" fill="var(--sheet)" />
+                  <text x="392" y={y + 6.500} textAnchor="middle" stroke="none" fill="var(--ink)" fontSize="17" fontWeight="500" fontFamily="var(--font-plex)">
                     {at + 1}: {done.status ?? "SQL"}
                   </text>
                 </g>
