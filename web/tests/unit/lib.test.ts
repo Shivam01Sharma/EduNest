@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { shortDate } from "../../lib/dates.ts";
 import { eventReader } from "../../lib/events.ts";
 import { cut } from "../../lib/highlight.ts";
-import { readers, weekdayToday } from "../../lib/school.ts";
+import { average, clock, minuteOf, minuteToday, readers, weekdayToday } from "../../lib/school.ts";
 
 test("events survive being cut anywhere", () => {
   const stream = 'event: route\ndata: {"routes":["notices"]}\n\nevent: answer\ndata: {"text":"Haan. ₹50"}\n\n';
@@ -54,4 +54,16 @@ test("the weekday is the one in India", () => {
 test("readers of a notice are named", () => {
   assert.equal(readers("all"), "Everyone");
   assert.equal(readers("parents", "9-A"), "Parents of 9-A");
+});
+
+test("the day's line uses the time of the schools", () => {
+  assert.equal(minuteToday(new Date("2027-01-04T03:20:00Z")), 8 * 60 + 50);
+  assert.equal(minuteToday(new Date("2027-01-03T18:30:00Z")), 0); // midnight, not 24:00
+  assert.equal(minuteOf("13:05:00"), 785);
+  assert.equal(clock("13:05:00"), "1:05");
+});
+
+test("an average leaves out what was not recorded", () => {
+  assert.equal(average([80, null, 85.5]), 82.8);
+  assert.equal(average([null]), null);
 });

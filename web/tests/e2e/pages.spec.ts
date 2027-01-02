@@ -67,6 +67,9 @@ test("open answers, notices and forms are accessible too", async ({ page }) => {
   await check("the Wall after all attacks");
 
   await enter(page, "Teacher");
+  await page.getByRole("button", { name: /^Look closer/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await check("a closer look at one student");
   await page.goto("/ask");
   await ask(page, "When is the winter break?");
   await page.getByRole("button", { name: /^Notice/ }).click();

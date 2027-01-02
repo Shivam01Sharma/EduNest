@@ -36,6 +36,18 @@ test("a teacher checks the Early Bell and asks about a student", async ({ page }
   await expect(page).toHaveURL("/");
 });
 
+test("a teacher looks closer at one student and returns to the same place", async ({ page }) => {
+  await enter(page, "Teacher");
+  const button = page.getByRole("button", { name: /^Look closer/ }).first();
+  await button.press("Enter");
+  const panel = page.getByRole("dialog");
+  await expect(panel.getByText("The model’s estimate, from 0 to 1")).toBeVisible();
+  await expect(panel.getByRole("listitem").filter({ hasText: /^Unit Test 2: [\d.]+%$/ })).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
 test("a busy assistant says so and can be asked again", async ({ page }) => {
   await enter(page, "Teacher");
   await page.goto("/ask");
