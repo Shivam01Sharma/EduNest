@@ -72,7 +72,7 @@ function view(use: ToolUse): View | null {
       return {
         title: `Risk signals · ${who}`,
         rows: [
-          ["Score", `${risk.score.toFixed(2)} of 1`],
+          ["Score", `${risk.score} of 1`],
           ["Flagged", risk.flagged ? "Yes" : "No"],
         ],
         list: risk.signals,

@@ -1,22 +1,16 @@
 import Link from "next/link";
 import saved from "@/content/samples.json";
 import { Count } from "@/components/charts";
-import { DemoDoors, type Door } from "@/components/demo-doors";
+import { DemoDoors } from "@/components/demo-doors";
 import { Arrow, Check, Halt } from "@/components/icons";
 import { Reveal } from "@/components/motion";
 import { PublicFooter, PublicHeader, Section } from "@/components/public";
 import { Sample, type SavedSample } from "@/components/sample";
+import { SchoolDay } from "@/components/school-day";
+import { SchoolDrawing } from "@/components/school-drawing";
 import { ThreeRoutes } from "@/components/three-routes";
 import { shortDate } from "@/lib/dates";
 import { type Login, LOGINS } from "@/lib/roles";
-
-/** The logins that work today. A new one needs its line here and its account in `enterDemo`. */
-const OPEN: Omit<Door, "name">[] = [
-  { login: "teacher", person: "Classes 9‑A and 9‑B", sees: "The Early Bell list of students to check on, and the assistant." },
-  { login: "parent", person: "Two children, 9‑A and 10‑B", sees: "Attendance, results, timetable and notices for both children." },
-  { login: "admin", person: "The whole school", sees: "People, classes, notices and Early Bell for every class." },
-];
-const DOORS: Door[] = OPEN.map((door) => ({ ...door, name: LOGINS[door.login] }));
 
 const ROLES: Login[] = ["admin", "teacher", "parent"];
 const SEES = [
@@ -35,8 +29,7 @@ function Seen({ text }: { text: string }) {
   );
 }
 
-export default async function Landing({ searchParams }: PageProps<"/">) {
-  const { ended } = await searchParams;
+export default function Landing() {
   const day = shortDate(saved.source.run_started);
   const samples = saved.samples as unknown as SavedSample[];
   const { right, of } = saved.test;
@@ -44,39 +37,38 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
     <>
       <PublicHeader />
       <main id="main">
-        {/* The cover of the register: navy cloth, ruled lines and the red margin. */}
-        <div className="bg-cover text-on-panel [--rule:rgb(250_248_243/0.16)]">
-          <div className="mx-auto grid max-w-[90rem] lg:grid-cols-[13rem_1fr]">
-            <p className="hidden px-8 pt-20 font-mono text-xs leading-6 lg:block">
-              Demo register
-              <br />
-              2026-27
-            </p>
-            <div className="grid items-start gap-x-14 gap-y-12 px-5 py-12 sm:px-8 lg:border-l-2 lg:border-margin lg:py-16 lg:pl-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-              <div>
-                <h1 className="ruled text-[2.6rem] leading-[3rem] [--line:3rem] sm:text-[4rem] sm:leading-[4.5rem] sm:[--line:4.5rem]">
-                  <span className="block animate-arrive">Ask the school. </span>
-                  <span className="block animate-arrive [--wait:100ms]">
-                    See <span className="marker">the line it came from.</span>
-                  </span>
-                </h1>
-                <div className="animate-arrive pt-8 [--wait:200ms]">
-                  <p className="max-w-[34rem] text-lg leading-8">
-                    EduNest answers parents and teachers from the school’s own notices and records. Each
-                    morning it also shows teachers which students to check on, and why.
-                  </p>
-                  <a href="#sign-in" className="button mt-8 min-h-12 px-6 ring-1 ring-on-panel/35">
-                    Open the demo school
-                    <Arrow className="size-5" />
-                  </a>
-                </div>
-              </div>
-              <Sample samples={samples} saved={day} />
+        <div className="school-sky day-starts relative overflow-hidden border-b-2 border-ink/80 dark:border-rule">
+          <div className="mx-auto max-w-[90rem] lg:min-h-[42rem]">
+            <div className="relative z-10 px-5 pt-10 sm:px-8 lg:w-[38%] lg:pt-24 lg:pl-16">
+              <h1 className="text-[2.6rem] leading-[1.1] text-(--d-text) sm:text-[3.9rem]">
+                <span className="block animate-arrive">Ask the school. </span>
+                <span className="block animate-arrive [--wait:100ms]">
+                  See <span className="marker">the line it came from.</span>
+                </span>
+              </h1>
+              <p className="mt-8 flex animate-arrive flex-wrap gap-3 [--wait:200ms]">
+                <a href="#sign-in" className="button min-h-12 px-6">
+                  Open the demo school
+                  <Arrow className="size-5" />
+                </a>
+                <a href="#answers" className="button-quiet min-h-12 bg-paper px-5 text-base">See how it answers</a>
+              </p>
             </div>
+            <SchoolDrawing className="h-[24rem] w-full overflow-visible max-lg:mt-2 sm:h-[30rem] lg:absolute lg:right-[max(0px,calc(50%-45rem))] lg:bottom-0 lg:h-[41rem] lg:w-[61%] lg:max-w-[57rem]" />
           </div>
         </div>
 
         <div className="mx-auto max-w-[90rem]">
+          <Section name="A real answer" id="answers">
+            <div className="grid items-start gap-x-14 gap-y-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
+              <p className="max-w-xl text-lg leading-8">
+                EduNest answers parents and teachers from the school’s own notices and records. Choose a question,
+                then press the stamp to read the sentence behind the answer.
+              </p>
+              <Sample samples={samples} saved={day} />
+            </div>
+          </Section>
+
           <Section name="How it answers">
             <p className="mb-12 max-w-3xl text-lg leading-8">
               A question takes one of three routes, or two together. The ribbon above each answer shows
@@ -167,17 +159,16 @@ export default async function Landing({ searchParams }: PageProps<"/">) {
             </p>
           </Section>
 
+          <Section name="A day at EduNest">
+            <SchoolDay />
+          </Section>
+
           <Section name="Open the demo" id="sign-in">
-            {ended && (
-              <p role="alert" className="mb-6 rounded-md border border-marigold bg-wash px-4 py-3">
-                Your session has ended. Choose an account to come back in.
-              </p>
-            )}
             <p className="mb-8 max-w-3xl text-lg leading-8">
               Walk into Neem Valley Demo School. Each login has its own colour, so you always know whose
               register you have open. No password needed.
             </p>
-            <DemoDoors doors={DOORS} />
+            <DemoDoors />
           </Section>
         </div>
       </main>

@@ -7,8 +7,8 @@ import { Wordmark } from "./wordmark";
 export function PublicHeader() {
   return (
     <header className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-4 px-5 py-3 sm:px-8">
-      <Link href="/" aria-label="EduNest, front page" className="flex min-h-11 items-center">
-        <Wordmark />
+      <Link href="/" aria-label="EduNest, front page" className="logo-hops flex min-h-11 items-center">
+        <Wordmark plays />
       </Link>
       <ThemeButton className="hover:bg-wash sm:order-last" />
       <PublicNav />
@@ -44,10 +44,13 @@ export function Opening({ title, note, children }: { title: string; note: string
 export function PublicFooter() {
   return (
     <footer className="mt-20 bg-panel text-on-panel">
-      <p className="mx-auto max-w-[90rem] px-5 py-10 text-sm leading-6 sm:px-8 lg:pl-[16rem] lg:pr-[24rem]">
+      <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-12 gap-y-5 px-5 py-10 sm:px-8">
+        <Wordmark />
+        <p className="max-w-2xl text-sm leading-6">
         All schools, people and notices here are invented. The risk model learned from UK university data
         and is not proven for Indian schools.
-      </p>
+        </p>
+      </div>
     </footer>
   );
 }

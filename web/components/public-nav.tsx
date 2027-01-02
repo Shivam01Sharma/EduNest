@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
+  { href: "/features", name: "Features" },
   { href: "/wall", name: "The Wall" },
   { href: "/proof", name: "Proof" },
 ];
@@ -11,7 +12,7 @@ const LINKS = [
 export function PublicNav() {
   const here = usePathname();
   return (
-    <nav aria-label="Main" className="flex w-full items-center gap-x-6 sm:ml-auto sm:w-auto">
+    <nav aria-label="Main" className="flex w-full items-center gap-x-4 max-sm:text-[0.9375rem] sm:gap-x-6 sm:ml-auto sm:w-auto">
       {LINKS.map(({ href, name }) => (
         <Link
           key={href}
@@ -22,7 +23,7 @@ export function PublicNav() {
           {name}
         </Link>
       ))}
-      <Link href="/#sign-in" className="button max-sm:ml-auto">Open the demo</Link>
+      <Link href="/login" className="button max-sm:ml-auto max-sm:px-4">School login</Link>
     </nav>
   );
 }
