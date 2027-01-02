@@ -193,7 +193,7 @@ export default async function EarlyBell({ searchParams }: PageProps<"/early-bell
   const [bell, classes, { class: wanted }] = await Promise.all([get<Bell>("/early-bell"), get<ClassRow[]>("/classes"), searchParams]);
   // The list for a class has one entry for each student with a score. Only their number is used here.
   const scored = new Map(
-    await Promise.all(classes.map(async (one) => [className(one), (await get<unknown[]>(`/classes/${one.id}/risk`)).length] as const)),
+    await Promise.all(classes.filter((one) => bell.classes.includes(className(one))).map(async (one) => [className(one), (await get<unknown[]>(`/classes/${one.id}/risk`)).length] as const)),
   );
   const chosen = bell.classes.find((name) => name === wanted);
   const shown = bell.students.filter((student) => !chosen || student.class_name === chosen);
@@ -251,7 +251,7 @@ export default async function EarlyBell({ searchParams }: PageProps<"/early-bell
           <p>
             Reasons come from the risk model’s data: {bell.data_label} Trends come from the school’s own
             register and exams. Attendance compares the last three school weeks with the three before;
-            marks compare the last two exams. Less than 5 points is called steady.
+            marks compare the last two exams, in the subjects that you may see. Less than 5 points is called steady.
           </p>
           <p className="font-mono text-xs">Risk model {bell.model_version}</p>
         </div>

@@ -8,6 +8,7 @@ const OPEN = [
   /^GET notices\/\d+$/,
   /^POST notices\/upload$/,
   /^DELETE notices\/\d+$/,
+  /^(GET|POST|DELETE) school\/logo$/,
 ];
 const MAX_BODY = 2.2 * 1024 * 1024; // the API takes files of up to 2 MB
 
@@ -37,6 +38,7 @@ async function pass(request: NextRequest, { params }: { params: Promise<{ path: 
       status: answer.status,
       headers: {
         "content-type": answer.headers.get("content-type") ?? "application/json",
+        "x-content-type-options": "nosniff",
         "cache-control": "no-store, no-transform", // a compressed stream would arrive in one piece
       },
     });

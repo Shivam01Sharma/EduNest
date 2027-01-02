@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BellLine, Child, Home, Paper, People, Room, Speak } from "./icons";
+import { BellLine, Calendar, Child, Clock, Gear, Home, Paper, People, Room, Speak } from "./icons";
 import { Glider } from "./motion";
 
 const MARKS: Record<string, typeof Home> = {
@@ -13,6 +13,9 @@ const MARKS: Record<string, typeof Home> = {
   "/ask": Speak,
   "/early-bell": BellLine,
   "/children": Child,
+  "/timetable": Calendar,
+  "/history": Clock,
+  "/settings": Gear,
 };
 
 export function SchoolNav({ pages }: { pages: { href: string; name: string }[] }) {

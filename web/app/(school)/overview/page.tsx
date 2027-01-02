@@ -8,7 +8,7 @@ import { Tile } from "@/components/tile";
 import { longDate, shortDate } from "@/lib/dates";
 import { className, counted, readers } from "@/lib/school";
 import { get, getSchool, only } from "@/lib/server";
-import type { Bell, ClassRow, FullNotice, IndexStatus, Mark, Person, Student } from "@/lib/types";
+import type { Bell, ClassRow, FullNotice, IndexStatus, Mark, Person, SetupCounts, Student } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Overview" };
 
@@ -20,7 +20,7 @@ const KINDS = [
 
 export default async function Overview() {
   await only("admin");
-  const [school, classes, students, users, notices, index, bell] = await Promise.all([
+  const [school, classes, students, users, notices, index, bell, setup] = await Promise.all([
     getSchool(),
     get<ClassRow[]>("/classes"),
     get<Student[]>("/students"),
@@ -28,12 +28,14 @@ export default async function Overview() {
     get<FullNotice[]>("/notices"),
     get<IndexStatus[]>("/notices/index"),
     get<Bell>("/early-bell"),
+    get<SetupCounts>("/setup"),
   ]);
   const day = bell.last_school_day;
   const marks = await Promise.all(
     classes.map((one) => (day ? get<Mark[]>(`/classes/${one.id}/attendance?day=${day}`) : [])),
   );
-  const people = (role: string) => users.filter((user) => user.role === role).length;
+  const people = (role: string) => users.filter((user) => user.role === role && user.is_active).length;
+  const ready = setup.classes && setup.subjects && setup.teachers && setup.students && setup.lessons;
   const searchable = index.filter((one) => one.parts > 0 && one.replaced_by === null).length;
   const number = (of: Mark[], status: Mark["status"]) => of.filter((mark) => mark.status === status).length;
   const all = marks.flat();
@@ -46,6 +48,15 @@ export default async function Overview() {
       art={<SchoolDrawing view="40 -10 680 462" className="h-48 w-80 [mask-image:linear-gradient(90deg,transparent,#000_25%,#000_75%,transparent)]" />}
     >
       <div className="space-y-10">
+        {!ready && (
+          <section aria-labelledby="start" className="sheet flex flex-wrap items-center justify-between gap-5 border-marigold p-5 sm:p-7">
+            <div>
+              <h2 id="start" className="text-2xl">Your school is not ready yet</h2>
+              <p className="mt-1 leading-7 text-soft">Five steps, from the first class to the timetable.</p>
+            </div>
+            <Link href="/setup" className="button">Open the setup guide</Link>
+          </section>
+        )}
         <section aria-labelledby="in-school" className="sheet grid gap-px overflow-hidden bg-rule lg:grid-cols-[22rem_minmax(0,1fr)]">
           <div className="bg-sheet p-5 sm:p-7">
             <h2 id="in-school" className="text-2xl">{day ? "Who was in school" : "No attendance yet"}</h2>
@@ -112,7 +123,7 @@ export default async function Overview() {
 
         <nav aria-label="The school in numbers" className="sheet grid gap-px overflow-hidden bg-rule sm:grid-cols-2 lg:grid-cols-4">
           <Tile href="/people" Mark={Child} name="Students" note={`In ${counted(classes.length, "class", "classes")}`}><Count value={students.length} /></Tile>
-          <Tile href="/people?show=teachers" Mark={People} name="Teachers" note={`And ${counted(people("parent"), "parent")}`}><Count value={people("teacher")} /></Tile>
+          <Tile href="/people?show=staff" Mark={People} name="Teachers" note={`And ${counted(people("parent"), "parent")}`}><Count value={people("teacher")} /></Tile>
           <Tile href="/early-bell" Mark={BellLine} name="Flagged" note={`Of ${bell.students_scored} students scored`}><Count value={bell.students.length} /></Tile>
           <Tile href="/notices" Mark={Paper} name="Notices" note={`The assistant answers from ${searchable}`}><Count value={notices.length} /></Tile>
         </nav>

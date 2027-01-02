@@ -99,7 +99,7 @@ export default function Features() {
         role="teacher"
         Mark={BellLine}
         say="Early Bell tells you which students to check on this morning, and why."
-        more={["Attendance and marks of each flagged student, week by week", "Questions about your own classes, answered from the records", "A caution with every score: it is an estimate, not a verdict"]}
+        more={["Attendance and marks of each flagged student, week by week", "The students, teachers and week of your classes", "Questions about your own classes, answered from the records", "A caution with every score: it is an estimate, not a verdict"]}
       >
         <SavedAnswer sample={risk} />
       </Login>
@@ -115,7 +115,7 @@ export default function Features() {
         role="admin"
         Mark={Home}
         say="The office sees the whole school at a glance and pins the notices that everyone reads."
-        more={["People and classes, with search and filters", "A notice from a text or PDF file, ready for the assistant at once", "Older notices step back when a newer one replaces them"]}
+        more={["IDs for staff, students and parents, one by one or from a file", "Classes, subjects and a timetable that refuses a clash and says why", "A history of who changed what", "A notice from a text or PDF file, ready for the assistant at once", "Older notices step back when a newer one replaces them"]}
       >
         <PinnedNotice notice={notice} source={source} />
       </Login>
