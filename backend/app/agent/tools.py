@@ -242,7 +242,10 @@ def results(ctx: Context, need: Need) -> Result:
     if not rows:
         return Result("results", args, {"student": student}, "no_records")
     data: dict = {"student": student, "results": rows}
-    if subject is None:
+    if not services.sees_all_results(ctx.db, ctx.user, student["student_id"]):
+        # A lowest or highest subject would be wrong when some subjects are left out.
+        data["left_out"] = "Other subjects, which this teacher may not see"
+    elif subject is None:
         data["by_exam"] = [_extremes(exam, rows) for exam in dict.fromkeys(r["exam"] for r in rows)]
     return Result("results", args, data)
 
@@ -321,6 +324,11 @@ def class_attendance(ctx: Context, need: Need) -> Result:
     return Result("class_attendance", args, data)
 
 
+def _may_see_risk(ctx: Context, student_id: int) -> bool:
+    own = scope.attendance_students(ctx.user).where(Student.id == student_id)
+    return ctx.db.scalar(own) is not None
+
+
 def student_risk(ctx: Context, need: Need) -> Result:
     student = find_student(ctx, need)
     if student is None:
@@ -329,7 +337,7 @@ def student_risk(ctx: Context, need: Need) -> Result:
     try:
         found = services.student_risk(ctx.db, ctx.user, student["student_id"])
     except HTTPException as error:
-        if error.status_code != 404:
+        if error.status_code != 404 or not _may_see_risk(ctx, student["student_id"]):
             raise
         return Result("student_risk", args, {"student": student}, "no_records")
     data = {"student": student, **found.model_dump(exclude={"student_id"})}
@@ -390,4 +398,11 @@ RECORD_TOOLS = {
 def use(ctx: Context, need: Need, question: str) -> Result:
     if need.tool == "search_notices":
         return search_notices(ctx, need, question)
-    return RECORD_TOOLS[need.tool](ctx, need)
+    try:
+        return RECORD_TOOLS[need.tool](ctx, need)
+    except HTTPException as error:
+        # In the list of this user, but this kind of record is not for them: a head of department
+        # or a substitute who asks about attendance or risk.
+        if error.status_code != 404:
+            raise
+        raise Refused("not_allowed") from error

@@ -71,12 +71,17 @@ def get_class_attendance(
 @router.put("/classes/{class_id}/attendance", status_code=status.HTTP_204_NO_CONTENT)
 def mark_attendance(class_id: int, body: AttendanceIn, user: StaffUser, db: Db) -> None:
     """Save or correct one day's attendance for a class."""
-    scope.get_or_404(db, scope.classes(user).where(SchoolClass.id == class_id))
     _no_future(body.day)
+    allowed = scope.marking_class_ids(user, body.day)
+    scope.get_or_404(
+        db, scope.classes(user).where(SchoolClass.id == class_id, SchoolClass.id.in_(allowed))
+    )
     in_class = set(
         db.scalars(
             select(Student.id).where(
-                Student.school_id == user.school_id, Student.class_id == class_id
+                Student.school_id == user.school_id,
+                Student.class_id == class_id,
+                Student.is_active,
             )
         )
     )

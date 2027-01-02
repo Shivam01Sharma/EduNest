@@ -176,6 +176,8 @@ def look_up(state: State, runtime: Runtime[Run]) -> State:
         found = [tools.use(run.ctx, need, run.question) for need in made.needs]
     except tools.AskBack as ask:
         return _stop(made, "clarify", ask.name, tuple(ask.options))
+    except tools.Refused as refused:
+        return _stop(made, "refuse", refused.name)
     return {"found": found, "routes": list(dict.fromkeys(result.route for result in found))}
 
 

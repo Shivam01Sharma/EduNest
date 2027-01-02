@@ -8,7 +8,7 @@ import datetime as dt
 from collections import Counter
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app import scope
@@ -40,6 +40,14 @@ def _own_student(db: Session, user: Identity, student_id: int) -> Student:
     return scope.get_or_404(db, scope.students(user).where(Student.id == student_id))
 
 
+def _full_class(db: Session, user: Identity, class_id: int) -> SchoolClass:
+    """A class whose attendance and risk this user may read."""
+    query = scope.classes(user).where(
+        SchoolClass.id == class_id, SchoolClass.id.in_(scope.own_class_ids(user))
+    )
+    return scope.get_or_404(db, query)
+
+
 def _own_class(db: Session, user: Identity, class_id: int) -> SchoolClass:
     return scope.get_or_404(db, scope.classes(user).where(SchoolClass.id == class_id))
 
@@ -57,7 +65,7 @@ def student_attendance(
     start: dt.date | None = None,
     end: dt.date | None = None,
 ) -> StudentAttendanceOut:
-    _own_student(db, user, student_id)
+    scope.get_or_404(db, scope.attendance_students(user).where(Student.id == student_id))
     query = select(Attendance).where(
         Attendance.school_id == user.school_id, Attendance.student_id == student_id
     )
@@ -82,23 +90,43 @@ def student_attendance(
 def student_results(db: Session, user: Identity, student_id: int) -> list[ResultOut]:
     _own_student(db, user, student_id)
     rows = db.scalars(
-        select(ExamResult)
-        .where(ExamResult.school_id == user.school_id, ExamResult.student_id == student_id)
+        scope.results(user)
+        .where(ExamResult.student_id == student_id)
         .order_by(ExamResult.exam_date, ExamResult.subject_id)
     )
     return [ResultOut.model_validate(row) for row in rows]
+
+
+def sees_all_results(db: Session, user: Identity, student_id: int) -> bool:
+    """False for a teacher who may read only some of this student's subjects."""
+    seen = (
+        scope.results(user)
+        .where(ExamResult.student_id == student_id)
+        .with_only_columns(ExamResult.id)
+    )
+    hidden = select(ExamResult.id).where(
+        ExamResult.school_id == user.school_id,
+        ExamResult.student_id == student_id,
+        ExamResult.id.not_in(seen),
+    )
+    return db.scalar(hidden.limit(1)) is None
 
 
 def class_attendance(
     db: Session, user: Identity, class_id: int, day: dt.date
 ) -> list[AttendanceOut]:
     _staff_only(user)
-    _own_class(db, user, class_id)
+    allowed = or_(
+        SchoolClass.id.in_(scope.own_class_ids(user)),
+        SchoolClass.id.in_(scope.marking_class_ids(user, day)),
+    )
+    scope.get_or_404(db, scope.classes(user).where(SchoolClass.id == class_id, allowed))
     rows = db.scalars(
         select(Attendance)
         .join(Student, Student.id == Attendance.student_id)
         .where(
             Attendance.school_id == user.school_id,
+            Student.is_active,
             Student.class_id == class_id,
             Attendance.day == day,
         )
@@ -148,7 +176,7 @@ def _risk_answers(records: list[RiskRecord]) -> list[RiskOut]:
 
 def student_risk(db: Session, user: Identity, student_id: int) -> RiskOut:
     _staff_only(user)
-    _own_student(db, user, student_id)
+    scope.get_or_404(db, scope.attendance_students(user).where(Student.id == student_id))
     record = scope.get_or_404(
         db,
         select(RiskRecord).where(
@@ -161,11 +189,15 @@ def student_risk(db: Session, user: Identity, student_id: int) -> RiskOut:
 def class_risk(db: Session, user: Identity, class_id: int) -> list[RiskOut]:
     """Everyone in the class who has a record, highest score first."""
     _staff_only(user)
-    _own_class(db, user, class_id)
+    _full_class(db, user, class_id)
     records = db.scalars(
         select(RiskRecord)
         .join(Student, Student.id == RiskRecord.student_id)
-        .where(RiskRecord.school_id == user.school_id, Student.class_id == class_id)
+        .where(
+            RiskRecord.school_id == user.school_id,
+            Student.class_id == class_id,
+            Student.is_active,
+        )
         .order_by(Student.roll_no)
     ).all()
     return sorted(_risk_answers(list(records)), key=lambda answer: -answer.score)

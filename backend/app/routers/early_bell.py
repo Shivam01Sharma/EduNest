@@ -56,7 +56,7 @@ def marks_trend(exams: list[tuple[str, float]]) -> TrendOut:
 
 def last_marked_day(db: Session, user: Identity) -> dt.date | None:
     """The last day marked for anyone this user may see, flagged or not."""
-    own = scope.students(user).with_only_columns(Student.id)
+    own = scope.attendance_students(user).with_only_columns(Student.id)
     return db.scalar(
         select(func.max(Attendance.day)).where(
             Attendance.school_id == user.school_id, Attendance.student_id.in_(own)
@@ -82,13 +82,14 @@ def _attendance(
 
 
 def _exams(db: Session, user: Identity, ids: list[int]) -> dict[int, list[tuple[str, float]]]:
+    own = scope.results(user).with_only_columns(ExamResult.id)
     rows = db.execute(
         select(
             ExamResult.student_id,
             ExamResult.exam_name,
             func.avg(100 * ExamResult.marks / ExamResult.max_marks),
         )
-        .where(ExamResult.school_id == user.school_id, ExamResult.student_id.in_(ids))
+        .where(ExamResult.student_id.in_(ids), ExamResult.id.in_(own))
         .group_by(ExamResult.student_id, ExamResult.exam_name)
         .order_by(func.min(ExamResult.exam_date))
     )
@@ -106,7 +107,11 @@ def last_day(user: StaffUser, db: Db) -> LastDayOut:
 @router.get("/early-bell")
 def early_bell(user: StaffUser, db: Db) -> BellOut:
     """Flagged students in the classes this user may see, highest score first."""
-    classes = db.scalars(scope.classes(user).order_by(SchoolClass.grade, SchoolClass.section)).all()
+    classes = db.scalars(
+        scope.classes(user)
+        .where(SchoolClass.id.in_(scope.own_class_ids(user)))
+        .order_by(SchoolClass.grade, SchoolClass.section)
+    ).all()
     names = {row.id: f"{row.grade}-{row.section}" for row in classes}
     scores = [score for class_id in names for score in services.class_risk(db, user, class_id)]
     flagged = sorted((s for s in scores if s.flagged), key=lambda s: -s.score)
